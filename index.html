@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cahier Point" />
-  <link rel="manifest" href="./manifest.json">
-  <title>Cahier de Point — Bénin (v9)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <title>Cahier de Point — Mobile Money & Crédits (Bénin) v12</title>
   <style>
     /* ============================================================
        DESIGN SYSTEM — NÉO-BANQUE SOMBRE (100 % AUTONOME HORS-LIGNE)
@@ -23,7 +23,6 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
 
-      /* Accents des 6 comptes */
       --cash: #10b981;
       --cash-bg: rgba(16, 185, 129, 0.14);
       --cash-bd: rgba(16, 185, 129, 0.48);
@@ -52,6 +51,14 @@
       --exp-bg: rgba(244, 63, 94, 0.13);
       --exp-bd: rgba(244, 63, 94, 0.45);
 
+      --rel: #fb923c;
+      --rel-bg: rgba(251, 146, 60, 0.14);
+      --rel-bd: rgba(251, 146, 60, 0.48);
+
+      --comm: #a855f7;
+      --comm-bg: rgba(168, 85, 247, 0.14);
+      --comm-bd: rgba(168, 85, 247, 0.46);
+
       --radius: 16px;
       --radius-sm: 11px;
     }
@@ -71,10 +78,18 @@
       line-height: 1.45;
       overflow-x: hidden;
       min-height: 100vh;
+      font-variant-numeric: tabular-nums;
     }
 
     body {
-      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .hidden { display: none !important; }
@@ -84,7 +99,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.94);
+      background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -109,7 +124,7 @@
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .offline-pill {
-      font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
       background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd);
       white-space: nowrap; flex-shrink: 0;
     }
@@ -158,7 +173,7 @@
     }
     .btn-adjust {
       background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
-      border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 800;
+      border-radius: 10px; padding: 10px 12px; min-height: 44px; font-size: 12px; font-weight: 800;
       cursor: pointer; white-space: nowrap;
     }
     .btn-adjust:active { transform: scale(0.96); }
@@ -194,7 +209,55 @@
     .net-bal-amount { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .neg { color: #fb7185 !important; }
 
-    /* ---- Bandeau 2 : Dépenses Personnelles (6 sources) ---- */
+    /* ---- Bandeau 2 : Compte Commissions PDV & Réseaux ---- */
+    .comm-banner {
+      background: linear-gradient(160deg, rgba(168, 85, 247, 0.14), #131c31 76%);
+      border: 1px solid var(--comm-bd);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .comm-total-val {
+      font-size: 21px; font-weight: 900; color: #e9d5ff; line-height: 1.15;
+    }
+    .comm-sub-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px;
+    }
+    .comm-sub-card {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 7px;
+    }
+    .comm-sub-card.mtn { border-color: var(--mtn-bd); }
+    .comm-sub-card.moov { border-color: var(--moov-bd); }
+    .comm-sub-card.celtiis { border-color: var(--celtiis-bd); }
+    .comm-sub-title { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+    .comm-sub-amt { font-size: 13.5px; font-weight: 900; color: #34d399; margin: 2px 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .comm-sub-breakdown { font-size: 9.5px; color: var(--text-muted); line-height: 1.3; }
+
+    /* ---- Bandeau 3 : Reliquats à Payer ---- */
+    .rel-banner {
+      background: linear-gradient(160deg, rgba(251, 146, 60, 0.13), #131c31 76%);
+      border: 1px solid var(--rel-bd);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .rel-total-val {
+      font-size: 19px; font-weight: 900; color: #fdba74; line-height: 1.15;
+    }
+    .rel-origin-box {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    /* ---- Bandeau 4 : Dépenses Personnelles (6 sources) ---- */
     .exp-banner {
       background: linear-gradient(160deg, rgba(244, 63, 94, 0.11), #131c31 75%);
       border: 1px solid var(--exp-bd);
@@ -204,17 +267,17 @@
     }
     .exp-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 10px; cursor: pointer;
+      gap: 8px; margin-bottom: 10px; cursor: pointer; min-height: 44px;
     }
     .exp-total-val { font-size: 19px; font-weight: 900; color: #fda4af; line-height: 1.1; }
     .exp-toggle-pill {
       background: var(--exp-bg); border: 1px solid var(--exp-bd); color: #fda4af;
-      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800; white-space: nowrap;
+      border-radius: 999px; padding: 7px 11px; font-size: 11px; font-weight: 800; white-space: nowrap;
     }
     .exp-mini-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .exp-mini-card {
       background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong);
-      border-radius: 11px; padding: 7px 5px; text-align: center; cursor: pointer;
+      border-radius: 11px; padding: 8px 5px; text-align: center; cursor: pointer; min-height: 54px;
     }
     .exp-mini-card:active { transform: scale(0.96); }
     .exp-mini-card.active { border-color: var(--exp); background: var(--exp-bg); }
@@ -223,7 +286,7 @@
     .exp-mini-cnt { font-size: 9.5px; color: var(--text-muted); }
     .exp-details-panel { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--exp-bd); }
 
-    /* ---- Bandeau 3 : Urgences Opérateurs ---- */
+    /* ---- Bandeau 5 : Urgences Opérateurs ---- */
     .emergency-banner {
       background: var(--bg-card); border: 1px solid var(--border-strong);
       border-radius: var(--radius); padding: 10px 12px; margin-bottom: 13px;
@@ -231,7 +294,7 @@
     .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .emergency-btn {
       display: flex; align-items: center; justify-content: center; gap: 4px;
-      text-decoration: none; border-radius: 11px; padding: 9px 4px;
+      text-decoration: none; border-radius: 11px; padding: 11px 4px; min-height: 44px;
       font-size: 11.5px; font-weight: 800; white-space: nowrap;
     }
     .emergency-btn:active { transform: scale(0.96); }
@@ -252,16 +315,17 @@
     }
     .mode-btn {
       border: none; background: transparent; color: var(--text-muted);
-      border-radius: 10px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+      border-radius: 10px; padding: 11px 6px; min-height: 44px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .mode-btn.active-kiosk { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
     .mode-btn.active-exp { background: linear-gradient(135deg, #e11d48, #f43f5e); color: #fff; }
+    .mode-btn.active-rel { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; }
 
     .form-group { margin-bottom: 12px; }
     .input-ctrl, .select-ctrl {
       width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm); color: var(--text-main);
-      padding: 11px 12px; font-size: 15px; font-weight: 600; outline: none;
+      padding: 11px 12px; min-height: 46px; font-size: 16px; font-weight: 600; outline: none;
       appearance: none; -webkit-appearance: none;
     }
     .input-ctrl:focus, .select-ctrl:focus {
@@ -275,7 +339,7 @@
 
     .net-pill {
       border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
-      border-radius: 12px; padding: 10px 4px; font-size: 11.5px; font-weight: 800;
+      border-radius: 12px; padding: 11px 4px; min-height: 44px; font-size: 11.5px; font-weight: 800;
       text-align: center; cursor: pointer;
     }
     .net-pill.active.mtn { background: var(--mtn-bg); border-color: var(--mtn); color: var(--mtn); box-shadow: 0 0 0 1px var(--mtn); }
@@ -289,7 +353,7 @@
     .op-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .op-pill {
       border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
-      border-radius: 11px; padding: 9px 7px; font-size: 12px; font-weight: 700;
+      border-radius: 11px; padding: 11px 7px; min-height: 44px; font-size: 12px; font-weight: 700;
       text-align: center; cursor: pointer;
     }
     .op-pill.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; box-shadow: 0 0 0 1px var(--moov); }
@@ -298,7 +362,7 @@
     .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip-btn {
       background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-main);
-      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; padding: 8px 12px; min-height: 36px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .chip-btn.active-chip { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; }
     .chip-btn.active-exp-chip { background: var(--exp-bg); border-color: var(--exp); color: #fda4af; }
@@ -313,6 +377,13 @@
     .live-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
     .live-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
 
+    .comm-preview-pill {
+      margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+      background: var(--comm-bg); border: 1px solid var(--comm-bd);
+      color: #e9d5ff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
     .warn-box {
       background: rgba(245, 158, 11, 0.14); border: 1px solid var(--momo-pay-bd);
       color: #fde68a; border-radius: 10px; padding: 9px 11px; font-size: 12px;
@@ -322,22 +393,23 @@
     .check-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: rgba(14, 22, 40, 0.7); border: 1px solid var(--border-strong);
-      border-radius: 11px; padding: 10px 11px; margin-bottom: 10px; cursor: pointer;
+      border-radius: 11px; padding: 11px 12px; min-height: 46px; margin-bottom: 10px; cursor: pointer;
     }
-    .check-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--moov); cursor: pointer; flex-shrink: 0; }
+    .check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--moov); cursor: pointer; flex-shrink: 0; }
 
     /* ---- Boutons ---- */
     .btn-primary {
       width: 100%; background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff;
-      border-radius: 13px; padding: 14px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+      border-radius: 13px; padding: 14px; min-height: 48px; font-size: 15px; font-weight: 800; cursor: pointer;
     }
     .btn-primary.exp-submit { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .btn-primary.rel-submit { background: linear-gradient(135deg, #ea580c, #f97316); }
     .btn-primary.pdf-share { background: linear-gradient(135deg, #059669, #10b981); }
     .btn-primary:active { transform: scale(0.98); }
 
     .btn-sm {
       border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-main);
-      border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 10px 12px; min-height: 44px; font-size: 12px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-sm:active { transform: scale(0.96); }
@@ -346,18 +418,19 @@
     .btn-green { background: #059669; border-color: #10b981; color: #fff; }
     .btn-blue { background: #0284c7; border-color: #38bdf8; color: #fff; }
     .btn-exp { background: var(--exp-bg); border-color: var(--exp-bd); color: #fda4af; }
+    .btn-rel { background: var(--rel-bg); border-color: var(--rel-bd); color: #fdba74; }
 
     /* ---- Recherche ---- */
     .search-wrap { position: relative; display: flex; align-items: center; }
     .search-icon { position: absolute; left: 12px; color: var(--text-muted); pointer-events: none; }
     .search-input {
       width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
-      border-radius: 12px; color: #fff; padding: 11px 38px; font-size: 15px; font-weight: 700; outline: none;
+      border-radius: 12px; color: #fff; padding: 11px 42px; min-height: 46px; font-size: 16px; font-weight: 700; outline: none;
     }
     .search-input:focus { border-color: var(--moov); }
     .search-clear {
-      position: absolute; right: 8px; width: 28px; height: 28px; border-radius: 50%;
-      border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 17px; cursor: pointer;
+      position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 50%;
+      border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 18px; cursor: pointer;
     }
 
     /* ---- Badges & Lignes ---- */
@@ -368,6 +441,8 @@
     .badge-momo_pay { background: var(--momo-pay-bg); color: var(--momo-pay); border: 1px solid var(--momo-pay-bd); }
     .badge-moov_pay { background: var(--moov-pay-bg); color: #a5b4fc; border: 1px solid var(--moov-pay-bd); }
     .badge-cash { background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd); }
+    .badge-rel { background: var(--rel-bg); color: #fdba74; border: 1px solid var(--rel-bd); }
+    .badge-comm { background: var(--comm-bg); color: #e9d5ff; border: 1px solid var(--comm-bd); }
     .badge-demo { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.55); }
 
     .op-item {
@@ -376,7 +451,7 @@
     }
     .op-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
     .op-phone-link {
-      background: none; border: none; padding: 0; color: #7dd3fc; font-size: 13.5px; font-weight: 800;
+      background: none; border: none; padding: 4px 0; color: #7dd3fc; font-size: 14px; font-weight: 800;
       cursor: pointer; text-decoration: underline; text-decoration-color: rgba(125, 211, 252, 0.4);
     }
     .op-meta { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
@@ -416,6 +491,7 @@
       font-size: 18px;
       font-weight: 800;
       padding: 13px 4px;
+      min-height: 48px;
       cursor: pointer;
       user-select: none;
       text-align: center;
@@ -432,7 +508,7 @@
       background: rgba(245, 158, 11, 0.15);
       border-color: var(--momo-pay-bd);
       color: #fcd34d;
-      font-size: 16px;
+      font-size: 15px;
     }
     .key-btn.key-clear {
       background: var(--exp-bg);
@@ -470,7 +546,7 @@
     }
     .tbl-inp {
       width: 100%; min-width: 58px; background: #090e1a; border: 1px solid var(--border-strong);
-      border-radius: 7px; color: #fff; padding: 6px 4px; font-size: 12px; font-weight: 800;
+      border-radius: 7px; color: #fff; padding: 7px 4px; min-height: 40px; font-size: 16px; font-weight: 800;
       text-align: right; outline: none;
     }
     .tbl-inp:focus { border-color: var(--moov); }
@@ -478,7 +554,7 @@
     .tbl-inp.comm-inp { color: #34d399; }
     .del-row-btn {
       background: rgba(244, 63, 94, 0.16); border: 1px solid var(--exp-bd); color: #fda4af;
-      border-radius: 7px; width: 26px; height: 28px; font-weight: 900; cursor: pointer;
+      border-radius: 7px; width: 34px; height: 38px; font-weight: 900; cursor: pointer;
     }
 
     .rate-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: var(--bg-input); }
@@ -497,7 +573,7 @@
     .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .preset-btn {
       border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
-      border-radius: 10px; padding: 9px 4px; font-size: 11.5px; font-weight: 800;
+      border-radius: 10px; padding: 10px 4px; min-height: 44px; font-size: 11.5px; font-weight: 800;
       text-align: center; cursor: pointer;
     }
     .preset-btn.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; }
@@ -527,6 +603,22 @@
 
     .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 
+    /* ---- Bloc Sauvegarde & Restauration Complète ---- */
+    .backup-box {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.12), rgba(14, 22, 40, 0.95) 75%);
+      border: 1px solid var(--cash-bd);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+    .backup-preview-box {
+      margin-top: 10px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--moov-bd);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
     /* ---- Barre de navigation fixe (5 onglets) ---- */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
@@ -538,18 +630,18 @@
     .nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--text-muted); border-radius: 12px;
-      padding: 7px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 7px 2px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .nav-btn.active { background: var(--moov-bg); color: var(--moov); }
 
-    /* ---- Modale & Toast ---- */
+    /* ---- Modales & Toast ---- */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.84);
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.86);
       display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
-      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
       background: var(--bg-card); border: 1px solid var(--border-strong);
       border-radius: 18px; padding: 16px;
     }
@@ -557,7 +649,7 @@
       position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%;
       transform: translateX(-50%); z-index: 95;
       background: #0f172a; color: #fff; border: 1px solid var(--moov);
-      border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700;
+      border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); white-space: nowrap;
       max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
@@ -565,6 +657,8 @@
     .text-green { color: #34d399; }
     .text-red { color: #fb7185; }
     .text-amber { color: var(--momo-pay); }
+    .text-orange { color: #fdba74; }
+    .text-purple { color: #e9d5ff; }
     .text-blue { color: #7dd3fc; }
     .text-muted { color: var(--text-muted); }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -597,7 +691,7 @@
           <div class="brand-sub">MTN • Moov • Celtiis • MoMo Pay • Moov Pay • Espèces</div>
         </div>
       </div>
-      <span class="offline-pill">Hors-ligne v9</span>
+      <span class="offline-pill">Hors-ligne v12</span>
     </div>
   </header>
 
@@ -611,7 +705,7 @@
             <span class="label-xs" style="margin-bottom:3px;">Total Général Disponible</span>
             <div id="heroGrandTotal" class="bal-total-val">0 FCFA</div>
           </div>
-          <button type="button" class="btn-adjust" id="openBalanceModalBtn">⚙️ Ajuster / Approv.</button>
+          <button type="button" class="btn-adjust" id="openBalanceModalBtn" onclick="window.CPApp && window.CPApp.openBalanceModal()">⚙️ Ajuster / Approv.</button>
         </div>
 
         <div class="sub-bal-grid">
@@ -652,43 +746,96 @@
         </div>
       </section>
 
-      <!-- 2. BANDEAU DÉPENSES PERSONNELLES (6 SOURCES) -->
-      <section class="exp-banner" aria-label="Dépenses personnelles">
-        <div class="exp-header" id="toggleExpBannerBtn">
+      <!-- 2. COMPTE COMMISSIONS PDV & COMMISSIONS PAR RÉSEAU -->
+      <section class="comm-banner" aria-label="Compte Commissions PDV">
+        <div class="flex-between">
           <div>
-            <span class="label-xs" style="color:#fda4af; margin-bottom:2px;">Dépenses Personnelles (Soldes &amp; Détails)</span>
+            <span class="label-xs" style="color:#e9d5ff; margin-bottom:2px;">🏆 Compte Commissions PDV</span>
+            <div id="heroCommGrandTotal" class="comm-total-val">0 FCFA</div>
+          </div>
+          <span class="badge badge-comm">Total Cumulé</span>
+        </div>
+
+        <div class="comm-sub-grid">
+          <div class="comm-sub-card mtn">
+            <div class="comm-sub-title" style="color:var(--mtn);">COMMISSION MTN</div>
+            <div id="commSub_mtn" class="comm-sub-amt">+0 F</div>
+            <div id="commSubDetail_mtn" class="comm-sub-breakdown">Ret: 0 | Dép: 0 | Créd: 0</div>
+          </div>
+          <div class="comm-sub-card moov">
+            <div class="comm-sub-title" style="color:var(--moov);">COMMISSION MOOV</div>
+            <div id="commSub_moov" class="comm-sub-amt">+0 F</div>
+            <div id="commSubDetail_moov" class="comm-sub-breakdown">Ret: 0 | Dép: 0 | Créd: 0</div>
+          </div>
+          <div class="comm-sub-card celtiis">
+            <div class="comm-sub-title" style="color:var(--celtiis);">COMMISSION CELTIIS</div>
+            <div id="commSub_celtiis" class="comm-sub-amt">+0 F</div>
+            <div id="commSubDetail_celtiis" class="comm-sub-breakdown">Ret: 0 | Dép: 0 | Créd: 0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PANNEAU RELIQUATS À PAYER -->
+      <section class="rel-banner" aria-label="Reliquats à payer">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <div>
+            <span class="label-xs" style="color:#fdba74; margin-bottom:2px;">⏳ Reliquats à Payer</span>
+            <div id="heroRelPendingTotal" class="rel-total-val">0 FCFA <span style="font-size:12px; font-weight:700; color:var(--text-muted);">(0 en attente)</span></div>
+          </div>
+          <button type="button" class="btn-sm btn-rel" id="toggleRelPanelBtn" onclick="window.CPApp && window.CPApp.toggleRelPanel()">Gérer / Historique ▾</button>
+        </div>
+
+        <div class="flex-wrap" style="gap:7px;">
+          <button type="button" class="btn-sm btn-rel" id="openManualRelModalBtn" style="flex:1;" onclick="window.CPApp && window.CPApp.openRelPayModal(null)">+ Payer un reliquat manuellement</button>
+        </div>
+
+        <div id="relPanelBody" class="hidden" style="margin-top:11px; padding-top:11px; border-top:1px dashed var(--rel-bd);">
+          <div class="mode-switch" style="margin-bottom:10px;">
+            <button type="button" id="relTabPendingBtn" class="mode-btn active-rel" onclick="window.CPApp && window.CPApp.setRelTab('pending')">En attente (<span id="relPendingBadgeCnt">0</span>)</button>
+            <button type="button" id="relTabPaidBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setRelTab('paid')">Historique payés (<span id="relPaidBadgeCnt">0</span>)</button>
+          </div>
+          <div id="relPendingList"></div>
+          <div id="relPaidList" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- 4. BANDEAU MES DÉPENSES (6 SOURCES) -->
+      <section class="exp-banner" aria-label="Dépenses personnelles">
+        <div class="exp-header" id="toggleExpBannerBtn" onclick="window.CPApp && window.CPApp.toggleExpPanel()">
+          <div>
+            <span class="label-xs" style="color:#fda4af; margin-bottom:2px;">Mes Dépenses (Soldes &amp; Détails)</span>
             <div id="heroExpTotal" class="exp-total-val">0 FCFA <span style="font-size:12px; font-weight:700; color:var(--text-muted);">(0)</span></div>
           </div>
           <span id="expTogglePill" class="exp-toggle-pill">Voir détails ▾</span>
         </div>
 
         <div class="exp-mini-grid-6">
-          <div class="exp-mini-card" data-exp-filter="cash">
+          <div class="exp-mini-card" data-exp-filter="cash" onclick="window.CPApp && window.CPApp.filterExpCard('cash')">
             <div class="exp-mini-lbl">💵 ESPÈCES</div>
             <div id="expSum_cash" class="exp-mini-val">0 F</div>
             <div id="expCnt_cash" class="exp-mini-cnt">0 dép.</div>
           </div>
-          <div class="exp-mini-card" data-exp-filter="mtn">
+          <div class="exp-mini-card" data-exp-filter="mtn" onclick="window.CPApp && window.CPApp.filterExpCard('mtn')">
             <div class="exp-mini-lbl" style="color:var(--mtn);">MTN</div>
             <div id="expSum_mtn" class="exp-mini-val">0 F</div>
             <div id="expCnt_mtn" class="exp-mini-cnt">0 dép.</div>
           </div>
-          <div class="exp-mini-card" data-exp-filter="moov">
+          <div class="exp-mini-card" data-exp-filter="moov" onclick="window.CPApp && window.CPApp.filterExpCard('moov')">
             <div class="exp-mini-lbl" style="color:var(--moov);">MOOV</div>
             <div id="expSum_moov" class="exp-mini-val">0 F</div>
             <div id="expCnt_moov" class="exp-mini-cnt">0 dép.</div>
           </div>
-          <div class="exp-mini-card" data-exp-filter="celtiis">
+          <div class="exp-mini-card" data-exp-filter="celtiis" onclick="window.CPApp && window.CPApp.filterExpCard('celtiis')">
             <div class="exp-mini-lbl" style="color:var(--celtiis);">CELTIIS</div>
             <div id="expSum_celtiis" class="exp-mini-val">0 F</div>
             <div id="expCnt_celtiis" class="exp-mini-cnt">0 dép.</div>
           </div>
-          <div class="exp-mini-card" data-exp-filter="momo_pay">
+          <div class="exp-mini-card" data-exp-filter="momo_pay" onclick="window.CPApp && window.CPApp.filterExpCard('momo_pay')">
             <div class="exp-mini-lbl" style="color:var(--momo-pay);">MOMO PAY</div>
             <div id="expSum_momo_pay" class="exp-mini-val">0 F</div>
             <div id="expCnt_momo_pay" class="exp-mini-cnt">0 dép.</div>
           </div>
-          <div class="exp-mini-card" data-exp-filter="moov_pay">
+          <div class="exp-mini-card" data-exp-filter="moov_pay" onclick="window.CPApp && window.CPApp.filterExpCard('moov_pay')">
             <div class="exp-mini-lbl" style="color:#a5b4fc;">MOOV PAY</div>
             <div id="expSum_moov_pay" class="exp-mini-val">0 F</div>
             <div id="expCnt_moov_pay" class="exp-mini-cnt">0 dép.</div>
@@ -698,22 +845,22 @@
         <div id="expDetailsPanel" class="exp-details-panel hidden">
           <div class="flex-between" style="margin-bottom:8px;">
             <span class="label-xs" style="color:#fda4af; margin:0;">Détail des dépenses</span>
-            <button type="button" class="btn-sm btn-exp" id="quickAddExpBtn">+ Nouvelle dépense</button>
+            <button type="button" class="btn-sm btn-exp" id="quickAddExpBtn" onclick="window.CPApp && window.CPApp.goAddExpense()">+ Nouvelle dépense</button>
           </div>
           <div class="quick-chips" id="expPanelFilterChips" style="margin-top:0; margin-bottom:10px;">
-            <button type="button" class="chip-btn active-exp-chip" data-ef="all">Toutes</button>
-            <button type="button" class="chip-btn" data-ef="cash">Espèces</button>
-            <button type="button" class="chip-btn" data-ef="mtn">MTN</button>
-            <button type="button" class="chip-btn" data-ef="moov">Moov</button>
-            <button type="button" class="chip-btn" data-ef="celtiis">Celtiis</button>
-            <button type="button" class="chip-btn" data-ef="momo_pay">MoMo Pay</button>
-            <button type="button" class="chip-btn" data-ef="moov_pay">Moov Pay</button>
+            <button type="button" class="chip-btn active-exp-chip" data-ef="all" onclick="window.CPApp && window.CPApp.setExpChip('all')">Toutes</button>
+            <button type="button" class="chip-btn" data-ef="cash" onclick="window.CPApp && window.CPApp.setExpChip('cash')">Espèces</button>
+            <button type="button" class="chip-btn" data-ef="mtn" onclick="window.CPApp && window.CPApp.setExpChip('mtn')">MTN</button>
+            <button type="button" class="chip-btn" data-ef="moov" onclick="window.CPApp && window.CPApp.setExpChip('moov')">Moov</button>
+            <button type="button" class="chip-btn" data-ef="celtiis" onclick="window.CPApp && window.CPApp.setExpChip('celtiis')">Celtiis</button>
+            <button type="button" class="chip-btn" data-ef="momo_pay" onclick="window.CPApp && window.CPApp.setExpChip('momo_pay')">MoMo Pay</button>
+            <button type="button" class="chip-btn" data-ef="moov_pay" onclick="window.CPApp && window.CPApp.setExpChip('moov_pay')">Moov Pay</button>
           </div>
           <div id="expDetailsList"></div>
         </div>
       </section>
 
-      <!-- 3. BANDEAU URGENCES OPÉRATEURS -->
+      <!-- 5. BANDEAU URGENCES OPÉRATEURS -->
       <section class="emergency-banner" aria-label="Urgences opérateurs">
         <span class="label-xs" style="margin-bottom:7px;">Urgences Opérateurs (Appel Direct)</span>
         <div class="emergency-grid">
@@ -727,13 +874,13 @@
     <!-- ==================== ONGLET 1 : + SAISIE ==================== -->
     <section id="tab-saisie" class="tab-panel">
       <div class="mode-switch">
-        <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk">📱 Opération Client</button>
-        <button type="button" id="modeExpBtn" class="mode-btn">💸 Dépense Personnelle</button>
+        <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setSaisieMode('kiosk')">📱 Opération Client</button>
+        <button type="button" id="modeExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setSaisieMode('exp')">💸 Dépense Personnelle</button>
       </div>
 
       <!-- MODE OPÉRATION CLIENT -->
       <div id="saisieKioskWrap">
-        <form id="opForm" class="card">
+        <form id="opForm" class="card" onsubmit="return window.CPApp ? window.CPApp.submitOpForm(event) : false;">
           <div class="grid-2 form-group">
             <div>
               <label class="label-xs" for="opDate">Date</label>
@@ -748,42 +895,53 @@
           <div class="form-group">
             <span class="label-xs">Compte / Réseau</span>
             <div class="grid-3" style="margin-bottom:6px;" id="netSelectorTop">
-              <button type="button" class="net-pill mtn active" data-net="mtn">MTN</button>
-              <button type="button" class="net-pill moov" data-net="moov">Moov</button>
-              <button type="button" class="net-pill celtiis" data-net="celtiis">Celtiis</button>
+              <button type="button" class="net-pill mtn active" data-net="mtn" onclick="window.CPApp && window.CPApp.selectNet('mtn')">MTN</button>
+              <button type="button" class="net-pill moov" data-net="moov" onclick="window.CPApp && window.CPApp.selectNet('moov')">Moov</button>
+              <button type="button" class="net-pill celtiis" data-net="celtiis" onclick="window.CPApp && window.CPApp.selectNet('celtiis')">Celtiis</button>
             </div>
             <div class="grid-2" id="netSelectorPay">
-              <button type="button" class="net-pill momo_pay" data-net="momo_pay">MoMo Pay</button>
-              <button type="button" class="net-pill moov_pay" data-net="moov_pay">Moov Pay</button>
+              <button type="button" class="net-pill momo_pay" data-net="momo_pay" onclick="window.CPApp && window.CPApp.selectNet('momo_pay')">MoMo Pay</button>
+              <button type="button" class="net-pill moov_pay" data-net="moov_pay" onclick="window.CPApp && window.CPApp.selectNet('moov_pay')">Moov Pay</button>
             </div>
           </div>
 
           <div class="form-group">
             <span class="label-xs">Type d'opération</span>
             <div class="op-grid" id="typeSelector">
-              <button type="button" class="op-pill active" data-type="retrait">Retrait</button>
-              <button type="button" class="op-pill" data-type="depot">Dépôt</button>
-              <button type="button" class="op-pill full-span" data-type="encaissement_pay">Encaissement Pay (Paiement Marchand)</button>
-              <button type="button" class="op-pill" data-type="credit">Crédit Simple</button>
-              <button type="button" class="op-pill" data-type="forfait">Forfait Appel / Net</button>
+              <button type="button" class="op-pill active" data-type="retrait" onclick="window.CPApp && window.CPApp.selectOpType('retrait')">Retrait</button>
+              <button type="button" class="op-pill" data-type="depot" onclick="window.CPApp && window.CPApp.selectOpType('depot')">Dépôt</button>
+              <button type="button" class="op-pill" data-type="credit" onclick="window.CPApp && window.CPApp.selectOpType('credit')">Crédit Simple</button>
+              <button type="button" class="op-pill" data-type="forfait" onclick="window.CPApp && window.CPApp.selectOpType('forfait')">Forfait Appel</button>
+              <button type="button" class="op-pill" data-type="forfait_appel_internet" onclick="window.CPApp && window.CPApp.selectOpType('forfait_appel_internet')">Forfait Appel + Internet</button>
+              <button type="button" class="op-pill" data-type="forfait_internet" onclick="window.CPApp && window.CPApp.selectOpType('forfait_internet')">Forfait Internet</button>
+              <button type="button" class="op-pill full-span hidden" id="opPillEncaissement" data-type="encaissement_pay" onclick="window.CPApp && window.CPApp.selectOpType('encaissement_pay')">Encaissement Pay (Paiement Marchand)</button>
+              <button type="button" class="op-pill full-span hidden" id="opPillDecaissement" data-type="decaissement_pay" onclick="window.CPApp && window.CPApp.selectOpType('decaissement_pay')">Décaissement Pay (Sortie Marchand)</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="label-xs" for="opAmount">Montant (FCFA)</label>
-            <input type="number" id="opAmount" class="input-ctrl" placeholder="Ex: 10000" min="1" step="1" inputmode="numeric" required />
+            <label class="label-xs" for="opAmount">Montant de l'opération (FCFA)</label>
+            <input type="number" id="opAmount" class="input-ctrl" placeholder="Ex: 8500" min="1" step="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.updateKioskLive(true)" />
             <div class="quick-chips" id="quickAmounts">
-              <button type="button" class="chip-btn" data-amt="1000">1 000</button>
-              <button type="button" class="chip-btn" data-amt="5000">5 000</button>
-              <button type="button" class="chip-btn" data-amt="10000">10 000</button>
-              <button type="button" class="chip-btn" data-amt="20000">20 000</button>
-              <button type="button" class="chip-btn" data-amt="50000">50 000</button>
-              <button type="button" class="chip-btn" data-amt="100000">100 000</button>
+              <button type="button" class="chip-btn" data-amt="1000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(1000)">1 000</button>
+              <button type="button" class="chip-btn" data-amt="2000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(2000)">2 000</button>
+              <button type="button" class="chip-btn" data-amt="5000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(5000)">5 000</button>
+              <button type="button" class="chip-btn" data-amt="10000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(10000)">10 000</button>
+              <button type="button" class="chip-btn" data-amt="25000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(25000)">25 000</button>
+              <button type="button" class="chip-btn" data-amt="50000" onclick="window.CPApp && window.CPApp.setQuickOpAmt(50000)">50 000</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="background:rgba(251,146,60,0.08); border:1px solid var(--rel-bd); border-radius:12px; padding:10px;">
+            <label class="label-xs" for="opReliquatInput" style="color:#fdba74;">⏳ Reliquat à rendre au client (FCFA — Optionnel)</label>
+            <input type="number" id="opReliquatInput" class="input-ctrl" value="0" min="0" step="1" inputmode="numeric" placeholder="0" oninput="window.CPApp && window.CPApp.updateKioskLive(false)" />
+            <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+              Si &gt; 0 : ajouté en caisse (<strong>Espèces Disponible</strong>) et enregistré dans <strong>Reliquats à Payer</strong>.
             </div>
           </div>
 
           <div class="form-group">
-            <label class="label-xs" for="opPhone">Numéro client (Bénin 10 chiffres — Optionnel)</label>
+            <label class="label-xs" for="opPhone">Numéro / Référence client (Bénin 10 chiffres — Optionnel)</label>
             <input type="tel" id="opPhone" class="input-ctrl" placeholder="Ex: 01 97 45 12 80" autocomplete="off" />
           </div>
 
@@ -815,7 +973,7 @@
 
           <div class="form-group">
             <label class="label-xs" for="opNote">Note / Référence (Optionnel)</label>
-            <input type="text" id="opNote" class="input-ctrl" placeholder="Ex: client régulier, marchand, référence..." />
+            <input type="text" id="opNote" class="input-ctrl" placeholder="Ex: client régulier, billet 10 000 F..." />
           </div>
 
           <button type="submit" class="btn-primary">Enregistrer l'opération</button>
@@ -824,43 +982,47 @@
 
       <!-- MODE DÉPENSE PERSONNELLE -->
       <div id="saisieExpWrap" class="hidden">
-        <form id="expForm" class="card" style="border-color:var(--exp-bd);">
+        <form id="expForm" class="card" style="border-color:var(--exp-bd);" onsubmit="return window.CPApp ? window.CPApp.submitExpForm(event) : false;">
           <div class="form-group">
             <span class="label-xs" style="color:#fda4af;">Réseau / Catégorie de sortie</span>
             <div class="grid-3" style="margin-bottom:6px;" id="expSourceTop">
-              <button type="button" class="net-pill cash active" data-esrc="cash">💵 Espèces</button>
-              <button type="button" class="net-pill mtn" data-esrc="mtn">MTN</button>
-              <button type="button" class="net-pill moov" data-esrc="moov">Moov</button>
+              <button type="button" class="net-pill cash active" data-esrc="cash" onclick="window.CPApp && window.CPApp.selectExpSource('cash')">💵 Espèces</button>
+              <button type="button" class="net-pill mtn" data-esrc="mtn" onclick="window.CPApp && window.CPApp.selectExpSource('mtn')">MTN</button>
+              <button type="button" class="net-pill moov" data-esrc="moov" onclick="window.CPApp && window.CPApp.selectExpSource('moov')">Moov</button>
             </div>
             <div class="grid-3" id="expSourceBot">
-              <button type="button" class="net-pill celtiis" data-esrc="celtiis">Celtiis</button>
-              <button type="button" class="net-pill momo_pay" data-esrc="momo_pay">MoMo Pay</button>
-              <button type="button" class="net-pill moov_pay" data-esrc="moov_pay">Moov Pay</button>
+              <button type="button" class="net-pill celtiis" data-esrc="celtiis" onclick="window.CPApp && window.CPApp.selectExpSource('celtiis')">Celtiis</button>
+              <button type="button" class="net-pill momo_pay" data-esrc="momo_pay" onclick="window.CPApp && window.CPApp.selectExpSource('momo_pay')">MoMo Pay</button>
+              <button type="button" class="net-pill moov_pay" data-esrc="moov_pay" onclick="window.CPApp && window.CPApp.selectExpSource('moov_pay')">Moov Pay</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="label-xs" for="expNature">Nature de la dépense</label>
-            <input type="text" id="expNature" class="input-ctrl" placeholder="Ex: Carburant, Repas, Loyer kiosque..." required />
+            <label class="label-xs" for="expNature">Nature / Motif de la dépense</label>
+            <input type="text" id="expNature" class="input-ctrl" placeholder="Ex: Carburant, Repas, Transfert perso..." required />
             <div class="quick-chips" id="expNatureChips">
-              <button type="button" class="chip-btn" data-nat="Carburant">Carburant</button>
-              <button type="button" class="chip-btn" data-nat="Repas">Repas</button>
-              <button type="button" class="chip-btn" data-nat="Loyer kiosque">Loyer kiosque</button>
-              <button type="button" class="chip-btn" data-nat="Transport">Transport</button>
-              <button type="button" class="chip-btn" data-nat="Famille">Famille</button>
-              <button type="button" class="chip-btn" data-nat="Autre">Autre</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Carburant')">Carburant</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Repas')">Repas</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Loyer kiosque')">Loyer kiosque</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Transport')">Transport</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Famille')">Famille</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setExpNature('Autre')">Autre</button>
             </div>
           </div>
 
           <div class="form-group">
             <label class="label-xs" for="expAmount">Montant (FCFA)</label>
-            <input type="number" id="expAmount" class="input-ctrl" placeholder="Ex: 2000" min="1" inputmode="numeric" required />
+            <input type="number" id="expAmount" class="input-ctrl" placeholder="Ex: 5000" min="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.updateExpLive()" />
             <div class="quick-chips" id="expQuickAmounts">
-              <button type="button" class="chip-btn" data-eamt="500">500</button>
-              <button type="button" class="chip-btn" data-eamt="1000">1 000</button>
-              <button type="button" class="chip-btn" data-eamt="2000">2 000</button>
-              <button type="button" class="chip-btn" data-eamt="5000">5 000</button>
-              <button type="button" class="chip-btn" data-eamt="10000">10 000</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(500)">500</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(1000)">1 000</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(2000)">2 000</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(5000)">5 000</button>
+              <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(10000)">10 000</button>
+            </div>
+            <div id="expDepositCommPreview" class="comm-preview-pill hidden">
+              <span id="expDepositCommLabel">Commission Dépôt PDV générée : +0 FCFA (Grille MTN)</span>
+              <span class="badge badge-comm">Auto</span>
             </div>
           </div>
 
@@ -873,6 +1035,11 @@
               <label class="label-xs" for="expTime">Heure</label>
               <input type="time" id="expTime" class="input-ctrl" required />
             </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label-xs" for="expNote">Note complémentaire (Optionnel)</label>
+            <input type="text" id="expNote" class="input-ctrl" placeholder="Ex: précision, bénéficiaire..." />
           </div>
 
           <div class="live-box" style="border-color:var(--exp-bd);">
@@ -898,11 +1065,11 @@
     <!-- ==================== ONGLET 2 : CAHIER ==================== -->
     <section id="tab-cahier" class="tab-panel hidden">
       <div class="card">
-        <span class="label-xs" style="color:var(--moov);">Recherche rapide par numéro de téléphone</span>
+        <span class="label-xs" style="color:var(--moov);">Recherche rapide par numéro ou référence</span>
         <div class="search-wrap">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="tel" id="phoneSearchInput" class="search-input" placeholder="Ex: 01 97 45 12 80 ou 97451280" autocomplete="off" />
-          <button type="button" id="clearSearchBtn" class="search-clear hidden">&times;</button>
+          <input type="text" id="phoneSearchInput" class="search-input" placeholder="Ex: 01 97 45 12 80 ou note..." autocomplete="off" oninput="window.CPApp && window.CPApp.renderCahier()" />
+          <button type="button" id="clearSearchBtn" class="search-clear hidden" onclick="window.CPApp && window.CPApp.clearSearch()">&times;</button>
         </div>
         <div id="searchStatusMsg" style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">
           Tolère espaces, tirets et préfixes +229 / 01 (toutes dates).
@@ -910,13 +1077,13 @@
       </div>
 
       <div class="mode-switch">
-        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk">Journal Opérations</button>
-        <button type="button" id="cahierViewExpBtn" class="mode-btn">Journal Dépenses</button>
+        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setCahierView('ops')">Journal Opérations</button>
+        <button type="button" id="cahierViewExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('exp')">Journal Dépenses</button>
       </div>
 
       <div class="card">
         <div class="form-group" style="margin-bottom:8px;">
-          <select id="filterPeriod" class="select-ctrl" style="padding:8px 10px; font-size:12.5px;">
+          <select id="filterPeriod" class="select-ctrl" style="padding:8px 10px; font-size:14px;" onchange="window.CPApp && window.CPApp.renderCahier()">
             <option value="today">Aujourd'hui</option>
             <option value="7days">7 derniers jours</option>
             <option value="month">Ce mois</option>
@@ -927,7 +1094,7 @@
         <div class="quick-chips" id="cahierFilterChips" style="margin-top:0; margin-bottom:10px;"></div>
 
         <div class="flex-wrap">
-          <button type="button" id="exportCsvBtn" class="btn-sm btn-blue" style="flex:1;">⬇️ Exporter CSV</button>
+          <button type="button" id="exportCsvBtn" class="btn-sm btn-blue" style="flex:1;" onclick="window.CPApp && window.CPApp.exportCSV()">⬇️ Exporter CSV</button>
         </div>
       </div>
 
@@ -939,8 +1106,8 @@
           Ajoute quelques opérations et dépenses marquées <strong>EXEMPLE</strong> sans modifier vos vrais soldes. « Effacer les exemples » supprime uniquement les lignes EXEMPLE.
         </div>
         <div class="flex-wrap">
-          <button type="button" id="addDemoBtn" class="btn-sm btn-purple">+ Ajouter exemples</button>
-          <button type="button" id="clearDemoBtn" class="btn-sm btn-danger">Effacer les exemples</button>
+          <button type="button" id="addDemoBtn" class="btn-sm btn-purple" onclick="window.CPApp && window.CPApp.addDemoData()">+ Ajouter exemples</button>
+          <button type="button" id="clearDemoBtn" class="btn-sm btn-danger" onclick="window.CPApp && window.CPApp.clearDemoData()">Effacer les exemples</button>
         </div>
       </div>
     </section>
@@ -950,21 +1117,20 @@
       <div class="card">
         <span class="label-xs" style="color:var(--moov);">Calculatrice Intelligente Tactile — Comparaison 3 Réseaux</span>
 
-        <!-- Sélecteur de type d'opération -->
-        <div class="grid-4" id="calcOpTypeGrid" style="margin-bottom:10px;">
-          <button type="button" class="net-pill moov active" data-ctype="retrait">Retrait</button>
-          <button type="button" class="net-pill moov" data-ctype="depot">Dépôt</button>
-          <button type="button" class="net-pill moov" data-ctype="credit">Crédit Simple</button>
-          <button type="button" class="net-pill moov" data-ctype="forfait">Forfait Appel</button>
+        <div class="grid-3" id="calcOpTypeGrid" style="margin-bottom:10px;">
+          <button type="button" class="net-pill moov active" data-ctype="retrait" onclick="window.CPApp && window.CPApp.selectCalcType('retrait')">Retrait</button>
+          <button type="button" class="net-pill moov" data-ctype="depot" onclick="window.CPApp && window.CPApp.selectCalcType('depot')">Dépôt</button>
+          <button type="button" class="net-pill moov" data-ctype="credit" onclick="window.CPApp && window.CPApp.selectCalcType('credit')">Crédit Simple</button>
+          <button type="button" class="net-pill moov" data-ctype="forfait" onclick="window.CPApp && window.CPApp.selectCalcType('forfait')">Forfait Appel</button>
+          <button type="button" class="net-pill moov" data-ctype="forfait_appel_internet" onclick="window.CPApp && window.CPApp.selectCalcType('forfait_appel_internet')">Appel + Net</button>
+          <button type="button" class="net-pill moov" data-ctype="forfait_internet" onclick="window.CPApp && window.CPApp.selectCalcType('forfait_internet')">Forfait Net</button>
         </div>
 
-        <!-- Option Mode Frais Inclus (uniquement en Retrait) -->
         <div id="calcFraisInclusWrap" class="mode-switch" style="margin-bottom:10px;">
-          <button type="button" id="calcModeStdBtn" class="mode-btn active-kiosk">Montant à retirer</button>
-          <button type="button" id="calcModeIncBtn" class="mode-btn">Mode Frais Inclus</button>
+          <button type="button" id="calcModeStdBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.selectCalcMode('std')">Montant à retirer</button>
+          <button type="button" id="calcModeIncBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.selectCalcMode('inc')">Mode Frais Inclus</button>
         </div>
 
-        <!-- Écran tactile + champ clavier -->
         <div class="calc-display-box">
           <div class="calc-display-sub">
             <span id="calcDisplayModeLbl">MONTANT RETRAIT (FCFA)</span>
@@ -974,94 +1140,92 @@
         </div>
 
         <div class="form-group" style="margin-bottom:9px;">
-          <input type="number" id="calcAmtInput" class="input-ctrl" placeholder="Saisir au clavier ou utiliser le pavé ci-dessous..." min="0" inputmode="numeric" style="text-align:right; font-size:16px;" />
+          <input type="number" id="calcAmtInput" class="input-ctrl" placeholder="Saisir au clavier ou utiliser le pavé ci-dessous..." min="0" inputmode="numeric" style="text-align:right; font-size:16px;" oninput="window.CPApp && window.CPApp.renderCalcTab()" />
         </div>
 
-        <!-- Pavé numérique tactile + ajouts rapides -->
         <div class="keypad-grid" id="touchKeypad">
-          <button type="button" class="key-btn" data-key="7">7</button>
-          <button type="button" class="key-btn" data-key="8">8</button>
-          <button type="button" class="key-btn" data-key="9">9</button>
-          <button type="button" class="key-btn key-plus" data-add="1000">+1 000</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('7')">7</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('8')">8</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('9')">9</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(1000)">+1 000</button>
 
-          <button type="button" class="key-btn" data-key="4">4</button>
-          <button type="button" class="key-btn" data-key="5">5</button>
-          <button type="button" class="key-btn" data-key="6">6</button>
-          <button type="button" class="key-btn key-plus" data-add="5000">+5 000</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('4')">4</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('5')">5</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('6')">6</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(5000)">+5 000</button>
 
-          <button type="button" class="key-btn" data-key="1">1</button>
-          <button type="button" class="key-btn" data-key="2">2</button>
-          <button type="button" class="key-btn" data-key="3">3</button>
-          <button type="button" class="key-btn key-plus" data-add="10000">+10 000</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('1')">1</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('2')">2</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('3')">3</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(10000)">+10 000</button>
 
-          <button type="button" class="key-btn" data-key="0">0</button>
-          <button type="button" class="key-btn" data-key="00">00</button>
-          <button type="button" class="key-btn" data-key="000">000</button>
-          <button type="button" class="key-btn key-plus" data-add="25000">+25 000</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('0')">0</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('00')">00</button>
+          <button type="button" class="key-btn" onclick="window.CPApp && window.CPApp.keypadKey('000')">000</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(25000)">+25 000</button>
 
-          <button type="button" class="key-btn key-clear" data-action="clear">C</button>
-          <button type="button" class="key-btn key-del" data-action="back">⌫</button>
-          <button type="button" class="key-btn key-plus" data-add="50000">+50 000</button>
-          <button type="button" class="key-btn key-plus" data-add="100000">+100 000</button>
+          <button type="button" class="key-btn key-clear" onclick="window.CPApp && window.CPApp.keypadAction('clear')">C</button>
+          <button type="button" class="key-btn key-del" onclick="window.CPApp && window.CPApp.keypadAction('back')">⌫</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(50000)">+50 000</button>
+          <button type="button" class="key-btn key-plus" onclick="window.CPApp && window.CPApp.keypadAdd(100000)">+100 000</button>
         </div>
 
-        <!-- Résultat comparatif instantané MTN / Moov / Celtiis -->
         <div id="calcCompareResults"></div>
       </div>
     </section>
 
     <!-- ==================== ONGLET 4 : GRILLES (TARIFS & COMMISSIONS PDV MODIFIABLES) ==================== -->
     <section id="tab-grilles" class="tab-panel hidden">
-      <!-- Barre d'action sauvegarde / actualisation en haut -->
       <div class="card" style="border-color:var(--moov-bd);">
         <span class="label-xs" style="color:var(--moov);">Tarifs &amp; Commissions PDV Modifiables (MTN • Moov • Celtiis)</span>
         <div class="grid-action-bar">
-          <button type="button" id="saveGridsTopBtn" class="btn-sm btn-green">💾 Enregistrer les modifications</button>
-          <button type="button" id="refreshGridsTopBtn" class="btn-sm btn-blue">🔄 Actualiser</button>
+          <button type="button" id="saveGridsTopBtn" class="btn-sm btn-green" onclick="window.CPApp && window.CPApp.saveDraftTariffs()">💾 Enregistrer les modifications</button>
+          <button type="button" id="refreshGridsTopBtn" class="btn-sm btn-blue" onclick="window.CPApp && window.CPApp.refreshDraftTariffs()">🔄 Actualiser</button>
         </div>
-        <button type="button" id="resetGridsTopBtn" class="btn-sm" style="width:100%; color:#fde68a; border-color:var(--momo-pay-bd);">↺ Rétablir tarifs officiels 2026</button>
+        <button type="button" id="resetGridsTopBtn" class="btn-sm" style="width:100%; color:#fde68a; border-color:var(--momo-pay-bd);" onclick="window.CPApp && window.CPApp.resetDefaultTariffs()">↺ Rétablir tarifs officiels 2026</button>
       </div>
 
-      <!-- Sélecteur d'opérateur -->
       <div class="grid-4" id="gridSubTabs" style="margin-bottom:12px;">
-        <button type="button" class="net-pill mtn active" data-gtab="mtn">MTN</button>
-        <button type="button" class="net-pill moov" data-gtab="moov">Moov</button>
-        <button type="button" class="net-pill celtiis" data-gtab="celtiis">Celtiis</button>
-        <button type="button" class="net-pill comp" data-gtab="compare">Comparateur</button>
+        <button type="button" class="net-pill mtn active" data-gtab="mtn" onclick="window.CPApp && window.CPApp.selectGridTab('mtn')">MTN</button>
+        <button type="button" class="net-pill moov" data-gtab="moov" onclick="window.CPApp && window.CPApp.selectGridTab('moov')">Moov</button>
+        <button type="button" class="net-pill celtiis" data-gtab="celtiis" onclick="window.CPApp && window.CPApp.selectGridTab('celtiis')">Celtiis</button>
+        <button type="button" class="net-pill comp" data-gtab="compare" onclick="window.CPApp && window.CPApp.selectGridTab('compare')">Comparateur</button>
       </div>
 
       <div id="gridEditorContainer"></div>
 
-      <!-- Barre d'action sauvegarde / actualisation en bas -->
       <div class="card" style="border-color:var(--cash-bd);">
         <div class="grid-action-bar" style="margin-bottom:0;">
-          <button type="button" id="saveGridsBotBtn" class="btn-sm btn-green">💾 Enregistrer les modifications</button>
-          <button type="button" id="refreshGridsBotBtn" class="btn-sm btn-blue">🔄 Actualiser</button>
+          <button type="button" id="saveGridsBotBtn" class="btn-sm btn-green" onclick="window.CPApp && window.CPApp.saveDraftTariffs()">💾 Enregistrer les modifications</button>
+          <button type="button" id="refreshGridsBotBtn" class="btn-sm btn-blue" onclick="window.CPApp && window.CPApp.refreshDraftTariffs()">🔄 Actualiser</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ONGLET 5 : RELEVÉ DE SITUATION ==================== -->
+    <!-- ==================== ONGLET 5 : RELEVÉ DE SITUATION & SAUVEGARDE ==================== -->
     <section id="tab-releve" class="tab-panel hidden">
       <div id="releveControlsCard" class="card">
         <span class="label-xs" style="color:var(--moov);">Paramètres du Relevé de Situation</span>
 
         <div class="preset-grid" id="relPresetGrid">
-          <button type="button" class="preset-btn active" data-preset="mensuel">Mensuel</button>
-          <button type="button" class="preset-btn" data-preset="trimestriel">Trimestriel</button>
-          <button type="button" class="preset-btn" data-preset="semaine">Semaine</button>
-          <button type="button" class="preset-btn" data-preset="perso">Personnalisée</button>
+          <button type="button" class="preset-btn" data-preset="today" onclick="window.CPApp && window.CPApp.setRelPreset('today')">Aujourd'hui</button>
+          <button type="button" class="preset-btn" data-preset="semaine" onclick="window.CPApp && window.CPApp.setRelPreset('semaine')">Semaine</button>
+          <button type="button" class="preset-btn active" data-preset="mensuel" onclick="window.CPApp && window.CPApp.setRelPreset('mensuel')">Ce mois</button>
+          <button type="button" class="preset-btn" data-preset="trimestriel" onclick="window.CPApp && window.CPApp.setRelPreset('trimestriel')">Trimestre</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <button type="button" class="preset-btn" style="width:100%;" data-preset="perso" onclick="window.CPApp && window.CPApp.setRelPreset('perso')">📅 Période personnalisée (Date début / Date fin)</button>
         </div>
 
         <div id="relWrapMensuel" class="form-group">
           <label class="label-xs" for="relMonthInput">Mois sélectionné</label>
-          <input type="month" id="relMonthInput" class="input-ctrl" style="padding:9px 11px; font-size:14px;" />
+          <input type="month" id="relMonthInput" class="input-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()" />
         </div>
 
         <div id="relWrapTrimestriel" class="grid-2 form-group hidden">
           <div>
             <label class="label-xs" for="relQuarterSelect">Trimestre</label>
-            <select id="relQuarterSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+            <select id="relQuarterSelect" class="select-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()">
               <option value="1">T1 (Jan – Mar)</option>
               <option value="2">T2 (Avr – Juin)</option>
               <option value="3">T3 (Juil – Sep)</option>
@@ -1070,24 +1234,24 @@
           </div>
           <div>
             <label class="label-xs" for="relYearSelect">Année</label>
-            <select id="relYearSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;"></select>
+            <select id="relYearSelect" class="select-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()"></select>
           </div>
         </div>
 
         <div id="relWrapPerso" class="grid-2 form-group hidden">
           <div>
             <label class="label-xs" for="relDateStart">Date début</label>
-            <input type="date" id="relDateStart" class="input-ctrl" style="padding:9px; font-size:13.5px;" />
+            <input type="date" id="relDateStart" class="input-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()" />
           </div>
           <div>
             <label class="label-xs" for="relDateEnd">Date fin</label>
-            <input type="date" id="relDateEnd" class="input-ctrl" style="padding:9px; font-size:13.5px;" />
+            <input type="date" id="relDateEnd" class="input-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()" />
           </div>
         </div>
 
         <div class="form-group">
           <label class="label-xs" for="relScopeSelect">Filtre par compte / réseau</label>
-          <select id="relScopeSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+          <select id="relScopeSelect" class="select-ctrl" onchange="window.CPApp && window.CPApp.renderReleve()">
             <option value="all">Tous (MTN, Moov, Celtiis, MoMo Pay, Moov Pay)</option>
             <option value="mtn">MTN uniquement</option>
             <option value="moov">Moov uniquement</option>
@@ -1099,16 +1263,29 @@
 
         <label class="check-row" style="margin-bottom:0;">
           <span style="font-size:12px; color:var(--text-muted); font-weight:700;">Inclure les opérations d'exemple</span>
-          <input type="checkbox" id="relIncludeDemo" />
+          <input type="checkbox" id="relIncludeDemo" onchange="window.CPApp && window.CPApp.renderReleve()" />
         </label>
       </div>
 
       <div id="releveExportCard" class="card" style="border-color:var(--cash-bd); background:linear-gradient(155deg, rgba(16,185,129,0.1), #131c31 70%);">
-        <span class="label-xs" style="color:#6ee7b7;">Export &amp; Partage (100 % Hors-Ligne)</span>
-        <button type="button" id="relSharePdfBtn" class="btn-primary pdf-share">📄 Partager PDF (WhatsApp)</button>
+        <span class="label-xs" style="color:#6ee7b7;">Export &amp; Partage PDF (100 % Hors-Ligne)</span>
+        <button type="button" id="relSharePdfBtn" class="btn-primary pdf-share" onclick="window.CPApp && window.CPApp.shareRelevePDF()">📄 Partager PDF (WhatsApp)</button>
         <div class="export-grid">
-          <button type="button" id="relDownloadPdfBtn" class="btn-sm btn-blue">⬇️ Télécharger PDF</button>
-          <button type="button" id="relShareTextBtn" class="btn-sm btn-green">💬 Envoyer résumé texte WhatsApp</button>
+          <button type="button" id="relDownloadPdfBtn" class="btn-sm btn-blue" onclick="window.CPApp && window.CPApp.downloadRelevePDF()">⬇️ Télécharger PDF</button>
+          <button type="button" id="relShareTextBtn" class="btn-sm btn-green" onclick="window.CPApp && window.CPApp.shareReleveWhatsAppText()">💬 Envoyer résumé texte WhatsApp</button>
+        </div>
+
+        <!-- Bloc Sauvegarde & Restauration Complète (Anti-perte) -->
+        <div class="backup-box">
+          <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte)</span>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:9px;">
+            Sauvegardez l'intégralité de votre cahier (6 soldes, opérations, reliquats, dépenses, commissions, grilles) sur Google Drive, Fichiers ou WhatsApp.
+          </div>
+          <div class="flex-wrap" style="gap:8px;">
+            <button type="button" class="btn-sm btn-green" style="flex:1;" id="relExportBackupBtn" onclick="window.CPApp && window.CPApp.exportFullBackupJSON()">📤 Exporter Sauvegarde Complète (.json)</button>
+            <button type="button" class="btn-sm btn-blue" style="flex:1;" id="relImportBackupBtn" onclick="window.CPApp && window.CPApp.triggerBackupImport()">📥 Restaurer depuis un fichier (.json)</button>
+          </div>
+          <div id="relBackupPreviewContainer"></div>
         </div>
       </div>
 
@@ -1117,7 +1294,7 @@
           <div class="flex-between" style="align-items:flex-start;">
             <div>
               <div class="rel-title">RELEVÉ DE SITUATION</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Cahier de Point — Bénin (v9)</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Cahier de Point — Bénin (v12)</div>
             </div>
             <span id="relScopeBadge" class="badge badge-moov">Tous comptes</span>
           </div>
@@ -1139,13 +1316,31 @@
             <div id="relKpiVol" class="synth-tile-val">0 F</div>
           </div>
           <div class="synth-tile">
-            <div class="synth-tile-lbl">Activité période</div>
-            <div id="relKpiOpsCnt" class="synth-tile-val" style="font-size:13.5px;">0 op. · 0 dép.</div>
+            <div class="synth-tile-lbl">Reliquats en attente</div>
+            <div id="relKpiRelPending" class="synth-tile-val text-orange">0 FCFA</div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:var(--comm-bd);">
+          <span class="label-xs" style="color:#e9d5ff;">🏆 Compte Commissions PDV par Réseau (Période)</span>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Commission</th>
+                  <th class="num">Retraits</th>
+                  <th class="num">Dépôts</th>
+                  <th class="num">Crédits/Forf.</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="relSubCommBody"></tbody>
+            </table>
           </div>
         </div>
 
         <div class="card">
-          <span class="label-xs" style="color:var(--moov);">Revenus Commissions PDV par Opérateur</span>
+          <span class="label-xs" style="color:var(--moov);">Revenus Commissions PDV par Compte</span>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
@@ -1208,7 +1403,7 @@
         <div class="card">
           <div class="flex-between no-print" style="margin-bottom:8px;">
             <span class="label-xs" style="margin:0; color:var(--moov);" id="relOpsSectionTitle">Journal des Opérations (0)</span>
-            <button type="button" id="relToggleOpsBtn" class="btn-sm" style="padding:5px 10px;">Déplier ▾</button>
+            <button type="button" id="relToggleOpsBtn" class="btn-sm" style="padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.toggleRelOps()">Déplier ▾</button>
           </div>
           <div id="relOpsListWrap" class="hidden">
             <div id="relOpsList"></div>
@@ -1218,44 +1413,47 @@
     </section>
   </main>
 
+  <!-- CHAMP FICHIER CACHÉ POUR RESTAURATION JSON -->
+  <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" onchange="window.CPApp && this.files && this.files[0] && window.CPApp.handleBackupFile(this.files[0])" />
+
   <!-- BARRE DE NAVIGATION FIXE EN BAS (5 ONGLETS) -->
   <nav class="bottom-nav" aria-label="Navigation principale">
     <div class="nav-inner">
-      <button type="button" class="nav-btn active" data-tab="saisie">
+      <button type="button" class="nav-btn active" data-tab="saisie" onclick="window.CPApp && window.CPApp.switchTab('saisie')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>+ Saisie</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="cahier">
+      <button type="button" class="nav-btn" data-tab="cahier" onclick="window.CPApp && window.CPApp.switchTab('cahier')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span>Cahier</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="calc">
+      <button type="button" class="nav-btn" data-tab="calc" onclick="window.CPApp && window.CPApp.switchTab('calc')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
         <span>Calculatrice</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="grilles">
+      <button type="button" class="nav-btn" data-tab="grilles" onclick="window.CPApp && window.CPApp.switchTab('grilles')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
         <span>Grilles</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="releve">
+      <button type="button" class="nav-btn" data-tab="releve" onclick="window.CPApp && window.CPApp.switchTab('releve')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Relevé</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODALE AJUSTEMENT / APPROVISIONNEMENT / TRANSFERT (3 MODES) -->
+  <!-- MODALE 1 : AJUSTEMENT / APPROVISIONNEMENT / TRANSFERT / SAUVEGARDE -->
   <div id="balanceModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="flex-between" style="margin-bottom:12px;">
-        <div style="font-size:16px; font-weight:800;">⚙️ Ajuster / Approv.</div>
-        <button type="button" id="closeBalanceModalBtn" class="btn-sm" style="padding:5px 11px;">&times;</button>
+        <div style="font-size:16px; font-weight:800;">⚙️ Ajuster / Approv. &amp; Sauvegarde</div>
+        <button type="button" id="closeBalanceModalBtn" class="btn-sm" style="padding:5px 11px;" onclick="window.CPApp && window.CPApp.closeBalanceModal()">&times;</button>
       </div>
 
       <div class="mode-switch-3">
-        <button type="button" id="balTabApprovBtn" class="mode-btn active-kiosk">Approvisionner (+)</button>
-        <button type="button" id="balTabExactBtn" class="mode-btn">Soldes exacts (=)</button>
-        <button type="button" id="balTabTransferBtn" class="mode-btn">Transfert (⇄)</button>
+        <button type="button" id="balTabApprovBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setBalModalTab('approv')">Approvisionner (+)</button>
+        <button type="button" id="balTabExactBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setBalModalTab('exact')">Soldes exacts (=)</button>
+        <button type="button" id="balTabTransferBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setBalModalTab('transfer')">Transfert (⇄)</button>
       </div>
 
       <!-- MODE 1 : APPROVISIONNER (+) -->
@@ -1275,13 +1473,13 @@
           <label class="label-xs" for="approvAmountInput">Montant à ajouter (FCFA)</label>
           <input type="number" id="approvAmountInput" class="input-ctrl" placeholder="Ex: 50000" min="1" inputmode="numeric" />
           <div class="quick-chips" id="approvQuickChips">
-            <button type="button" class="chip-btn" data-apamt="10000">+10 000</button>
-            <button type="button" class="chip-btn" data-apamt="25000">+25 000</button>
-            <button type="button" class="chip-btn" data-apamt="50000">+50 000</button>
-            <button type="button" class="chip-btn" data-apamt="100000">+100 000</button>
+            <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.addApprovQuick(10000)">+10 000</button>
+            <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.addApprovQuick(25000)">+25 000</button>
+            <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.addApprovQuick(50000)">+50 000</button>
+            <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.addApprovQuick(100000)">+100 000</button>
           </div>
         </div>
-        <button type="button" id="confirmApprovAddBtn" class="btn-primary">Ajouter le capital (+)</button>
+        <button type="button" id="confirmApprovAddBtn" class="btn-primary" onclick="window.CPApp && window.CPApp.confirmApprovAdd()">Ajouter le capital (+)</button>
       </div>
 
       <!-- MODE 2 : SOLDES EXACTS (=) -->
@@ -1317,10 +1515,10 @@
           </div>
         </div>
 
-        <button type="button" id="zeroAllBalancesBtn" class="btn-sm" style="width:100%; margin-bottom:10px; border-color:var(--exp-bd); color:#fda4af;">
+        <button type="button" id="zeroAllBalancesBtn" class="btn-sm" style="width:100%; margin-bottom:10px; border-color:var(--exp-bd); color:#fda4af;" onclick="window.CPApp && window.CPApp.zeroAllExact()">
           Remettre les 6 soldes à 0 FCFA
         </button>
-        <button type="button" id="confirmExactBalancesBtn" class="btn-primary">Enregistrer les 6 soldes exacts</button>
+        <button type="button" id="confirmExactBalancesBtn" class="btn-primary" onclick="window.CPApp && window.CPApp.confirmExactBalances()">Enregistrer les 6 soldes exacts</button>
       </div>
 
       <!-- MODE 3 : TRANSFERT ENTRE COMPTES -->
@@ -1351,8 +1549,84 @@
           <label class="label-xs" for="transferAmountInput">Montant à transférer (FCFA)</label>
           <input type="number" id="transferAmountInput" class="input-ctrl" placeholder="Ex: 50000" min="1" inputmode="numeric" />
         </div>
-        <button type="button" id="confirmTransferBtn" class="btn-primary">Valider le transfert ⇄</button>
+        <button type="button" id="confirmTransferBtn" class="btn-primary" onclick="window.CPApp && window.CPApp.confirmTransfer()">Valider le transfert ⇄</button>
       </div>
+
+      <!-- BLOC SAUVEGARDE & RESTAURATION COMPLÈTE -->
+      <div class="backup-box">
+        <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte)</span>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:9px;">
+          Exportez un fichier .json complet vers Google Drive, Fichiers ou WhatsApp, ou restaurez vos données en un clic.
+        </div>
+        <div class="flex-wrap" style="gap:8px;">
+          <button type="button" class="btn-sm btn-green" style="flex:1;" id="modalExportBackupBtn" onclick="window.CPApp && window.CPApp.exportFullBackupJSON()">📤 Exporter Sauvegarde Complète (.json)</button>
+          <button type="button" class="btn-sm btn-blue" style="flex:1;" id="modalImportBackupBtn" onclick="window.CPApp && window.CPApp.triggerBackupImport()">📥 Restaurer depuis un fichier (.json)</button>
+        </div>
+        <div id="modalBackupPreviewContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE 2 : RÈGLEMENT DE RELIQUAT (EN ATTENTE OU MANUEL) -->
+  <div id="reliquatPayModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:var(--rel-bd);">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <div id="relModalTitle" style="font-size:16px; font-weight:800; color:#fdba74;">⏳ Règlement de Reliquat</div>
+        <button type="button" id="closeRelPayModalBtn" class="btn-sm" style="padding:5px 11px;" onclick="window.CPApp && window.CPApp.closeRelPayModal()">&times;</button>
+      </div>
+
+      <div id="relExistingInfoBox" class="live-box hidden" style="border-color:var(--rel-bd);">
+        <div class="flex-between" style="margin-bottom:4px;">
+          <span class="badge badge-rel" id="relExistingOriginBadge">MTN</span>
+          <span class="text-muted" style="font-size:11.5px;" id="relExistingCreatedAt">Créé le —</span>
+        </div>
+        <div style="font-size:13px; font-weight:700;" id="relExistingClientLbl">Client : —</div>
+      </div>
+
+      <div class="form-group">
+        <label class="label-xs" for="relPayAmountInput">Montant du reliquat à régler (FCFA)</label>
+        <input type="number" id="relPayAmountInput" class="input-ctrl" placeholder="Ex: 1500" min="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.updateRelPayModalLive()" />
+      </div>
+
+      <div id="relManualFieldsWrap" class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="relManualClientInput">Client / Numéro (Optionnel)</label>
+          <input type="text" id="relManualClientInput" class="input-ctrl" placeholder="Ex: 01 97 45 12 80" />
+        </div>
+        <div>
+          <label class="label-xs" for="relManualNoteInput">Note (Optionnel)</label>
+          <input type="text" id="relManualNoteInput" class="input-ctrl" placeholder="Ex: Monnaie billet 10 000" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="label-xs" style="color:#fdba74;">Choisir le mode de règlement du reliquat</span>
+        <div class="mode-switch-3" id="relPayModeGrid" style="margin-bottom:8px;">
+          <button type="button" class="mode-btn active-rel" data-rmode="cash" onclick="window.CPApp && window.CPApp.selectRelPayMode('cash')">💵 En Espèces</button>
+          <button type="button" class="mode-btn" data-rmode="credit" onclick="window.CPApp && window.CPApp.selectRelPayMode('credit')">📱 Par Vente Crédit</button>
+          <button type="button" class="mode-btn" data-rmode="depot" onclick="window.CPApp && window.CPApp.selectRelPayMode('depot')">📲 Par Dépôt MoMo</button>
+        </div>
+      </div>
+
+      <div id="relPayNetworkWrap" class="form-group hidden">
+        <span class="label-xs">Sélectionner le réseau utilisé</span>
+        <div class="grid-3" id="relPayNetSelector">
+          <button type="button" class="net-pill mtn active" data-rnet="mtn" onclick="window.CPApp && window.CPApp.selectRelPayNet('mtn')">MTN</button>
+          <button type="button" class="net-pill moov" data-rnet="moov" onclick="window.CPApp && window.CPApp.selectRelPayNet('moov')">Moov</button>
+          <button type="button" class="net-pill celtiis" data-rnet="celtiis" onclick="window.CPApp && window.CPApp.selectRelPayNet('celtiis')">Celtiis</button>
+        </div>
+      </div>
+
+      <div class="live-box" style="border-color:var(--rel-bd);">
+        <div id="relPaySummaryText" style="font-size:12.5px; font-weight:700; color:#fff;">
+          Soustraction directe de 0 FCFA dans Espèces Disponible.
+        </div>
+        <div id="relPayCommText" class="text-green" style="font-size:12px; font-weight:800; margin-top:4px;"></div>
+      </div>
+
+      <div id="relPayWarnBox" class="warn-box hidden"></div>
+
+      <button type="button" id="confirmRelPayBtn" class="btn-primary rel-submit" onclick="window.CPApp && window.CPApp.confirmRelPay()">Confirmer le paiement du reliquat</button>
     </div>
   </div>
 
@@ -1363,9 +1637,9 @@
     'use strict';
 
     /* ============================================================
-       CONSTANTES, GRILLES OFFICIELLES 2026 & MIGRATION AUTO v9
+       CONSTANTES, GRILLES OFFICIELLES 2026 & MIGRATION AUTO v12
        ============================================================ */
-    const STORAGE_V9 = 'cahier_point_benin_v9';
+    const STORAGE_V12 = 'cahier_point_v12';
     const ALL_ACCOUNTS = ['cash', 'mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const NETWORK_ACCOUNTS = ['mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const OPERATORS_3 = ['mtn', 'moov', 'celtiis'];
@@ -1380,11 +1654,14 @@
     };
 
     const OP_TYPES = {
-      retrait:          'Retrait',
-      depot:            'Dépôt',
-      encaissement_pay: 'Encaissement Pay',
-      credit:           'Crédit Simple',
-      forfait:          'Forfait Appel'
+      retrait:                'Retrait',
+      depot:                  'Dépôt',
+      credit:                 'Crédit Simple',
+      forfait:                'Forfait Appel',
+      forfait_appel_internet: 'Forfait Appel + Internet',
+      forfait_internet:       'Forfait Internet',
+      encaissement_pay:       'Encaissement Pay',
+      decaissement_pay:       'Décaissement Pay'
     };
 
     function createDefaultTariffs() {
@@ -1467,9 +1744,9 @@
           ]
         },
         rates: {
-          mtn:     { credit: 5.0, forfait: 5.0 },
-          moov:    { credit: 5.5, forfait: 5.0 },
-          celtiis: { credit: 6.0, forfait: 5.5 }
+          mtn:     { credit: 5.0, forfait: 5.0, forfait_appel_internet: 5.0, forfait_internet: 5.0 },
+          moov:    { credit: 5.5, forfait: 5.0, forfait_appel_internet: 5.0, forfait_internet: 5.0 },
+          celtiis: { credit: 6.0, forfait: 5.5, forfait_appel_internet: 5.5, forfait_internet: 5.5 }
         }
       };
     }
@@ -1487,12 +1764,14 @@
       return 'mtn';
     }
 
-    function computeOperationDeltas(type, amount) {
+    function computeOperationDeltas(type, amount, reliquatAmount) {
       const amt = Math.max(0, Number(amount) || 0);
-      if (type === 'retrait') return { netDelta: amt, cashDelta: -amt };
-      if (type === 'encaissement_pay') return { netDelta: amt, cashDelta: 0 };
-      /* depot, credit, forfait : réseau diminue, espèces augmente */
-      return { netDelta: -amt, cashDelta: amt };
+      const rel = Math.max(0, Number(reliquatAmount) || 0);
+      if (type === 'retrait') return { netDelta: amt, cashDelta: -amt + rel };
+      if (type === 'encaissement_pay') return { netDelta: amt, cashDelta: rel };
+      if (type === 'decaissement_pay') return { netDelta: -amt, cashDelta: rel };
+      /* depot, credit, forfait, forfait_appel_internet, forfait_internet : réseau diminue, espèces augmente (+ reliquat encaissé en caisse) */
+      return { netDelta: -amt, cashDelta: amt + rel };
     }
 
     function normalizeTariffs(rawT) {
@@ -1515,9 +1794,16 @@
           }));
         }
         if (rawT.rates && rawT.rates[op]) {
+          const baseForfait = Math.max(0, Number(rawT.rates[op].forfait) || 0);
           def.rates[op] = {
             credit: Math.max(0, Number(rawT.rates[op].credit) || 0),
-            forfait: Math.max(0, Number(rawT.rates[op].forfait) || 0)
+            forfait: baseForfait,
+            forfait_appel_internet: rawT.rates[op].forfait_appel_internet !== undefined
+              ? Math.max(0, Number(rawT.rates[op].forfait_appel_internet) || 0)
+              : baseForfait,
+            forfait_internet: rawT.rates[op].forfait_internet !== undefined
+              ? Math.max(0, Number(rawT.rates[op].forfait_internet) || 0)
+              : baseForfait
           };
         }
       });
@@ -1546,12 +1832,13 @@
       const ops = Array.isArray(s.ops) ? s.ops.map(o => {
         const net = mapAccountKey(o.net);
         const type = o.type === 'pay_encaissement' ? 'encaissement_pay'
-                   : o.type === 'pay_retrait' ? 'retrait'
+                   : o.type === 'pay_retrait' ? 'decaissement_pay'
                    : (OP_TYPES[o.type] ? o.type : 'depot');
         const amt = Number(o.amount) || 0;
+        const rel = Math.max(0, Number(o.reliquatAmount) || 0);
         const deltas = (o.netDelta !== undefined && o.cashDelta !== undefined)
           ? { netDelta: Number(o.netDelta) || 0, cashDelta: Number(o.cashDelta) || 0 }
-          : computeOperationDeltas(type, amt);
+          : computeOperationDeltas(type, amt, rel);
         return {
           id: o.id || ('op_' + Date.now() + '_' + Math.random()),
           date: o.date || todayISO(),
@@ -1560,6 +1847,8 @@
           type,
           phone: o.phone || '',
           amount: amt,
+          reliquatAmount: rel,
+          reliquatPaid: Boolean(o.reliquatPaid),
           fee: Number(o.fee) || 0,
           comm: Number(o.comm) || 0,
           netDelta: deltas.netDelta,
@@ -1569,38 +1858,70 @@
         };
       }) : [];
 
+      const opsById = {};
+      ops.forEach(o => { opsById[o.id] = o; });
+
       const expenses = Array.isArray(s.expenses) ? s.expenses.map(e => ({
         id: e.id || ('ex_' + Date.now() + '_' + Math.random()),
         date: e.date || todayISO(),
         time: e.time || '00:00',
         source: mapAccountKey(e.source || 'cash'),
         nature: e.nature || 'Autre',
+        note: e.note || '',
         amount: Number(e.amount) || 0,
+        depositComm: Math.max(0, Number(e.depositComm) || 0),
         isExample: Boolean(e.isExample || e.isDemo)
       })) : [];
 
+      const reliquats = Array.isArray(s.reliquats) ? s.reliquats.map(r => {
+        const linkedOp = r.opId ? opsById[r.opId] : null;
+        const isPaid = r.status === 'paid';
+        if (isPaid && linkedOp) linkedOp.reliquatPaid = true;
+        return {
+          id: r.id || ('rel_' + Date.now() + '_' + Math.random()),
+          opId: r.opId || '',
+          client: r.client || (linkedOp && linkedOp.phone ? formatPhoneDisplay(linkedOp.phone) : ''),
+          originNet: r.originNet ? mapAccountKey(r.originNet) : (linkedOp ? linkedOp.net : 'cash'),
+          originType: r.originType || (linkedOp ? linkedOp.type : ''),
+          originAmount: r.originAmount !== undefined ? Math.max(0, Number(r.originAmount) || 0) : (linkedOp ? linkedOp.amount : 0),
+          amount: Math.max(0, Number(r.amount) || 0),
+          createdDate: r.createdDate || (linkedOp ? linkedOp.date : todayISO()),
+          createdTime: r.createdTime || (linkedOp ? linkedOp.time : '00:00'),
+          note: r.note || '',
+          status: isPaid ? 'paid' : 'pending',
+          paidDate: r.paidDate || '',
+          paidTime: r.paidTime || '',
+          paidMode: r.paidMode || '',
+          paidNetwork: r.paidNetwork ? mapAccountKey(r.paidNetwork) : '',
+          paidComm: Math.max(0, Number(r.paidComm) || 0)
+        };
+      }) : [];
+
       const tariffs = normalizeTariffs(s.tariffs);
-      return { baseBalances, ops, expenses, tariffs };
+      return { baseBalances, ops, expenses, reliquats, tariffs };
     }
 
     function loadState() {
       try {
-        const raw9 = window.localStorage.getItem(STORAGE_V9);
-        if (raw9) return normalizeState(JSON.parse(raw9));
+        const raw12 = window.localStorage.getItem(STORAGE_V12);
+        if (raw12) return normalizeState(JSON.parse(raw12));
 
         const legacyKeys = [
+          'cahier_point_v11', 'cahier_point_benin_v11',
+          'cahier_point_v10', 'cahier_point_benin_v10',
+          'cahier_point_benin_v9', 'cahier_point_v9',
           'cahier_point_benin_v8', 'cahier_point_v8',
           'cahier_point_benin_v7', 'cahier_point_v7',
           'cahier_point_benin_v6', 'cahier_point_v6',
           'cahier_point_benin_v5', 'cahier_point_v5',
           'cahier_point_benin_v4', 'cahier_point_v4',
-          'cahierPointData'
+          'cahier_point_data', 'cahierPointData'
         ];
         for (const k of legacyKeys) {
           const old = window.localStorage.getItem(k);
           if (old) {
             const migrated = normalizeState(JSON.parse(old));
-            window.localStorage.setItem(STORAGE_V9, JSON.stringify(migrated));
+            window.localStorage.setItem(STORAGE_V12, JSON.stringify(migrated));
             return migrated;
           }
         }
@@ -1612,6 +1933,7 @@
         baseBalances: { cash: 0, mtn: 0, moov: 0, celtiis: 0, momo_pay: 0, moov_pay: 0 },
         ops: [],
         expenses: [],
+        reliquats: [],
         tariffs: createDefaultTariffs()
       });
       memoryFallback = fresh;
@@ -1621,7 +1943,7 @@
     function saveState() {
       memoryFallback = state;
       try {
-        window.localStorage.setItem(STORAGE_V9, JSON.stringify(state));
+        window.localStorage.setItem(STORAGE_V12, JSON.stringify(state));
       } catch (e) { /* Fallback mémoire */ }
     }
 
@@ -1635,6 +1957,12 @@
     let expSource = 'cash';
     let expDetailsOpen = false;
     let expDetailsFilter = 'all';
+    let relPanelOpen = false;
+    let relPanelTab = 'pending';
+    let activeRelPayId = null;
+    let relPayMode = 'cash';
+    let relPayNet = 'mtn';
+    let pendingRestorePayload = null;
     let cahierView = 'ops';
     let cahierAccountFilter = 'all';
     let calcOpType = 'retrait';
@@ -1671,6 +1999,10 @@
     function nowTimeStr() {
       const d = new Date();
       return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+    function nowFullTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
     }
     function formatDateFR(iso) {
       if (!iso || iso.length < 10) return iso || '—';
@@ -1710,6 +2042,14 @@
         const pct = Number(state.tariffs.rates[op].forfait) || 0;
         return { fee: 0, comm: Math.round((amt * pct) / 100) };
       }
+      if (type === 'forfait_appel_internet') {
+        const pct = Number(state.tariffs.rates[op].forfait_appel_internet) || 0;
+        return { fee: 0, comm: Math.round((amt * pct) / 100) };
+      }
+      if (type === 'forfait_internet') {
+        const pct = Number(state.tariffs.rates[op].forfait_internet) || 0;
+        return { fee: 0, comm: Math.round((amt * pct) / 100) };
+      }
       return { fee: 0, comm: 0 };
     }
     function calcMaxWithdrawable(op, budget) {
@@ -1738,16 +2078,71 @@
       state.expenses.forEach(ex => {
         if (bals[ex.source] !== undefined) bals[ex.source] -= Number(ex.amount) || 0;
       });
+      state.reliquats.forEach(rel => {
+        if (rel.status === 'paid') {
+          if (rel.paidMode === 'cash') {
+            bals.cash -= Number(rel.amount) || 0;
+          } else if ((rel.paidMode === 'credit' || rel.paidMode === 'depot') && rel.paidNetwork && bals[rel.paidNetwork] !== undefined) {
+            bals[rel.paidNetwork] -= Number(rel.amount) || 0;
+          }
+        }
+      });
       return bals;
+    }
+
+    /* ---- Calcul Compte Commissions PDV & Commissions par Réseau ---- */
+    function computeCommissionBreakdown(filterFn) {
+      const subs = {
+        mtn:     { retrait: 0, depot: 0, credit: 0, total: 0 },
+        moov:    { retrait: 0, depot: 0, credit: 0, total: 0 },
+        celtiis: { retrait: 0, depot: 0, credit: 0, total: 0 }
+      };
+
+      state.ops.forEach(o => {
+        if (filterFn && !filterFn(o.date, o.isExample, o.net)) return;
+        const c = Number(o.comm) || 0;
+        if (c <= 0) return;
+        const baseOp = getBaseOperator(o.net);
+        if (o.type === 'retrait') subs[baseOp].retrait += c;
+        else if (o.type === 'depot' || o.type === 'encaissement_pay' || o.type === 'decaissement_pay') subs[baseOp].depot += c;
+        else subs[baseOp].credit += c;
+      });
+
+      state.expenses.forEach(e => {
+        if (filterFn && !filterFn(e.date, e.isExample, e.source)) return;
+        const c = Number(e.depositComm) || 0;
+        if (c > 0 && e.source !== 'cash') {
+          const baseOp = getBaseOperator(e.source);
+          subs[baseOp].depot += c;
+        }
+      });
+
+      state.reliquats.forEach(r => {
+        if (r.status !== 'paid') return;
+        if (filterFn && !filterFn(r.paidDate, false, r.paidNetwork)) return;
+        const c = Number(r.paidComm) || 0;
+        if (c > 0 && r.paidNetwork) {
+          const baseOp = getBaseOperator(r.paidNetwork);
+          if (r.paidMode === 'depot') subs[baseOp].depot += c;
+          else if (r.paidMode === 'credit') subs[baseOp].credit += c;
+        }
+      });
+
+      OPERATORS_3.forEach(op => {
+        subs[op].total = subs[op].retrait + subs[op].depot + subs[op].credit;
+      });
+      const grandTotal = subs.mtn.total + subs.moov.total + subs.celtiis.total;
+      return { subs, grandTotal };
     }
 
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
     }
 
     function copyTextFallback(text) {
@@ -1786,6 +2181,19 @@
         }
       });
 
+      /* 2. Compte Commissions PDV & Réseaux */
+      const commData = computeCommissionBreakdown(null);
+      document.getElementById('heroCommGrandTotal').textContent = `${fmt(commData.grandTotal)} FCFA`;
+      OPERATORS_3.forEach(op => {
+        const sc = commData.subs[op];
+        document.getElementById('commSub_' + op).textContent = `+${fmt(sc.total)} F`;
+        document.getElementById('commSubDetail_' + op).textContent = `Ret: ${fmt(sc.retrait)} | Dép: ${fmt(sc.depot)} | Créd: ${fmt(sc.credit)}`;
+      });
+
+      /* 3. Reliquats à Payer */
+      renderReliquatsBanner();
+
+      /* 4. Mes Dépenses */
       const sums = { cash: 0, mtn: 0, moov: 0, celtiis: 0, momo_pay: 0, moov_pay: 0 };
       const cnts = { cash: 0, mtn: 0, moov: 0, celtiis: 0, momo_pay: 0, moov_pay: 0 };
       let totalExp = 0;
@@ -1812,6 +2220,100 @@
       if (expDetailsOpen) renderExpDetailsList();
     }
 
+    function renderReliquatsBanner() {
+      const pending = state.reliquats.filter(r => r.status === 'pending').sort((a, b) => `${b.createdDate}T${b.createdTime}`.localeCompare(`${a.createdDate}T${a.createdTime}`));
+      const paid = state.reliquats.filter(r => r.status === 'paid').sort((a, b) => `${b.paidDate}T${b.paidTime}`.localeCompare(`${a.paidDate}T${a.paidTime}`));
+      const pendingSum = pending.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+
+      document.getElementById('heroRelPendingTotal').innerHTML = `${fmt(pendingSum)} FCFA <span style="font-size:12px; font-weight:700; color:var(--text-muted);">(${pending.length} en attente)</span>`;
+      document.getElementById('toggleRelPanelBtn').textContent = relPanelOpen ? 'Masquer ▴' : `Gérer / Historique (${pending.length + paid.length}) ▾`;
+      document.getElementById('relPendingBadgeCnt').textContent = String(pending.length);
+      document.getElementById('relPaidBadgeCnt').textContent = String(paid.length);
+
+      const body = document.getElementById('relPanelBody');
+      body.classList.toggle('hidden', !relPanelOpen);
+      if (!relPanelOpen) return;
+
+      document.getElementById('relTabPendingBtn').className = 'mode-btn' + (relPanelTab === 'pending' ? ' active-rel' : '');
+      document.getElementById('relTabPaidBtn').className = 'mode-btn' + (relPanelTab === 'paid' ? ' active-rel' : '');
+      document.getElementById('relPendingList').classList.toggle('hidden', relPanelTab !== 'pending');
+      document.getElementById('relPaidList').classList.toggle('hidden', relPanelTab !== 'paid');
+
+      document.getElementById('relPendingList').innerHTML = !pending.length
+        ? '<div class="text-muted" style="font-size:12px; text-align:center; padding:10px 0;">Aucun reliquat en attente.</div>'
+        : pending.map(r => {
+            const m = ACCOUNT_META[r.originNet] || ACCOUNT_META.cash;
+            const originTypeLabel = r.originType ? (OP_TYPES[r.originType] || r.originType) : '';
+            return `
+              <div class="op-item" style="border-color:var(--rel-bd);">
+                <div class="op-item-top">
+                  <div class="flex-wrap" style="gap:5px; align-items:center;">
+                    <span class="badge ${m.badge}">${m.short}</span>
+                    <strong style="font-size:13.5px;">${r.client ? escapeHtml(r.client) : 'Client sans référence'}</strong>
+                  </div>
+                  <div class="text-orange" style="font-size:15px; font-weight:900;">${fmt(r.amount)} F</div>
+                </div>
+                <div class="rel-origin-box">
+                  <div class="flex-between" style="margin-bottom:2px;">
+                    <span>Opération créée le <strong>${formatDateFR(r.createdDate)} à ${r.createdTime}</strong></span>
+                  </div>
+                  ${originTypeLabel ? `<div>${escapeHtml(originTypeLabel)} • Montant opération : <strong>${fmt(r.originAmount)} F</strong></div>` : (r.note ? `<div>📝 ${escapeHtml(r.note)}</div>` : '')}
+                </div>
+                <div class="flex-wrap" style="gap:7px;">
+                  <button type="button" class="btn-sm btn-green" style="flex:1;" onclick="window.CPApp && window.CPApp.openRelPayModal('${r.id}')">Payer ce reliquat</button>
+                  <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.cancelPendingRel('${r.id}', this)">Annuler</button>
+                </div>
+              </div>`;
+          }).join('');
+
+      document.getElementById('relPaidList').innerHTML = !paid.length
+        ? '<div class="text-muted" style="font-size:12px; text-align:center; padding:10px 0;">Aucun reliquat payé enregistré.</div>'
+        : paid.map(r => {
+            const modeLabel = r.paidMode === 'cash'
+              ? '💵 En Espèces'
+              : r.paidMode === 'credit'
+                ? `📱 Vente Crédit (${ACCOUNT_META[r.paidNetwork]?.short || 'Réseau'})`
+                : `📲 Dépôt MoMo (${ACCOUNT_META[r.paidNetwork]?.short || 'Réseau'})`;
+            const mOrig = ACCOUNT_META[r.originNet] || ACCOUNT_META.cash;
+            const originTypeLabel = r.originType ? (OP_TYPES[r.originType] || r.originType) : '';
+            const hasLinkedOrigin = Boolean(r.opId || originTypeLabel || r.originAmount > 0);
+
+            return `
+              <div class="op-item" style="border-color:var(--cash-bd);">
+                <div class="op-item-top">
+                  <div class="flex-wrap" style="gap:5px; align-items:center;">
+                    <span class="badge badge-cash">PAYÉ</span>
+                    <strong style="font-size:13.5px;">${r.client ? escapeHtml(r.client) : 'Reliquat client'}</strong>
+                  </div>
+                  <div class="text-green" style="font-size:15px; font-weight:900;">${fmt(r.amount)} F</div>
+                </div>
+
+                <div class="rel-origin-box">
+                  ${hasLinkedOrigin ? `
+                    <div class="flex-between" style="margin-bottom:4px; flex-wrap:wrap; gap:4px;">
+                      <span class="badge ${mOrig.badge}">${mOrig.short}</span>
+                      <span><strong>${escapeHtml(originTypeLabel || 'Opération réseau')}</strong> • Montant : <strong>${fmt(r.originAmount)} F</strong></span>
+                    </div>
+                    <div class="text-muted" style="font-size:11px;">
+                      Opération créée le <strong>${formatDateFR(r.createdDate)} à ${r.createdTime}</strong>
+                    </div>
+                  ` : `
+                    <div><strong>Règlement manuel</strong>${r.note ? ` — ${escapeHtml(r.note)}` : ''}</div>
+                  `}
+                </div>
+
+                <div style="font-size:12px; color:#e2e8f0; margin-bottom:4px;">
+                  Mode : <strong>${modeLabel}</strong>
+                  ${r.paidComm > 0 ? `<span class="text-green" style="margin-left:6px;">(Comm PDV : +${fmt(r.paidComm)} F)</span>` : ''}
+                </div>
+                <div class="flex-between" style="font-size:11.5px; color:var(--text-muted);">
+                  <span>Payé le <strong>${formatDateFR(r.paidDate)} à ${r.paidTime}</strong></span>
+                  ${hasLinkedOrigin && r.note ? `<span>📝 ${escapeHtml(r.note)}</span>` : ''}
+                </div>
+              </div>`;
+          }).join('');
+    }
+
     function renderExpenseItemHTML(ex) {
       const m = ACCOUNT_META[ex.source] || ACCOUNT_META.cash;
       return `
@@ -1824,9 +2326,11 @@
             </div>
             <div class="text-red" style="font-size:15px; font-weight:900;">-${fmt(ex.amount)} F</div>
           </div>
+          ${ex.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-bottom:4px;">📝 ${escapeHtml(ex.note)}</div>` : ''}
+          ${ex.depositComm > 0 ? `<div style="font-size:11.5px; margin-bottom:4px;"><span class="badge badge-comm">Commission Dépôt PDV générée : +${fmt(ex.depositComm)} F (${ACCOUNT_META[getBaseOperator(ex.source)].short})</span></div>` : ''}
           <div class="flex-between" style="font-size:12px; color:var(--text-muted);">
             <span>${formatDateFR(ex.date)} · ${ex.time || '—'}</span>
-            <button type="button" class="btn-sm" style="padding:5px 9px; color:#fda4af; border-color:var(--exp-bd);" data-del-exp="${ex.id}">Supprimer</button>
+            <button type="button" class="btn-sm" style="padding:5px 10px; min-height:36px; color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.deleteExpense('${ex.id}', this)">Supprimer</button>
           </div>
         </div>`;
     }
@@ -1848,14 +2352,15 @@
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
+      const panel = document.getElementById('tab-' + tab);
+      if (panel) panel.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 
       const showTop = (tab === 'saisie' || tab === 'cahier');
       document.getElementById('topBannersWrap').classList.toggle('hidden', !showTop);
 
       if (showTop) renderTopBanners();
-      if (tab === 'saisie') { updateKioskLive(false); updateExpLive(); }
+      if (tab === 'saisie') { syncOpTypePillsForNetwork(); updateKioskLive(false); updateExpLive(); }
       if (tab === 'cahier') renderCahier();
       if (tab === 'calc') renderCalcTab();
       if (tab === 'grilles') { draftTariffs = JSON.parse(JSON.stringify(state.tariffs)); renderGrillesTab(); }
@@ -1873,11 +2378,53 @@
     }
 
     /* ============================================================
-       ONGLET 1 : + SAISIE
+       ONGLET 1 : + SAISIE (AVEC RELIQUAT & COMMISSION DÉPENSE RÉSEAU)
        ============================================================ */
+    function syncOpTypePillsForNetwork() {
+      const isPay = (selectedNet === 'momo_pay' || selectedNet === 'moov_pay');
+      const stdTypes = ['retrait', 'depot', 'credit', 'forfait', 'forfait_appel_internet', 'forfait_internet'];
+
+      document.querySelectorAll('#typeSelector .op-pill[data-type]').forEach(btn => {
+        const t = btn.dataset.type;
+        if (t === 'encaissement_pay' || t === 'decaissement_pay') {
+          btn.classList.toggle('hidden', !isPay);
+        } else {
+          btn.classList.toggle('hidden', isPay);
+        }
+      });
+
+      if (isPay && selectedType !== 'encaissement_pay' && selectedType !== 'decaissement_pay') {
+        selectedType = 'encaissement_pay';
+      } else if (!isPay && !stdTypes.includes(selectedType)) {
+        selectedType = 'retrait';
+      }
+
+      document.querySelectorAll('#typeSelector .op-pill').forEach(x => {
+        x.classList.toggle('active', x.dataset.type === selectedType);
+      });
+    }
+
+    function selectNet(net) {
+      selectedNet = net;
+      document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(x => {
+        x.classList.toggle('active', x.dataset.net === net);
+      });
+      syncOpTypePillsForNetwork();
+      updateKioskLive(true);
+    }
+
+    function selectOpType(type) {
+      selectedType = type;
+      document.querySelectorAll('#typeSelector .op-pill').forEach(x => {
+        x.classList.toggle('active', x.dataset.type === type);
+      });
+      updateKioskLive(true);
+    }
+
     function updateKioskLive(autoFillFeeComm) {
       const amt = Number(document.getElementById('opAmount').value) || 0;
-      const { netDelta, cashDelta } = computeOperationDeltas(selectedType, amt);
+      const relAmt = Math.max(0, Number(document.getElementById('opReliquatInput').value) || 0);
+      const { netDelta, cashDelta } = computeOperationDeltas(selectedType, amt, relAmt);
 
       if (autoFillFeeComm) {
         const { fee, comm } = calcFeeAndComm(selectedNet, selectedType, amt);
@@ -1909,7 +2456,7 @@
     }
 
     function updateExpLive() {
-      const amt = Number(document.getElementById('expAmount').value) || 0;
+      const amt = Math.max(0, Number(document.getElementById('expAmount').value) || 0);
       const bals = computeBalances();
       const curr = bals[expSource] || 0;
       const after = curr - amt;
@@ -1920,6 +2467,17 @@
       newEl.textContent = `${fmt(after)} F`;
       newEl.className = 'live-val ' + (after < 0 ? 'text-red' : 'text-green');
 
+      const previewEl = document.getElementById('expDepositCommPreview');
+      if (expSource !== 'cash') {
+        const baseOp = getBaseOperator(expSource);
+        const opName = ACCOUNT_META[baseOp].short;
+        const depComm = amt > 0 ? calcFeeAndComm(expSource, 'depot', amt).comm : 0;
+        document.getElementById('expDepositCommLabel').textContent = `Commission Dépôt PDV générée : +${fmt(depComm)} FCFA (Grille ${opName})`;
+        previewEl.classList.remove('hidden');
+      } else {
+        previewEl.classList.add('hidden');
+      }
+
       const warn = document.getElementById('expWarnBox');
       if (amt > 0 && amt > curr) {
         warn.textContent = `⚠ Attention : Cette dépense (${fmt(amt)} F) dépasse ${ACCOUNT_META[expSource].label} (${fmt(curr)} F).`;
@@ -1927,6 +2485,208 @@
       } else {
         warn.classList.add('hidden');
       }
+    }
+
+    /* ============================================================
+       MODALE RÈGLEMENT DE RELIQUAT (ESPÈCES / VENTE CRÉDIT / DÉPÔT)
+       ============================================================ */
+    function openReliquatPayModal(relId) {
+      activeRelPayId = relId;
+      relPayMode = 'cash';
+      relPayNet = 'mtn';
+
+      const existing = relId ? state.reliquats.find(r => r.id === relId) : null;
+      const infoBox = document.getElementById('relExistingInfoBox');
+      const amtInput = document.getElementById('relPayAmountInput');
+      const manualWrap = document.getElementById('relManualFieldsWrap');
+
+      if (existing) {
+        document.getElementById('relModalTitle').textContent = '⏳ Payer le Reliquat en Attente';
+        infoBox.classList.remove('hidden');
+        manualWrap.classList.add('hidden');
+        const m = ACCOUNT_META[existing.originNet] || ACCOUNT_META.cash;
+        const b = document.getElementById('relExistingOriginBadge');
+        b.className = 'badge ' + m.badge;
+        b.textContent = m.short;
+        document.getElementById('relExistingCreatedAt').textContent = `Créé le ${formatDateFR(existing.createdDate)} à ${existing.createdTime}`;
+        document.getElementById('relExistingClientLbl').textContent = `Client : ${existing.client || 'Sans référence'}${existing.note ? ' · ' + existing.note : ''}`;
+        amtInput.value = existing.amount;
+        amtInput.readOnly = true;
+      } else {
+        document.getElementById('relModalTitle').textContent = '⏳ Payer un Reliquat Manuellement';
+        infoBox.classList.add('hidden');
+        manualWrap.classList.remove('hidden');
+        amtInput.value = '';
+        amtInput.readOnly = false;
+        document.getElementById('relManualClientInput').value = '';
+        document.getElementById('relManualNoteInput').value = '';
+      }
+
+      updateRelPayModalLive();
+      document.getElementById('reliquatPayModal').classList.remove('hidden');
+    }
+
+    function updateRelPayModalLive() {
+      document.querySelectorAll('#relPayModeGrid .mode-btn').forEach(b => {
+        b.className = 'mode-btn' + (b.dataset.rmode === relPayMode ? ' active-rel' : '');
+      });
+      document.getElementById('relPayNetworkWrap').classList.toggle('hidden', relPayMode === 'cash');
+      document.querySelectorAll('#relPayNetSelector .net-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.rnet === relPayNet);
+      });
+
+      const amt = Math.max(0, Number(document.getElementById('relPayAmountInput').value) || 0);
+      const bals = computeBalances();
+      const summaryEl = document.getElementById('relPaySummaryText');
+      const commEl = document.getElementById('relPayCommText');
+      const warnEl = document.getElementById('relPayWarnBox');
+
+      if (relPayMode === 'cash') {
+        summaryEl.textContent = `Soustraction directe de ${fmt(amt)} FCFA dans Espèces Disponible (actuel : ${fmt(bals.cash)} F).`;
+        commEl.textContent = '';
+        if (amt > 0 && amt > bals.cash) {
+          warnEl.textContent = `⚠ Attention : Espèces Disponible insuffisant (${fmt(bals.cash)} F).`;
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      } else if (relPayMode === 'credit') {
+        const netLabel = ACCOUNT_META[relPayNet].short;
+        const comm = amt > 0 ? calcFeeAndComm(relPayNet, 'credit', amt).comm : 0;
+        const pct = state.tariffs.rates[relPayNet].credit;
+        summaryEl.textContent = `Déduction de ${fmt(amt)} FCFA du solde ${netLabel} (actuel : ${fmt(bals[relPayNet])} F) via Vente Crédit.`;
+        commEl.textContent = `🏆 Commission PDV Crédit Simple (${pct}%) créditée sur ${netLabel} : +${fmt(comm)} FCFA`;
+        if (amt > 0 && amt > bals[relPayNet]) {
+          warnEl.textContent = `⚠ Attention : Solde ${netLabel} insuffisant (${fmt(bals[relPayNet])} F).`;
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      } else {
+        const netLabel = ACCOUNT_META[relPayNet].short;
+        const comm = amt > 0 ? calcFeeAndComm(relPayNet, 'depot', amt).comm : 0;
+        summaryEl.textContent = `Déduction de ${fmt(amt)} FCFA du solde ${netLabel} (actuel : ${fmt(bals[relPayNet])} F) via Dépôt Mobile Money.`;
+        commEl.textContent = `🏆 Commission PDV Dépôt (Grille ${netLabel}) créditée sur ${netLabel} : +${fmt(comm)} FCFA`;
+        if (amt > 0 && amt > bals[relPayNet]) {
+          warnEl.textContent = `⚠ Attention : Solde ${netLabel} insuffisant (${fmt(bals[relPayNet])} F).`;
+          warnEl.classList.remove('hidden');
+        } else {
+          warnEl.classList.add('hidden');
+        }
+      }
+    }
+
+    /* ============================================================
+       SAUVEGARDE & RESTAURATION COMPLÈTE (.JSON)
+       ============================================================ */
+    async function exportFullBackupJSON() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+      const filename = `cahier-point-backup-${stamp}.json`;
+
+      const payload = {
+        app: 'Cahier de Point — Bénin',
+        version: 'v12',
+        exportedAt: now.toISOString(),
+        exportedDisplay: `${formatDateFR(todayISO())} à ${nowFullTimeStr()}`,
+        summary: {
+          balances: computeBalances(),
+          opsCount: state.ops.length,
+          expensesCount: state.expenses.length,
+          reliquatsCount: state.reliquats.length
+        },
+        data: state
+      };
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+
+      try {
+        const file = new File([blob], filename, { type: 'application/json' });
+        if (navigator.share && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Sauvegarde Cahier de Point v12',
+            text: `Sauvegarde complète du ${payload.exportedDisplay}`
+          });
+          showToast('Sauvegarde JSON prête à enregistrer / partager ✓');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Sauvegarde téléchargée : ${filename} ✓`);
+    }
+
+    function renderBackupPreviewBoxes() {
+      const containers = [
+        document.getElementById('modalBackupPreviewContainer'),
+        document.getElementById('relBackupPreviewContainer')
+      ];
+      if (!pendingRestorePayload) {
+        containers.forEach(c => { if (c) c.innerHTML = ''; });
+        return;
+      }
+      const p = pendingRestorePayload;
+      const html = `
+        <div class="backup-preview-box">
+          <div style="font-size:12px; font-weight:800; color:#7dd3fc; margin-bottom:5px;">📋 Aperçu du fichier de sauvegarde détecté</div>
+          <div style="font-size:11.5px; color:#e2e8f0; line-height:1.5;">
+            • Date sauvegarde : <strong>${escapeHtml(p.dateDisplay)}</strong><br/>
+            • Contenu : <strong>${p.opsCount} opération(s)</strong>, <strong>${p.relCount} reliquat(s)</strong>, <strong>${p.expCount} dépense(s)</strong><br/>
+            • Total Général Disponible : <strong class="text-green">${fmt(p.grandTotal)} FCFA</strong>
+          </div>
+          <div class="flex-wrap" style="gap:8px; margin-top:9px;">
+            <button type="button" class="btn-sm btn-green" style="flex:1;" onclick="window.CPApp && window.CPApp.confirmRestore()">✅ Confirmer la restauration</button>
+            <button type="button" class="btn-sm btn-danger" onclick="window.CPApp && window.CPApp.cancelRestore()">Annuler</button>
+          </div>
+        </div>`;
+      containers.forEach(c => { if (c) c.innerHTML = html; });
+    }
+
+    function handleBackupFileSelected(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          if (!candidate || (!candidate.baseBalances && !candidate.balances && !Array.isArray(candidate.ops))) {
+            showToast('❌ Fichier de sauvegarde invalide.');
+            return;
+          }
+          const normalized = normalizeState(candidate);
+          const savedState = state;
+          state = normalized;
+          const b = computeBalances();
+          state = savedState;
+
+          const grandTotal = b.cash + b.mtn + b.moov + b.celtiis + b.momo_pay + b.moov_pay;
+          pendingRestorePayload = {
+            normalized,
+            dateDisplay: parsed.exportedDisplay || file.name,
+            opsCount: normalized.ops.length,
+            relCount: normalized.reliquats.length,
+            expCount: normalized.expenses.length,
+            grandTotal
+          };
+          renderBackupPreviewBoxes();
+          showToast('Fichier valide — vérifiez l’aperçu et confirmez.');
+        } catch (err) {
+          showToast('❌ Erreur de lecture du fichier JSON.');
+        }
+      };
+      reader.readAsText(file);
     }
 
     /* ============================================================
@@ -1949,16 +2709,24 @@
         : [{ id: 'all', lbl: 'Tous' }, { id: 'cash', lbl: 'Espèces' }, { id: 'mtn', lbl: 'MTN' }, { id: 'moov', lbl: 'Moov' }, { id: 'celtiis', lbl: 'Celtiis' }, { id: 'momo_pay', lbl: 'MoMo Pay' }, { id: 'moov_pay', lbl: 'Moov Pay' }];
       if (!list.some(x => x.id === cahierAccountFilter)) cahierAccountFilter = 'all';
       document.getElementById('cahierFilterChips').innerHTML = list.map(x =>
-        `<button type="button" class="chip-btn ${cahierAccountFilter === x.id ? 'active-chip' : ''}" data-cf="${x.id}">${x.lbl}</button>`
+        `<button type="button" class="chip-btn ${cahierAccountFilter === x.id ? 'active-chip' : ''}" onclick="window.CPApp && window.CPApp.setCahierFilter('${x.id}')">${x.lbl}</button>`
       ).join('');
     }
 
     function getFilteredOps() {
-      const qClean = cleanPhone(document.getElementById('phoneSearchInput').value.trim());
+      const qRaw = document.getElementById('phoneSearchInput').value.trim();
+      const qClean = cleanPhone(qRaw);
+      const qLower = qRaw.toLowerCase();
       const period = document.getElementById('filterPeriod').value;
       const sorted = [...state.ops].sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`));
 
-      if (qClean.length > 0) return sorted.filter(o => cleanPhone(o.phone).includes(qClean));
+      if (qRaw.length > 0) {
+        return sorted.filter(o => {
+          const phoneMatch = qClean.length >= 2 && cleanPhone(o.phone).includes(qClean);
+          const noteMatch = (o.note || '').toLowerCase().includes(qLower) || (o.phone || '').toLowerCase().includes(qLower);
+          return phoneMatch || noteMatch;
+        });
+      }
       return sorted.filter(o => {
         if (!matchPeriod(o.date, period)) return false;
         if (cahierAccountFilter !== 'all' && o.net !== cahierAccountFilter) return false;
@@ -1968,18 +2736,23 @@
 
     function renderOpCardHTML(op) {
       const m = ACCOUNT_META[op.net] || ACCOUNT_META.mtn;
+      const linkedRel = state.reliquats.find(r => r.opId === op.id);
+      const showPendingReliquat = (Number(op.reliquatAmount) || 0) > 0 && !op.reliquatPaid && (!linkedRel || linkedRel.status === 'pending');
+      const phoneDisp = formatPhoneDisplay(op.phone);
+
       return `
         <div class="op-item">
           <div class="op-item-top">
             <div class="flex-wrap" style="gap:5px; align-items:center;">
               <span class="badge ${m.badge}">${m.short}</span>
               <strong style="font-size:13px;">${OP_TYPES[op.type] || op.type}</strong>
+              ${showPendingReliquat ? `<span class="badge badge-rel">⏳ Reliquat: ${fmt(op.reliquatAmount)} F</span>` : ''}
               ${op.isExample ? '<span class="badge badge-demo">EXEMPLE</span>' : ''}
             </div>
             <div style="font-size:15px; font-weight:900;">${fmt(op.amount)} F</div>
           </div>
           <div class="flex-between" style="font-size:12px;">
-            ${op.phone ? `<button type="button" class="op-phone-link" data-search-phone="${formatPhoneDisplay(op.phone)}">${formatPhoneDisplay(op.phone)}</button>` : '<span class="text-muted">Sans numéro</span>'}
+            ${op.phone ? `<button type="button" class="op-phone-link" onclick="window.CPApp && window.CPApp.searchByPhone('${escapeHtml(phoneDisp)}')">${escapeHtml(phoneDisp)}</button>` : '<span class="text-muted">Sans numéro</span>'}
             <span class="text-muted" style="font-weight:600;">${formatDateFR(op.date)} · ${op.time || '—'}</span>
           </div>
           <div class="op-meta">
@@ -1990,7 +2763,7 @@
           ${op.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(op.note)}</div>` : ''}
           <div class="op-actions">
             <span class="text-muted" style="font-size:11px;">Frais client: ${fmt(op.fee)} F</span>
-            <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 9px;" data-del-op="${op.id}">Supprimer</button>
+            <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteOperation('${op.id}', this)">Supprimer</button>
           </div>
         </div>`;
     }
@@ -2034,10 +2807,12 @@
       document.getElementById('calcModeIncBtn').className = 'mode-btn' + (calcMode === 'inc' ? ' active-kiosk' : '');
 
       const typeNames = {
-        retrait: calcMode === 'inc' ? 'TOTAL ENVOYÉ CLIENT (FRAIS INCLUS)' : 'MONTANT RETRAIT SOUHAITÉ',
-        depot:   'MONTANT DÉPÔT CLIENT',
-        credit:  'MONTANT CRÉDIT SIMPLE',
-        forfait: 'MONTANT FORFAIT APPEL / NET'
+        retrait:                calcMode === 'inc' ? 'TOTAL ENVOYÉ CLIENT (FRAIS INCLUS)' : 'MONTANT RETRAIT SOUHAITÉ',
+        depot:                  'MONTANT DÉPÔT CLIENT',
+        credit:                 'MONTANT CRÉDIT SIMPLE',
+        forfait:                'MONTANT FORFAIT APPEL',
+        forfait_appel_internet: 'MONTANT FORFAIT APPEL + INTERNET',
+        forfait_internet:       'MONTANT FORFAIT INTERNET'
       };
       document.getElementById('calcDisplayModeLbl').textContent = typeNames[calcOpType] || 'MONTANT (FCFA)';
 
@@ -2083,7 +2858,7 @@
                 <span class="badge badge-${r.cls}">${r.label}</span>
                 ${badgeBest}
               </div>
-              ${r.netAmt > 0 ? `<button type="button" class="btn-sm btn-blue" style="padding:5px 9px; font-size:11.5px;" data-send-saisie="${r.net}" data-send-type="${calcOpType}" data-send-amt="${r.netAmt}" data-send-fee="${r.fee}" data-send-comm="${r.comm}">Envoyer vers Saisie →</button>` : ''}
+              ${r.netAmt > 0 ? `<button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11.5px;" onclick="window.CPApp && window.CPApp.sendCalcToSaisie('${r.net}', '${calcOpType}', ${r.netAmt}, ${r.fee}, ${r.comm})">Envoyer vers + Saisie →</button>` : ''}
             </div>
             ${r.netAmt <= 0
               ? '<div class="text-red" style="font-size:12px; text-align:center;">Montant insuffisant pour couvrir les frais de retrait.</div>'
@@ -2141,10 +2916,14 @@
 
       const crInp = document.getElementById('rateCreditInput');
       const foInp = document.getElementById('rateForfaitInput');
+      const faiInp = document.getElementById('rateForfaitAppelInternetInput');
+      const fiInp = document.getElementById('rateForfaitInternetInput');
       if (crInp && foInp) {
         draftTariffs.rates[op] = {
           credit: Math.max(0, Number(crInp.value) || 0),
-          forfait: Math.max(0, Number(foInp.value) || 0)
+          forfait: Math.max(0, Number(foInp.value) || 0),
+          forfait_appel_internet: faiInp ? Math.max(0, Number(faiInp.value) || 0) : Math.max(0, Number(foInp.value) || 0),
+          forfait_internet: fiInp ? Math.max(0, Number(fiInp.value) || 0) : Math.max(0, Number(foInp.value) || 0)
         };
       }
     }
@@ -2156,6 +2935,7 @@
       saveState();
       renderGrillesTab();
       updateKioskLive(true);
+      updateExpLive();
       showToast('Grilles & commissions PDV enregistrées ✓');
     }
 
@@ -2172,6 +2952,7 @@
       saveState();
       renderGrillesTab();
       updateKioskLive(true);
+      updateExpLive();
       showToast('Tarifs officiels 2026 rétablis ✓');
     }
 
@@ -2227,17 +3008,16 @@
       const opColors = { mtn: 'var(--mtn)', moov: 'var(--moov)', celtiis: '#4ade80' };
       const retList = draftTariffs.retrait[op] || [];
       const depList = draftTariffs.depot[op] || [];
-      const rates = draftTariffs.rates[op] || { credit: 5, forfait: 5 };
+      const rates = draftTariffs.rates[op] || { credit: 5, forfait: 5, forfait_appel_internet: 5, forfait_internet: 5 };
 
       container.innerHTML = `
-        <!-- 1. RETRAIT — FRAIS CLIENT & COMMISSION PDV (FCFA) -->
         <div class="official-grid-wrap">
           <div class="official-grid-head ${op}-head">
             <div>
               <div style="font-weight:900; color:${opColors[op]};">1. RETRAIT — FRAIS CLIENT &amp; COMMISSION PDV (FCFA)</div>
               <div style="font-size:11px; color:#cbd5e1;">${opLabels[op]} (${retList.length} tranches modifiables)</div>
             </div>
-            <button type="button" class="btn-sm btn-blue" id="addRetRowBtn" style="padding:6px 9px; font-size:11px;">+ Ajouter une tranche</button>
+            <button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11px;" onclick="window.CPApp && window.CPApp.addGridRow('retrait')">+ Ajouter une tranche</button>
           </div>
           <div class="table-scroll">
             <table class="edit-table">
@@ -2257,21 +3037,20 @@
                     <td><input type="number" class="tbl-inp r-max" value="${r.max}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp fee-inp r-fee" value="${r.fee}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp comm-inp r-comm" value="${r.comm}" inputmode="numeric" /></td>
-                    <td><button type="button" class="del-row-btn" data-del-ret="${idx}">&times;</button></td>
+                    <td><button type="button" class="del-row-btn" onclick="window.CPApp && window.CPApp.delGridRow('retrait', ${idx})">&times;</button></td>
                   </tr>`).join('')}
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 2. DÉPÔT — COMMISSION PDV (FCFA) -->
         <div class="official-grid-wrap">
           <div class="official-grid-head ${op}-head">
             <div>
               <div style="font-weight:900; color:${opColors[op]};">2. DÉPÔT — COMMISSION PDV (FCFA)</div>
               <div style="font-size:11px; color:#cbd5e1;">${opLabels[op]} (${depList.length} tranches modifiables)</div>
             </div>
-            <button type="button" class="btn-sm btn-blue" id="addDepRowBtn" style="padding:6px 9px; font-size:11px;">+ Ajouter une tranche</button>
+            <button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11px;" onclick="window.CPApp && window.CPApp.addGridRow('depot')">+ Ajouter une tranche</button>
           </div>
           <div class="table-scroll">
             <table class="edit-table">
@@ -2289,14 +3068,13 @@
                     <td><input type="number" class="tbl-inp d-min" value="${r.min}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp d-max" value="${r.max}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp comm-inp d-comm" value="${r.comm}" inputmode="numeric" /></td>
-                    <td><button type="button" class="del-row-btn" data-del-dep="${idx}">&times;</button></td>
+                    <td><button type="button" class="del-row-btn" onclick="window.CPApp && window.CPApp.delGridRow('depot', ${idx})">&times;</button></td>
                   </tr>`).join('')}
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 3. CRÉDITS & FORFAITS — TAUX COMMISSION PDV (%) -->
         <div class="official-grid-wrap">
           <div class="official-grid-head ${op}-head">
             <div>
@@ -2312,6 +3090,14 @@
             <div class="rate-box">
               <label class="label-xs" for="rateForfaitInput" style="color:#7dd3fc;">FORFAIT APPEL (%)</label>
               <input type="number" id="rateForfaitInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
+            </div>
+            <div class="rate-box">
+              <label class="label-xs" for="rateForfaitAppelInternetInput" style="color:#7dd3fc;">FORFAIT APPEL + INTERNET (%)</label>
+              <input type="number" id="rateForfaitAppelInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_appel_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
+            </div>
+            <div class="rate-box">
+              <label class="label-xs" for="rateForfaitInternetInput" style="color:#7dd3fc;">FORFAIT INTERNET (%)</label>
+              <input type="number" id="rateForfaitInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
           </div>
         </div>`;
@@ -2341,6 +3127,10 @@
 
     function getReleveRange() {
       const now = new Date();
+      if (relPreset === 'today') {
+        const t = todayISO();
+        return { start: t, end: t, label: "Aujourd'hui", fileTag: t };
+      }
       if (relPreset === 'mensuel') {
         const val = document.getElementById('relMonthInput').value || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         const [yr, mo] = val.split('-').map(Number);
@@ -2380,15 +3170,22 @@
         .filter(e => (includeDemo || !e.isExample) && e.date >= range.start && e.date <= range.end && (scope === 'all' || e.source === scope || e.source === 'cash'))
         .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
 
+      const commData = computeCommissionBreakdown((dStr, isEx, acc) => {
+        if (!includeDemo && isEx) return false;
+        if (dStr < range.start || dStr > range.end) return false;
+        if (scope !== 'all' && acc !== scope) return false;
+        return true;
+      });
+
       const byNet = {};
       NETWORK_ACCOUNTS.forEach(n => { byNet[n] = { net: n, count: 0, vol: 0, comm: 0 }; });
       const byType = {};
       Object.keys(OP_TYPES).forEach(t => { byType[t] = { type: t, count: 0, vol: 0, comm: 0 }; });
 
-      let totalComm = 0, totalVol = 0;
+      let totalVol = 0;
       ops.forEach(o => {
         const amt = Number(o.amount) || 0, comm = Number(o.comm) || 0;
-        totalVol += amt; totalComm += comm;
+        totalVol += amt;
         if (byNet[o.net]) { byNet[o.net].count++; byNet[o.net].vol += amt; byNet[o.net].comm += comm; }
         if (byType[o.type]) { byType[o.type].count++; byType[o.type].vol += amt; byType[o.type].comm += comm; }
       });
@@ -2401,18 +3198,23 @@
         if (expBySource[e.source] !== undefined) expBySource[e.source] += a;
       });
 
+      const pendingRel = state.reliquats.filter(r => r.status === 'pending');
+      const pendingRelSum = pendingRel.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+
       const bals = computeBalances();
       const netsTotal = bals.mtn + bals.moov + bals.celtiis + bals.momo_pay + bals.moov_pay;
       const grandTotal = netsTotal + bals.cash;
 
       return {
         range, scope, editedAt: `${formatDateFR(todayISO())} à ${nowTimeStr()}`,
-        ops, expenses, totalComm, totalExp, totalVol, byNet, byType, expBySource, bals, netsTotal, grandTotal
+        ops, expenses, commData, totalComm: commData.grandTotal, totalExp, totalVol,
+        pendingRelCount: pendingRel.length, pendingRelSum,
+        byNet, byType, expBySource, bals, netsTotal, grandTotal
       };
     }
 
     function renderReleve() {
-      document.querySelectorAll('#relPresetGrid .preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === relPreset));
+      document.querySelectorAll('#tab-releve .preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === relPreset));
       document.getElementById('relWrapMensuel').classList.toggle('hidden', relPreset !== 'mensuel');
       document.getElementById('relWrapTrimestriel').classList.toggle('hidden', relPreset !== 'trimestriel');
       document.getElementById('relWrapPerso').classList.toggle('hidden', relPreset !== 'perso');
@@ -2425,13 +3227,26 @@
       document.getElementById('relKpiComm').textContent = `+${fmt(d.totalComm)} FCFA`;
       document.getElementById('relKpiExp').textContent = `-${fmt(d.totalExp)} FCFA`;
       document.getElementById('relKpiVol').textContent = `${fmt(d.totalVol)} F`;
-      document.getElementById('relKpiOpsCnt').textContent = `${d.ops.length} op. · ${d.expenses.length} dép.`;
+      document.getElementById('relKpiRelPending').textContent = `${fmt(d.pendingRelSum)} FCFA (${d.pendingRelCount})`;
+
+      document.getElementById('relSubCommBody').innerHTML = OPERATORS_3.map(op => {
+        const sc = d.commData.subs[op];
+        const m = ACCOUNT_META[op];
+        return `<tr>
+          <td><span class="badge ${m.badge}">COMMISSION ${m.short.toUpperCase()}</span></td>
+          <td class="num">${fmt(sc.retrait)} F</td>
+          <td class="num">${fmt(sc.depot)} F</td>
+          <td class="num">${fmt(sc.credit)} F</td>
+          <td class="num text-green" style="font-weight:800;">+${fmt(sc.total)} F</td>
+        </tr>`;
+      }).join('') + `<tr class="total-row"><td colspan="4">TOTAL COMMISSIONS CUMULÉES</td><td class="num text-green">+${fmt(d.totalComm)} FCFA</td></tr>`;
 
       const visible = d.scope === 'all' ? NETWORK_ACCOUNTS : [d.scope];
+      const opsCommSum = visible.reduce((s, n) => s + d.byNet[n].comm, 0);
       document.getElementById('relCommByNetBody').innerHTML = visible.map(n => {
         const r = d.byNet[n], m = ACCOUNT_META[n];
         return `<tr><td><span class="badge ${m.badge}">${m.short}</span></td><td class="num">${r.count}</td><td class="num">${fmt(r.vol)} F</td><td class="num text-green" style="font-weight:800;">+${fmt(r.comm)} F</td></tr>`;
-      }).join('') + `<tr class="total-row"><td>TOTAL</td><td class="num">${d.ops.length}</td><td class="num">${fmt(d.totalVol)} F</td><td class="num text-green">+${fmt(d.totalComm)} F</td></tr>`;
+      }).join('') + `<tr class="total-row"><td>TOTAL OPÉRATIONS</td><td class="num">${d.ops.length}</td><td class="num">${fmt(d.totalVol)} F</td><td class="num text-green">+${fmt(opsCommSum)} F</td></tr>`;
 
       document.getElementById('relByTypeBody').innerHTML = Object.keys(OP_TYPES).map(t => {
         const r = d.byType[t];
@@ -2455,7 +3270,7 @@
       const expBody = document.getElementById('relExpTableBody');
       expBody.innerHTML = !d.expenses.length
         ? '<tr><td colspan="4" class="text-muted" style="text-align:center; padding:12px;">Aucune dépense personnelle sur cette période.</td></tr>'
-        : d.expenses.map(e => `<tr><td style="white-space:nowrap;">${formatDateFR(e.date).slice(0, 5)} ${e.time || ''}</td><td><span class="badge ${ACCOUNT_META[e.source].badge}">${ACCOUNT_META[e.source].short}</span></td><td>${escapeHtml(e.nature)}</td><td class="num text-red" style="font-weight:800;">-${fmt(e.amount)} F</td></tr>`).join('')
+        : d.expenses.map(e => `<tr><td style="white-space:nowrap;">${formatDateFR(e.date).slice(0, 5)} ${e.time || ''}</td><td><span class="badge ${ACCOUNT_META[e.source].badge}">${ACCOUNT_META[e.source].short}</span></td><td>${escapeHtml(e.nature)}${e.depositComm > 0 ? ` <span class="text-green">(+${fmt(e.depositComm)} F comm)</span>` : ''}</td><td class="num text-red" style="font-weight:800;">-${fmt(e.amount)} F</td></tr>`).join('')
           + `<tr class="total-row"><td colspan="3">TOTAL DÉPENSES (${d.expenses.length})</td><td class="num text-red">-${fmt(d.totalExp)} F</td></tr>`;
 
       document.getElementById('relOpsSectionTitle').textContent = `Journal des Opérations (${d.ops.length})`;
@@ -2515,7 +3330,7 @@
       };
 
       rect(ML, y, UW, 64, '0.06 0.10 0.19');
-      text('CAHIER DE POINT — BÉNIN (v9)', ML + 12, y - 20, { bold: true, size: 12.5, color: '1 1 1' });
+      text('CAHIER DE POINT — BÉNIN (v12)', ML + 12, y - 20, { bold: true, size: 12.5, color: '1 1 1' });
       text('RELEVÉ DE SITUATION FINANCIÈRE', ML + 12, y - 35, { bold: true, size: 9.8, color: '0.22 0.74 0.97' });
       text(`Période : Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)} (${d.range.label})`, ML + 12, y - 50, { size: 8.6, color: '0.88 0.92 0.98' });
       text(`Édité le ${d.editedAt}`, ML + UW - 12, y - 50, { size: 8.2, color: '0.78 0.84 0.92', align: 'right' });
@@ -2541,30 +3356,30 @@
       text(`${fmt(d.grandTotal)} FCFA`, ML + UW - 8, y - 13.5, { bold: true, size: 10, color: '1 1 1', align: 'right' });
       y -= 26;
 
-      heading('2. COMMISSIONS PDV PAR OPÉRATEUR');
+      heading('2. COMPTE COMMISSIONS PDV PAR RÉSEAU');
       rect(ML, y, UW, 16, '0.12 0.18 0.30');
-      text('Compte', ML + 6, y - 11, { bold: true, size: 8, color: '1 1 1' });
-      text('Nb Ops', ML + 180, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
-      text('Volume', ML + 350, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
-      text('Comm. PDV', ML + UW - 6, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      text('Commission', ML + 6, y - 11, { bold: true, size: 8, color: '1 1 1' });
+      text('Retraits', ML + 210, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      text('Dépôts', ML + 320, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      text('Crédits/Forf.', ML + 430, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      text('Total', ML + UW - 6, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
       y -= 16;
-      (d.scope === 'all' ? NETWORK_ACCOUNTS : [d.scope]).forEach((n, idx) => {
-        const r = d.byNet[n];
+      OPERATORS_3.forEach((op, idx) => {
+        const sc = d.commData.subs[op];
         if (idx % 2 === 1) rect(ML, y, UW, 15, '0.97 0.98 0.99');
-        text(ACCOUNT_META[n].short, ML + 6, y - 10.5, { bold: true, size: 8.3 });
-        text(String(r.count), ML + 180, y - 10.5, { size: 8.3, align: 'right' });
-        text(`${fmt(r.vol)} F`, ML + 350, y - 10.5, { size: 8.3, align: 'right' });
-        text(`+${fmt(r.comm)} F`, ML + UW - 6, y - 10.5, { bold: true, size: 8.3, color: '0.02 0.47 0.34', align: 'right' });
+        text(`COMMISSION ${ACCOUNT_META[op].short.toUpperCase()}`, ML + 6, y - 10.5, { bold: true, size: 8.3 });
+        text(`${fmt(sc.retrait)} F`, ML + 210, y - 10.5, { size: 8.3, align: 'right' });
+        text(`${fmt(sc.depot)} F`, ML + 320, y - 10.5, { size: 8.3, align: 'right' });
+        text(`${fmt(sc.credit)} F`, ML + 430, y - 10.5, { size: 8.3, align: 'right' });
+        text(`+${fmt(sc.total)} F`, ML + UW - 6, y - 10.5, { bold: true, size: 8.3, color: '0.02 0.47 0.34', align: 'right' });
         line(ML, y - 15, ML + UW, y - 15); y -= 15;
       });
       rect(ML, y, UW, 18, '0.91 0.95 0.99', '0.70 0.80 0.92');
-      text('TOTAL PÉRIODE', ML + 6, y - 12.5, { bold: true, size: 8.5 });
-      text(String(d.ops.length), ML + 180, y - 12.5, { bold: true, size: 8.5, align: 'right' });
-      text(`${fmt(d.totalVol)} F`, ML + 350, y - 12.5, { bold: true, size: 8.5, align: 'right' });
-      text(`+${fmt(d.totalComm)} F`, ML + UW - 6, y - 12.5, { bold: true, size: 8.8, color: '0.02 0.47 0.34', align: 'right' });
+      text('TOTAL COMMISSIONS CUMULÉES', ML + 6, y - 12.5, { bold: true, size: 8.5 });
+      text(`+${fmt(d.totalComm)} FCFA`, ML + UW - 6, y - 12.5, { bold: true, size: 8.8, color: '0.02 0.47 0.34', align: 'right' });
       y -= 24;
 
-      heading(`3. DÉPENSES PERSONNELLES (${d.expenses.length} — TOTAL -${fmt(d.totalExp)} FCFA)`);
+      heading(`3. RELIQUATS EN ATTENTE (${d.pendingRelCount} — TOTAL ${fmt(d.pendingRelSum)} FCFA) & DÉPENSES (-${fmt(d.totalExp)} FCFA)`);
       if (!d.expenses.length) {
         text('Aucune dépense personnelle sur la période.', ML + 6, y - 8, { size: 8.4, color: '0.40 0.45 0.55' });
         y -= 18;
@@ -2601,7 +3416,7 @@
       const totalPages = pages.length;
       pages.forEach((pCmds, idx) => {
         pCmds.push(`0.80 0.84 0.90 RG 0.5 w ${ML} 34 m ${ML + UW} 34 l S`);
-        pCmds.push(`BT /F1 7.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${ML} 22 Tm (${pdfEscapeWinAnsi('Cahier de Point Bénin (v9) — Relevé généré 100% hors-ligne')}) Tj ET`);
+        pCmds.push(`BT /F1 7.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${ML} 22 Tm (${pdfEscapeWinAnsi('Cahier de Point Bénin (v12) — Relevé généré 100% hors-ligne')}) Tj ET`);
         const pgTxt = `Page ${idx + 1} / ${totalPages}`;
         pCmds.push(`BT /F2 7.5 Tf 0.20 0.25 0.35 rg 1 0 0 1 ${(ML + UW - approxW(pgTxt, 7.5, false)).toFixed(1)} 22 Tm (${pdfEscapeWinAnsi(pgTxt)}) Tj ET`);
       });
@@ -2658,11 +3473,12 @@
     function shareReleveWhatsAppText() {
       const d = computeReleveData();
       const text = [
-        `📊 *RELEVÉ DE SITUATION — CAHIER DE POINT BÉNIN*`,
+        `📊 *RELEVÉ DE SITUATION — CAHIER DE POINT BÉNIN (v12)*`,
         `📅 Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)}`,
         `• Opérations : ${d.ops.length} | Volume : ${fmt(d.totalVol)} F`,
-        `• Commissions PDV : +${fmt(d.totalComm)} F`,
-        `• Dépenses perso. : -${fmt(d.totalExp)} F (${d.expenses.length})`,
+        `• 🏆 Commissions PDV : +${fmt(d.totalComm)} F (COMMISSION MTN: +${fmt(d.commData.subs.mtn.total)} | COMMISSION MOOV: +${fmt(d.commData.subs.moov.total)} | COMMISSION CELTIIS: +${fmt(d.commData.subs.celtiis.total)})`,
+        `• ⏳ Reliquats en attente : ${fmt(d.pendingRelSum)} F (${d.pendingRelCount})`,
+        `• 💸 Dépenses perso. : -${fmt(d.totalExp)} F (${d.expenses.length})`,
         `💰 *TOTAL GÉNÉRAL DISPONIBLE* : ${fmt(d.grandTotal)} FCFA`,
         `• Espèces Disponible : ${fmt(d.bals.cash)} F`,
         `• MTN : ${fmt(d.bals.mtn)} F | Moov : ${fmt(d.bals.moov)} F | Celtiis : ${fmt(d.bals.celtiis)} F`,
@@ -2679,20 +3495,20 @@
     function addDemoData() {
       const today = todayISO();
       const samples = [
-        { date: today, time: '09:15', net: 'mtn', type: 'retrait', phone: '01 97 45 12 80', amount: 25000 },
-        { date: today, time: '10:30', net: 'moov', type: 'depot', phone: '01 95 22 14 09', amount: 15000 },
-        { date: today, time: '11:45', net: 'celtiis', type: 'retrait', phone: '01 40 88 19 55', amount: 65000 },
-        { date: today, time: '13:10', net: 'momo_pay', type: 'encaissement_pay', phone: '01 97 45 12 80', amount: 12000 },
-        { date: today, time: '14:20', net: 'moov_pay', type: 'encaissement_pay', phone: '01 64 18 33 21', amount: 18000 }
+        { date: today, time: '09:15', net: 'mtn', type: 'retrait', phone: '01 97 45 12 80', amount: 25000, reliquatAmount: 0 },
+        { date: today, time: '10:30', net: 'moov', type: 'depot', phone: '01 95 22 14 09', amount: 15000, reliquatAmount: 0 },
+        { date: today, time: '11:45', net: 'celtiis', type: 'forfait_appel_internet', phone: '01 40 88 19 55', amount: 2000, reliquatAmount: 0 },
+        { date: today, time: '13:10', net: 'momo_pay', type: 'encaissement_pay', phone: '01 97 45 12 80', amount: 12000, reliquatAmount: 0 },
+        { date: today, time: '14:20', net: 'moov_pay', type: 'encaissement_pay', phone: '01 64 18 33 21', amount: 18000, reliquatAmount: 0 }
       ];
       samples.forEach((s, i) => {
-        const { netDelta, cashDelta } = computeOperationDeltas(s.type, s.amount);
+        const { netDelta, cashDelta } = computeOperationDeltas(s.type, s.amount, 0);
         const { fee, comm } = calcFeeAndComm(s.net, s.type, s.amount);
         state.ops.push({ id: 'ex_op_' + Date.now() + '_' + i, ...s, fee, comm, netDelta, cashDelta, note: 'Exemple', isExample: true });
       });
       state.expenses.push(
-        { id: 'ex_dep_' + Date.now() + '_1', date: today, time: '12:30', source: 'cash', nature: 'Repas', amount: 1500, isExample: true },
-        { id: 'ex_dep_' + Date.now() + '_2', date: today, time: '15:00', source: 'momo_pay', nature: 'Carburant', amount: 2000, isExample: true }
+        { id: 'ex_dep_' + Date.now() + '_1', date: today, time: '12:30', source: 'cash', nature: 'Repas', note: '', amount: 1500, depositComm: 0, isExample: true },
+        { id: 'ex_dep_' + Date.now() + '_2', date: today, time: '15:00', source: 'momo_pay', nature: 'Carburant', note: '', amount: 2000, depositComm: 0, isExample: true }
       );
       saveState(); renderTopBanners(); renderCahier();
       showToast('Exemples ajoutés (sans toucher aux vrais soldes) ✓');
@@ -2708,19 +3524,446 @@
     }
 
     function exportCSV() {
-      const rows = [['Type', 'Date', 'Heure', 'Compte', 'Operation_Nature', 'Numero', 'Montant', 'Impact_Compte', 'Impact_Especes', 'Frais', 'Commission_PDV']];
-      state.ops.forEach(o => rows.push(['OPERATION', o.date, o.time, ACCOUNT_META[o.net].short, OP_TYPES[o.type] || o.type, formatPhoneDisplay(o.phone), o.amount, o.netDelta, o.cashDelta, o.fee || 0, o.comm || 0]));
-      state.expenses.forEach(e => rows.push(['DEPENSE', e.date, e.time, ACCOUNT_META[e.source].short, e.nature.replace(/;/g, ','), '', -e.amount, -e.amount, 0, 0, 0]));
+      const rows = [['Type', 'Date', 'Heure', 'Compte', 'Operation_Nature', 'Numero', 'Montant', 'Reliquat', 'Impact_Compte', 'Impact_Especes', 'Frais', 'Commission_PDV']];
+      state.ops.forEach(o => rows.push(['OPERATION', o.date, o.time, ACCOUNT_META[o.net].short, OP_TYPES[o.type] || o.type, formatPhoneDisplay(o.phone), o.amount, o.reliquatAmount || 0, o.netDelta, o.cashDelta, o.fee || 0, o.comm || 0]));
+      state.expenses.forEach(e => rows.push(['DEPENSE', e.date, e.time, ACCOUNT_META[e.source].short, e.nature.replace(/;/g, ','), '', -e.amount, 0, -e.amount, 0, 0, e.depositComm || 0]));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `cahier_point_v9_${todayISO()}.csv`;
+      const a = document.createElement('a'); a.href = url; a.download = `cahier_point_v12_${todayISO()}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       showToast('Export CSV téléchargé !');
     }
 
     /* ============================================================
-       INITIALISATION & ÉCOUTEURS D'ÉVÉNEMENTS
+       API PUBLIQUE GLOBALE (GARANTIT 100 % DE RÉACTIVITÉ SUR iOS)
+       ============================================================ */
+    window.CPApp = {
+      switchTab,
+      setSaisieMode,
+      selectNet,
+      selectOpType,
+      setQuickOpAmt: amt => {
+        document.getElementById('opAmount').value = amt;
+        updateKioskLive(true);
+      },
+      updateKioskLive,
+      submitOpForm: e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const amount = Number(document.getElementById('opAmount').value) || 0;
+        if (amount <= 0) { showToast('Saisissez un montant valide.'); return false; }
+        const reliquatAmount = Math.max(0, Number(document.getElementById('opReliquatInput').value) || 0);
+        const { netDelta, cashDelta } = computeOperationDeltas(selectedType, amount, reliquatAmount);
+        const opDate = document.getElementById('opDate').value || todayISO();
+        const opTime = document.getElementById('opTime').value || nowTimeStr();
+        const phone = document.getElementById('opPhone').value.trim();
+        const note = document.getElementById('opNote').value.trim();
+        const opId = 'op_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+
+        state.ops.push({
+          id: opId,
+          date: opDate,
+          time: opTime,
+          net: selectedNet,
+          type: selectedType,
+          phone,
+          amount,
+          reliquatAmount,
+          reliquatPaid: false,
+          fee: Number(document.getElementById('opFeeInput').value) || 0,
+          comm: Number(document.getElementById('opCommInput').value) || 0,
+          netDelta,
+          cashDelta,
+          note,
+          isExample: false
+        });
+
+        if (reliquatAmount > 0) {
+          state.reliquats.push({
+            id: 'rel_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            opId,
+            client: phone ? formatPhoneDisplay(phone) : '',
+            originNet: selectedNet,
+            originType: selectedType,
+            originAmount: amount,
+            amount: reliquatAmount,
+            createdDate: opDate,
+            createdTime: opTime,
+            note,
+            status: 'pending',
+            paidDate: '',
+            paidTime: '',
+            paidMode: '',
+            paidNetwork: '',
+            paidComm: 0
+          });
+          relPanelOpen = true;
+          relPanelTab = 'pending';
+        }
+
+        saveState();
+        renderTopBanners();
+        document.getElementById('opPhone').value = '';
+        document.getElementById('opAmount').value = '';
+        document.getElementById('opReliquatInput').value = '0';
+        document.getElementById('opFeeInput').value = '0';
+        document.getElementById('opCommInput').value = '0';
+        document.getElementById('opNote').value = '';
+        document.getElementById('opTime').value = nowTimeStr();
+        updateKioskLive(false);
+        showToast(reliquatAmount > 0 ? `Opération + Reliquat (${fmt(reliquatAmount)} F) enregistrés ✓` : 'Opération enregistrée ✓');
+        return false;
+      },
+
+      selectExpSource: src => {
+        expSource = src;
+        document.querySelectorAll('#expSourceTop .net-pill, #expSourceBot .net-pill').forEach(x => {
+          x.classList.toggle('active', x.dataset.esrc === src);
+        });
+        updateExpLive();
+      },
+      setExpNature: nat => { document.getElementById('expNature').value = nat; },
+      setQuickExpAmt: amt => { document.getElementById('expAmount').value = amt; updateExpLive(); },
+      updateExpLive,
+      submitExpForm: e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const nature = document.getElementById('expNature').value.trim();
+        const amount = Number(document.getElementById('expAmount').value) || 0;
+        if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return false; }
+
+        const depositComm = expSource !== 'cash' ? calcFeeAndComm(expSource, 'depot', amount).comm : 0;
+
+        state.expenses.push({
+          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          date: document.getElementById('expDate').value || todayISO(),
+          time: document.getElementById('expTime').value || nowTimeStr(),
+          source: expSource,
+          nature,
+          note: document.getElementById('expNote').value.trim(),
+          amount,
+          depositComm,
+          isExample: false
+        });
+        saveState();
+        renderTopBanners();
+        document.getElementById('expNature').value = '';
+        document.getElementById('expAmount').value = '';
+        document.getElementById('expNote').value = '';
+        document.getElementById('expTime').value = nowTimeStr();
+        updateExpLive();
+        showToast(depositComm > 0
+          ? `Dépense (-${fmt(amount)} F) + Comm. Dépôt (+${fmt(depositComm)} F) ✓`
+          : `Dépense enregistrée (-${fmt(amount)} F sur Espèces) ✓`);
+        return false;
+      },
+
+      /* Reliquats */
+      toggleRelPanel: () => { relPanelOpen = !relPanelOpen; renderReliquatsBanner(); },
+      setRelTab: t => { relPanelTab = t; renderReliquatsBanner(); },
+      openRelPayModal: openReliquatPayModal,
+      closeRelPayModal: () => document.getElementById('reliquatPayModal').classList.add('hidden'),
+      selectRelPayMode: m => { relPayMode = m; updateRelPayModalLive(); },
+      selectRelPayNet: n => { relPayNet = n; updateRelPayModalLive(); },
+      updateRelPayModalLive,
+      confirmRelPay: () => {
+        const amt = Math.max(0, Number(document.getElementById('relPayAmountInput').value) || 0);
+        if (amt <= 0) { showToast('Saisissez un montant de reliquat valide.'); return; }
+
+        const paidDate = todayISO();
+        const paidTime = nowFullTimeStr();
+        const paidNet = relPayMode === 'cash' ? '' : relPayNet;
+        const paidComm = relPayMode === 'credit'
+          ? calcFeeAndComm(relPayNet, 'credit', amt).comm
+          : relPayMode === 'depot'
+            ? calcFeeAndComm(relPayNet, 'depot', amt).comm
+            : 0;
+
+        if (activeRelPayId) {
+          const item = state.reliquats.find(r => r.id === activeRelPayId);
+          if (item) {
+            item.status = 'paid';
+            item.paidDate = paidDate;
+            item.paidTime = paidTime;
+            item.paidMode = relPayMode;
+            item.paidNetwork = paidNet;
+            item.paidComm = paidComm;
+            if (item.opId) {
+              const linkedOp = state.ops.find(o => o.id === item.opId);
+              if (linkedOp) linkedOp.reliquatPaid = true;
+            }
+          }
+        } else {
+          state.reliquats.push({
+            id: 'rel_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            opId: '',
+            client: document.getElementById('relManualClientInput').value.trim(),
+            originNet: 'cash',
+            originType: '',
+            originAmount: 0,
+            amount: amt,
+            createdDate: paidDate,
+            createdTime: paidTime,
+            note: document.getElementById('relManualNoteInput').value.trim() || 'Règlement manuel',
+            status: 'paid',
+            paidDate,
+            paidTime,
+            paidMode: relPayMode,
+            paidNetwork: paidNet,
+            paidComm
+          });
+        }
+
+        saveState();
+        document.getElementById('reliquatPayModal').classList.add('hidden');
+        relPanelOpen = true;
+        relPanelTab = 'paid';
+        renderTopBanners();
+        if (currentTab === 'cahier') renderCahier();
+        updateKioskLive(false);
+        updateExpLive();
+        showToast(`Reliquat payé (${fmt(amt)} F)${paidComm > 0 ? ` • +${fmt(paidComm)} F comm.` : ''} ✓`);
+      },
+      cancelPendingRel: (relId, btn) => {
+        if (btn.dataset.confirm === '1') {
+          state.reliquats = state.reliquats.filter(r => r.id !== relId);
+          saveState();
+          renderTopBanners();
+          showToast('Reliquat annulé ✓');
+        } else {
+          btn.dataset.confirm = '1';
+          btn.textContent = 'Confirmer ?';
+          btn.classList.add('btn-danger');
+          setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Annuler'; btn.classList.remove('btn-danger'); } }, 3000);
+        }
+      },
+
+      /* Dépenses bandeau */
+      toggleExpPanel: () => { expDetailsOpen = !expDetailsOpen; renderTopBanners(); },
+      filterExpCard: f => {
+        if (expDetailsOpen && expDetailsFilter === f) expDetailsOpen = false;
+        else { expDetailsOpen = true; expDetailsFilter = f; }
+        renderTopBanners();
+      },
+      setExpChip: f => { expDetailsFilter = f; renderTopBanners(); },
+      goAddExpense: () => { switchTab('saisie'); setSaisieMode('exp'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      deleteExpense: (id, btn) => {
+        if (btn.dataset.confirm === '1') {
+          state.expenses = state.expenses.filter(x => x.id !== id);
+          saveState();
+          renderTopBanners();
+          if (currentTab === 'cahier') renderCahier();
+          if (currentTab === 'saisie') updateExpLive();
+          showToast('Dépense supprimée — source recréditée ✓');
+        } else {
+          btn.dataset.confirm = '1';
+          btn.textContent = 'Confirmer ?';
+          btn.classList.add('btn-danger');
+          setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Supprimer'; btn.classList.remove('btn-danger'); } }, 3000);
+        }
+      },
+
+      /* Modale Ajuster / Approv. */
+      openBalanceModal: () => {
+        const bals = computeBalances();
+        ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = bals[a]; });
+        document.getElementById('approvAmountInput').value = '';
+        document.getElementById('transferAmountInput').value = '';
+        window.CPApp.setBalModalTab('approv');
+        document.getElementById('balanceModal').classList.remove('hidden');
+      },
+      closeBalanceModal: () => document.getElementById('balanceModal').classList.add('hidden'),
+      setBalModalTab: m => {
+        document.getElementById('balTabApprovBtn').className = 'mode-btn' + (m === 'approv' ? ' active-kiosk' : '');
+        document.getElementById('balTabExactBtn').className = 'mode-btn' + (m === 'exact' ? ' active-kiosk' : '');
+        document.getElementById('balTabTransferBtn').className = 'mode-btn' + (m === 'transfer' ? ' active-kiosk' : '');
+        document.getElementById('balModalApprovWrap').classList.toggle('hidden', m !== 'approv');
+        document.getElementById('balModalExactWrap').classList.toggle('hidden', m !== 'exact');
+        document.getElementById('balModalTransferWrap').classList.toggle('hidden', m !== 'transfer');
+      },
+      addApprovQuick: amt => {
+        const cur = Number(document.getElementById('approvAmountInput').value) || 0;
+        document.getElementById('approvAmountInput').value = cur + amt;
+      },
+      confirmApprovAdd: () => {
+        const acc = document.getElementById('approvTargetAccount').value;
+        const amt = Number(document.getElementById('approvAmountInput').value) || 0;
+        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
+        state.baseBalances[acc] = (Number(state.baseBalances[acc]) || 0) + amt;
+        saveState();
+        renderTopBanners();
+        updateKioskLive(false);
+        updateExpLive();
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast(`+${fmt(amt)} F ajoutés sur ${ACCOUNT_META[acc].short} ✓`);
+      },
+      zeroAllExact: () => { ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = 0; }); },
+      confirmExactBalances: () => {
+        const curr = computeBalances();
+        for (const a of ALL_ACCOUNTS) {
+          const val = Number(document.getElementById('exact_' + a).value);
+          if (isNaN(val)) { showToast('Montant invalide.'); return; }
+          state.baseBalances[a] = (Number(state.baseBalances[a]) || 0) + (val - curr[a]);
+        }
+        saveState();
+        renderTopBanners();
+        updateKioskLive(false);
+        updateExpLive();
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast('Les 6 soldes exacts sont enregistrés ✓');
+      },
+      confirmTransfer: () => {
+        const src = document.getElementById('transferSourceAccount').value;
+        const dst = document.getElementById('transferDestAccount').value;
+        const amt = Number(document.getElementById('transferAmountInput').value) || 0;
+        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
+        if (src === dst) { showToast('Choisissez deux comptes différents.'); return; }
+        state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) - amt;
+        state.baseBalances[dst] = (Number(state.baseBalances[dst]) || 0) + amt;
+        saveState();
+        renderTopBanners();
+        updateKioskLive(false);
+        updateExpLive();
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast(`Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
+      },
+
+      /* Cahier */
+      renderCahier,
+      clearSearch: () => { document.getElementById('phoneSearchInput').value = ''; renderCahier(); },
+      setCahierView: v => { cahierView = v; renderCahier(); },
+      setCahierFilter: f => { cahierAccountFilter = f; renderCahier(); },
+      searchByPhone: p => { document.getElementById('phoneSearchInput').value = p; renderCahier(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      deleteOperation: (opId, btn) => {
+        if (btn.dataset.confirm === '1') {
+          state.ops = state.ops.filter(o => o.id !== opId);
+          state.reliquats = state.reliquats.filter(r => r.opId !== opId || r.status === 'paid');
+          saveState();
+          renderTopBanners();
+          renderCahier();
+          showToast('Opération supprimée — soldes recalculés ✓');
+        } else {
+          btn.dataset.confirm = '1';
+          btn.textContent = 'Confirmer ?';
+          btn.classList.add('btn-danger');
+          setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Supprimer'; btn.classList.remove('btn-danger'); } }, 3000);
+        }
+      },
+      addDemoData,
+      clearDemoData,
+      exportCSV,
+
+      /* Calculatrice */
+      selectCalcType: t => { calcOpType = t; renderCalcTab(); },
+      selectCalcMode: m => { calcMode = m; renderCalcTab(); },
+      renderCalcTab,
+      keypadKey: k => {
+        const inp = document.getElementById('calcAmtInput');
+        let str = String(Math.max(0, Math.floor(Number(inp.value) || 0)));
+        if (str === '0') str = '';
+        const next = (str + k).slice(0, 9);
+        inp.value = next ? String(Number(next)) : '';
+        renderCalcTab();
+      },
+      keypadAdd: add => {
+        const inp = document.getElementById('calcAmtInput');
+        inp.value = String((Number(inp.value) || 0) + add);
+        renderCalcTab();
+      },
+      keypadAction: act => {
+        const inp = document.getElementById('calcAmtInput');
+        if (act === 'clear') inp.value = '';
+        else {
+          let str = String(Math.max(0, Math.floor(Number(inp.value) || 0)));
+          const next = str.slice(0, -1);
+          inp.value = next ? String(Number(next)) : '';
+        }
+        renderCalcTab();
+      },
+      sendCalcToSaisie: (net, type, amt, fee, comm) => {
+        selectNet(net);
+        selectOpType(type);
+        document.getElementById('opAmount').value = amt;
+        document.getElementById('opFeeInput').value = fee;
+        document.getElementById('opCommInput').value = comm;
+        switchTab('saisie');
+        setSaisieMode('kiosk');
+        updateKioskLive(false);
+        showToast(`Envoyé vers + Saisie (${ACCOUNT_META[net].short} · ${fmt(amt)} F) ✓`);
+      },
+
+      /* Grilles */
+      selectGridTab: tab => {
+        readDraftFromDOM();
+        activeGridSubTab = tab;
+        renderGrillesTab();
+      },
+      addGridRow: kind => {
+        readDraftFromDOM();
+        if (kind === 'retrait') {
+          const list = draftTariffs.retrait[activeGridSubTab];
+          const lastMax = list.length ? list[list.length - 1].max : 0;
+          list.push({ min: lastMax + 1, max: lastMax + 100000, fee: 0, comm: 0 });
+        } else {
+          const list = draftTariffs.depot[activeGridSubTab];
+          const lastMax = list.length ? list[list.length - 1].max : 0;
+          list.push({ min: lastMax + 1, max: lastMax + 100000, comm: 0 });
+        }
+        renderGrillesTab();
+      },
+      delGridRow: (kind, idx) => {
+        readDraftFromDOM();
+        const list = kind === 'retrait' ? draftTariffs.retrait[activeGridSubTab] : draftTariffs.depot[activeGridSubTab];
+        if (list.length > 1) {
+          list.splice(idx, 1);
+          renderGrillesTab();
+        } else {
+          showToast('Au moins 1 tranche requise.');
+        }
+      },
+      saveDraftTariffs,
+      refreshDraftTariffs,
+      resetDefaultTariffs,
+
+      /* Relevé & Sauvegarde */
+      setRelPreset: p => { relPreset = p; renderReleve(); },
+      renderReleve,
+      toggleRelOps: () => { relOpsOpen = !relOpsOpen; renderReleve(); },
+      shareRelevePDF,
+      downloadRelevePDF: () => {
+        const d = computeReleveData();
+        downloadPdfBlob(buildRelevePDFBytes(d), `Releve_Cahier_Point_${d.range.fileTag}.pdf`);
+        showToast('Relevé PDF téléchargé !');
+      },
+      shareReleveWhatsAppText,
+      exportFullBackupJSON,
+      triggerBackupImport: () => {
+        const inp = document.getElementById('backupFileInput');
+        inp.value = '';
+        inp.click();
+      },
+      handleBackupFile: handleBackupFileSelected,
+      confirmRestore: () => {
+        if (!pendingRestorePayload) return;
+        state = pendingRestorePayload.normalized;
+        draftTariffs = JSON.parse(JSON.stringify(state.tariffs));
+        pendingRestorePayload = null;
+        saveState();
+        renderBackupPreviewBoxes();
+        renderTopBanners();
+        if (currentTab === 'cahier') renderCahier();
+        if (currentTab === 'grilles') renderGrillesTab();
+        if (currentTab === 'releve') renderReleve();
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast('✅ Toutes vos données ont été restaurées avec succès !');
+      },
+      cancelRestore: () => {
+        pendingRestorePayload = null;
+        renderBackupPreviewBoxes();
+      }
+    };
+
+    /* ============================================================
+       INITIALISATION AU CHARGEMENT
        ============================================================ */
     function init() {
       const t = todayISO(), tm = nowTimeStr();
@@ -2729,315 +3972,6 @@
       document.getElementById('expDate').value = t;
       document.getElementById('expTime').value = tm;
       initReleveDefaults();
-
-      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.getElementById('modeKioskBtn').addEventListener('click', () => setSaisieMode('kiosk'));
-      document.getElementById('modeExpBtn').addEventListener('click', () => setSaisieMode('exp'));
-
-      /* Bandeau Dépenses */
-      document.getElementById('toggleExpBannerBtn').addEventListener('click', () => { expDetailsOpen = !expDetailsOpen; renderTopBanners(); });
-      document.querySelectorAll('.exp-mini-card[data-exp-filter]').forEach(c => c.addEventListener('click', () => {
-        const f = c.dataset.expFilter;
-        if (expDetailsOpen && expDetailsFilter === f) expDetailsOpen = false;
-        else { expDetailsOpen = true; expDetailsFilter = f; }
-        renderTopBanners();
-      }));
-      document.querySelectorAll('#expPanelFilterChips .chip-btn').forEach(b => b.addEventListener('click', () => { expDetailsFilter = b.dataset.ef; renderTopBanners(); }));
-      document.getElementById('quickAddExpBtn').addEventListener('click', () => { switchTab('saisie'); setSaisieMode('exp'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-      /* Suppression dépense (confirmation 2 clics) */
-      document.body.addEventListener('click', e => {
-        const btn = e.target.closest('[data-del-exp]');
-        if (!btn) return;
-        if (btn.dataset.confirm === '1') {
-          state.expenses = state.expenses.filter(x => x.id !== btn.dataset.delExp);
-          saveState(); renderTopBanners();
-          if (currentTab === 'cahier') renderCahier();
-          if (currentTab === 'saisie') updateExpLive();
-          showToast('Dépense supprimée — source recréditée ✓');
-        } else {
-          btn.dataset.confirm = '1'; btn.textContent = 'Confirmer ?'; btn.classList.add('btn-danger');
-          setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Supprimer'; btn.classList.remove('btn-danger'); } }, 3000);
-        }
-      });
-
-      /* Saisie Opération Client */
-      document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(b => b.addEventListener('click', () => {
-        selectedNet = b.dataset.net;
-        document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        updateKioskLive(true);
-      }));
-      document.querySelectorAll('#typeSelector .op-pill').forEach(b => b.addEventListener('click', () => {
-        selectedType = b.dataset.type;
-        document.querySelectorAll('#typeSelector .op-pill').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        updateKioskLive(true);
-      }));
-      document.getElementById('opAmount').addEventListener('input', () => updateKioskLive(true));
-      document.querySelectorAll('#quickAmounts .chip-btn').forEach(b => b.addEventListener('click', () => { document.getElementById('opAmount').value = b.dataset.amt; updateKioskLive(true); }));
-
-      document.getElementById('opForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const amount = Number(document.getElementById('opAmount').value) || 0;
-        if (amount <= 0) { showToast('Saisissez un montant valide.'); return; }
-        const { netDelta, cashDelta } = computeOperationDeltas(selectedType, amount);
-
-        state.ops.push({
-          id: 'op_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-          date: document.getElementById('opDate').value || todayISO(),
-          time: document.getElementById('opTime').value || nowTimeStr(),
-          net: selectedNet,
-          type: selectedType,
-          phone: document.getElementById('opPhone').value.trim(),
-          amount,
-          fee: Number(document.getElementById('opFeeInput').value) || 0,
-          comm: Number(document.getElementById('opCommInput').value) || 0,
-          netDelta,
-          cashDelta,
-          note: document.getElementById('opNote').value.trim(),
-          isExample: false
-        });
-        saveState(); renderTopBanners();
-        document.getElementById('opPhone').value = '';
-        document.getElementById('opAmount').value = '';
-        document.getElementById('opFeeInput').value = '0';
-        document.getElementById('opCommInput').value = '0';
-        document.getElementById('opNote').value = '';
-        document.getElementById('opTime').value = nowTimeStr();
-        updateKioskLive(false);
-        showToast('Opération enregistrée ✓');
-      });
-
-      /* Saisie Dépense Personnelle */
-      document.querySelectorAll('#expSourceTop .net-pill, #expSourceBot .net-pill').forEach(b => b.addEventListener('click', () => {
-        expSource = b.dataset.esrc;
-        document.querySelectorAll('#expSourceTop .net-pill, #expSourceBot .net-pill').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        updateExpLive();
-      }));
-      document.querySelectorAll('#expNatureChips .chip-btn').forEach(b => b.addEventListener('click', () => { document.getElementById('expNature').value = b.dataset.nat; }));
-      document.querySelectorAll('#expQuickAmounts .chip-btn').forEach(b => b.addEventListener('click', () => { document.getElementById('expAmount').value = b.dataset.eamt; updateExpLive(); }));
-      document.getElementById('expAmount').addEventListener('input', updateExpLive);
-      document.getElementById('expForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const nature = document.getElementById('expNature').value.trim();
-        const amount = Number(document.getElementById('expAmount').value) || 0;
-        if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return; }
-        state.expenses.push({
-          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-          date: document.getElementById('expDate').value || todayISO(),
-          time: document.getElementById('expTime').value || nowTimeStr(),
-          source: expSource, nature, amount, isExample: false
-        });
-        saveState(); renderTopBanners();
-        document.getElementById('expNature').value = '';
-        document.getElementById('expAmount').value = '';
-        document.getElementById('expTime').value = nowTimeStr();
-        updateExpLive();
-        showToast(`Dépense enregistrée (-${fmt(amount)} F sur ${ACCOUNT_META[expSource].short})`);
-      });
-
-      /* Modale ⚙️ Ajuster / Approv. (3 Modes) */
-      const setBalModalTab = m => {
-        document.getElementById('balTabApprovBtn').className = 'mode-btn' + (m === 'approv' ? ' active-kiosk' : '');
-        document.getElementById('balTabExactBtn').className = 'mode-btn' + (m === 'exact' ? ' active-kiosk' : '');
-        document.getElementById('balTabTransferBtn').className = 'mode-btn' + (m === 'transfer' ? ' active-kiosk' : '');
-        document.getElementById('balModalApprovWrap').classList.toggle('hidden', m !== 'approv');
-        document.getElementById('balModalExactWrap').classList.toggle('hidden', m !== 'exact');
-        document.getElementById('balModalTransferWrap').classList.toggle('hidden', m !== 'transfer');
-      };
-
-      document.getElementById('openBalanceModalBtn').addEventListener('click', () => {
-        const bals = computeBalances();
-        ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = bals[a]; });
-        document.getElementById('approvAmountInput').value = '';
-        document.getElementById('transferAmountInput').value = '';
-        setBalModalTab('approv');
-        document.getElementById('balanceModal').classList.remove('hidden');
-      });
-      document.getElementById('closeBalanceModalBtn').addEventListener('click', () => document.getElementById('balanceModal').classList.add('hidden'));
-      document.getElementById('balTabApprovBtn').addEventListener('click', () => setBalModalTab('approv'));
-      document.getElementById('balTabExactBtn').addEventListener('click', () => setBalModalTab('exact'));
-      document.getElementById('balTabTransferBtn').addEventListener('click', () => setBalModalTab('transfer'));
-
-      document.querySelectorAll('#approvQuickChips .chip-btn').forEach(b => b.addEventListener('click', () => {
-        const cur = Number(document.getElementById('approvAmountInput').value) || 0;
-        document.getElementById('approvAmountInput').value = cur + Number(b.dataset.apamt);
-      }));
-
-      document.getElementById('confirmApprovAddBtn').addEventListener('click', () => {
-        const acc = document.getElementById('approvTargetAccount').value;
-        const amt = Number(document.getElementById('approvAmountInput').value) || 0;
-        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
-        state.baseBalances[acc] = (Number(state.baseBalances[acc]) || 0) + amt;
-        saveState(); renderTopBanners(); updateKioskLive(false); updateExpLive();
-        document.getElementById('balanceModal').classList.add('hidden');
-        showToast(`+${fmt(amt)} F ajoutés sur ${ACCOUNT_META[acc].short} ✓`);
-      });
-
-      document.getElementById('zeroAllBalancesBtn').addEventListener('click', () => {
-        ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = 0; });
-      });
-
-      document.getElementById('confirmExactBalancesBtn').addEventListener('click', () => {
-        const curr = computeBalances();
-        for (const a of ALL_ACCOUNTS) {
-          const val = Number(document.getElementById('exact_' + a).value);
-          if (isNaN(val)) { showToast('Montant invalide.'); return; }
-          state.baseBalances[a] = (Number(state.baseBalances[a]) || 0) + (val - curr[a]);
-        }
-        saveState(); renderTopBanners(); updateKioskLive(false); updateExpLive();
-        document.getElementById('balanceModal').classList.add('hidden');
-        showToast('Les 6 soldes exacts sont enregistrés ✓');
-      });
-
-      document.getElementById('confirmTransferBtn').addEventListener('click', () => {
-        const src = document.getElementById('transferSourceAccount').value;
-        const dst = document.getElementById('transferDestAccount').value;
-        const amt = Number(document.getElementById('transferAmountInput').value) || 0;
-        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
-        if (src === dst) { showToast('Choisissez deux comptes différents.'); return; }
-        state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) - amt;
-        state.baseBalances[dst] = (Number(state.baseBalances[dst]) || 0) + amt;
-        saveState(); renderTopBanners(); updateKioskLive(false); updateExpLive();
-        document.getElementById('balanceModal').classList.add('hidden');
-        showToast(`Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
-      });
-
-      /* Cahier */
-      document.getElementById('phoneSearchInput').addEventListener('input', renderCahier);
-      document.getElementById('clearSearchBtn').addEventListener('click', () => { document.getElementById('phoneSearchInput').value = ''; renderCahier(); });
-      document.getElementById('cahierViewOpsBtn').addEventListener('click', () => { cahierView = 'ops'; renderCahier(); });
-      document.getElementById('cahierViewExpBtn').addEventListener('click', () => { cahierView = 'exp'; renderCahier(); });
-      document.getElementById('filterPeriod').addEventListener('change', renderCahier);
-      document.getElementById('cahierFilterChips').addEventListener('click', e => {
-        const b = e.target.closest('[data-cf]');
-        if (!b) return;
-        cahierAccountFilter = b.dataset.cf;
-        renderCahier();
-      });
-      document.getElementById('addDemoBtn').addEventListener('click', addDemoData);
-      document.getElementById('clearDemoBtn').addEventListener('click', clearDemoData);
-      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
-
-      document.getElementById('tab-cahier').addEventListener('click', e => {
-        const pBtn = e.target.closest('[data-search-phone]');
-        if (pBtn) { document.getElementById('phoneSearchInput').value = pBtn.dataset.searchPhone; renderCahier(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-        const del = e.target.closest('[data-del-op]');
-        if (!del) return;
-        if (del.dataset.confirm === '1') {
-          state.ops = state.ops.filter(o => o.id !== del.dataset.delOp);
-          saveState(); renderTopBanners(); renderCahier();
-          showToast('Opération supprimée — soldes recalculés ✓');
-        } else {
-          del.dataset.confirm = '1'; del.textContent = 'Confirmer ?'; del.classList.add('btn-danger');
-          setTimeout(() => { if (del && del.parentNode) { del.dataset.confirm = '0'; del.textContent = 'Supprimer'; del.classList.remove('btn-danger'); } }, 3000);
-        }
-      });
-
-      /* Calculatrice Intelligente Tactile */
-      document.querySelectorAll('#calcOpTypeGrid .net-pill').forEach(b => b.addEventListener('click', () => {
-        calcOpType = b.dataset.ctype;
-        renderCalcTab();
-      }));
-      document.getElementById('calcModeStdBtn').addEventListener('click', () => { calcMode = 'std'; renderCalcTab(); });
-      document.getElementById('calcModeIncBtn').addEventListener('click', () => { calcMode = 'inc'; renderCalcTab(); });
-      document.getElementById('calcAmtInput').addEventListener('input', renderCalcTab);
-
-      document.getElementById('touchKeypad').addEventListener('click', e => {
-        const btn = e.target.closest('.key-btn');
-        if (!btn) return;
-        const inp = document.getElementById('calcAmtInput');
-        let str = String(Math.max(0, Math.floor(Number(inp.value) || 0)));
-        if (str === '0') str = '';
-
-        if (btn.dataset.key !== undefined) {
-          const next = (str + btn.dataset.key).slice(0, 9);
-          inp.value = next ? String(Number(next)) : '';
-        } else if (btn.dataset.add !== undefined) {
-          const nextVal = (Number(inp.value) || 0) + Number(btn.dataset.add);
-          inp.value = String(nextVal);
-        } else if (btn.dataset.action === 'back') {
-          const next = str.slice(0, -1);
-          inp.value = next ? String(Number(next)) : '';
-        } else if (btn.dataset.action === 'clear') {
-          inp.value = '';
-        }
-        renderCalcTab();
-      });
-
-      document.getElementById('calcCompareResults').addEventListener('click', e => {
-        const b = e.target.closest('[data-send-saisie]');
-        if (!b) return;
-        selectedNet = b.dataset.sendSaisie;
-        selectedType = b.dataset.sendType;
-        document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(x => x.classList.toggle('active', x.dataset.net === selectedNet));
-        document.querySelectorAll('#typeSelector .op-pill').forEach(x => x.classList.toggle('active', x.dataset.type === selectedType));
-        document.getElementById('opAmount').value = b.dataset.sendAmt;
-        document.getElementById('opFeeInput').value = b.dataset.sendFee;
-        document.getElementById('opCommInput').value = b.dataset.sendComm;
-        switchTab('saisie');
-        setSaisieMode('kiosk');
-        updateKioskLive(false);
-        showToast(`Envoyé vers Saisie (${ACCOUNT_META[selectedNet].short} · ${fmt(b.dataset.sendAmt)} F) ✓`);
-      });
-
-      /* Grilles Modifiables & Enregistrables */
-      document.querySelectorAll('#gridSubTabs .net-pill').forEach(b => b.addEventListener('click', () => {
-        readDraftFromDOM();
-        activeGridSubTab = b.dataset.gtab;
-        renderGrillesTab();
-      }));
-
-      document.getElementById('gridEditorContainer').addEventListener('click', e => {
-        if (e.target.closest('#addRetRowBtn')) {
-          readDraftFromDOM();
-          const list = draftTariffs.retrait[activeGridSubTab];
-          const lastMax = list.length ? list[list.length - 1].max : 0;
-          list.push({ min: lastMax + 1, max: lastMax + 100000, fee: 0, comm: 0 });
-          renderGrillesTab();
-          return;
-        }
-        if (e.target.closest('#addDepRowBtn')) {
-          readDraftFromDOM();
-          const list = draftTariffs.depot[activeGridSubTab];
-          const lastMax = list.length ? list[list.length - 1].max : 0;
-          list.push({ min: lastMax + 1, max: lastMax + 100000, comm: 0 });
-          renderGrillesTab();
-          return;
-        }
-        const delRet = e.target.closest('[data-del-ret]');
-        if (delRet) {
-          readDraftFromDOM();
-          const list = draftTariffs.retrait[activeGridSubTab];
-          if (list.length > 1) { list.splice(Number(delRet.dataset.delRet), 1); renderGrillesTab(); }
-          else showToast('Au moins 1 tranche requise.');
-          return;
-        }
-        const delDep = e.target.closest('[data-del-dep]');
-        if (delDep) {
-          readDraftFromDOM();
-          const list = draftTariffs.depot[activeGridSubTab];
-          if (list.length > 1) { list.splice(Number(delDep.dataset.delDep), 1); renderGrillesTab(); }
-          else showToast('Au moins 1 tranche requise.');
-        }
-      });
-
-      document.getElementById('saveGridsTopBtn').addEventListener('click', saveDraftTariffs);
-      document.getElementById('saveGridsBotBtn').addEventListener('click', saveDraftTariffs);
-      document.getElementById('refreshGridsTopBtn').addEventListener('click', refreshDraftTariffs);
-      document.getElementById('refreshGridsBotBtn').addEventListener('click', refreshDraftTariffs);
-      document.getElementById('resetGridsTopBtn').addEventListener('click', resetDefaultTariffs);
-
-      /* Relevé */
-      document.querySelectorAll('#relPresetGrid .preset-btn').forEach(b => b.addEventListener('click', () => { relPreset = b.dataset.preset; renderReleve(); }));
-      ['relMonthInput', 'relQuarterSelect', 'relYearSelect', 'relDateStart', 'relDateEnd', 'relScopeSelect', 'relIncludeDemo'].forEach(id => document.getElementById(id).addEventListener('change', renderReleve));
-      document.getElementById('relToggleOpsBtn').addEventListener('click', () => { relOpsOpen = !relOpsOpen; renderReleve(); });
-      document.getElementById('relSharePdfBtn').addEventListener('click', shareRelevePDF);
-      document.getElementById('relDownloadPdfBtn').addEventListener('click', () => { const d = computeReleveData(); downloadPdfBlob(buildRelevePDFBytes(d), `Releve_Cahier_Point_${d.range.fileTag}.pdf`); showToast('Relevé PDF téléchargé !'); });
-      document.getElementById('relShareTextBtn').addEventListener('click', shareReleveWhatsAppText);
-
       switchTab('saisie');
     }
 
