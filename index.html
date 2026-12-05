@@ -6,18 +6,13 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json">
-<meta name="apple-mobile-web-app-title" content="Cahier Point">
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
-
+  <meta name="apple-mobile-web-app-title" content="Cahier Point" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Cahier de Point — Mobile Money &amp; Crédits (Bénin)</title>
   <style>
+    /* ============================================================
+       DESIGN SYSTEM — THÈME SOMBRE NÉOBANQUE (100 % AUTONOME)
+       ============================================================ */
     :root {
       --bg-main: #0b1120;
       --bg-card: #131c31;
@@ -27,47 +22,60 @@
       --border-strong: #32446b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+
       --mtn: #facc15;
       --mtn-bg: rgba(250, 204, 21, 0.13);
       --mtn-bd: rgba(250, 204, 21, 0.45);
+
       --moov: #38bdf8;
       --moov-bg: rgba(56, 189, 248, 0.14);
       --moov-bd: rgba(56, 189, 248, 0.45);
+
       --celtiis: #22c55e;
       --celtiis-bg: rgba(34, 197, 94, 0.14);
       --celtiis-bd: rgba(34, 197, 94, 0.45);
+
       --cash: #10b981;
       --cash-bg: rgba(16, 185, 129, 0.14);
       --cash-bd: rgba(16, 185, 129, 0.48);
+
       --exp: #f43f5e;
       --exp-bg: rgba(244, 63, 94, 0.13);
       --exp-bd: rgba(244, 63, 94, 0.45);
+
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
       --amber-bd: rgba(245, 158, 11, 0.45);
+
       --purple: #8b5cf6;
       --radius: 16px;
       --radius-sm: 11px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg-main);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 14px;
       line-height: 1.45;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    body {
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
     .hidden { display: none !important; }
 
-    /* Header */
+    /* ---- En-tête fixe ---- */
     .app-header {
       position: sticky;
       top: 0;
@@ -76,7 +84,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
     }
     .header-inner {
       max-width: 680px;
@@ -86,27 +94,37 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, #38bdf8, #10b981);
       display: flex; align-items: center; justify-content: center;
       color: #0b1120; font-weight: 900; font-size: 15px; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
     }
-    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11px; color: var(--text-muted); }
     .offline-pill {
       font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
       background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd);
-      white-space: nowrap;
+      white-space: nowrap; flex-shrink: 0;
     }
 
-    .app-main { max-width: 680px; margin: 0 auto; padding: 14px 14px 20px; }
+    /* ---- Conteneur principal ---- */
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 13px 13px 22px;
+    }
 
     .label-xs {
-      display: block; font-size: 10.5px; font-weight: 800;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 6px;
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
     .card {
@@ -114,23 +132,29 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
-    /* Bandeau A : Soldes Disponibles */
+    /* ---- Bandeau 1 : Soldes Disponibles ---- */
     .balances-banner {
-      background: linear-gradient(160deg, #131f38 0%, #0f172a 100%);
+      background: linear-gradient(160deg, #15223e 0%, #0f172a 100%);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
     }
-    .bal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
-    .bal-total-val { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+    .bal-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; margin-bottom: 11px;
+    }
+    .bal-total-val {
+      font-size: 24px; font-weight: 900; letter-spacing: -0.02em;
+      color: #fff; line-height: 1.1;
+    }
     .btn-adjust {
       background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
-      border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
+      border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 800;
       cursor: pointer; white-space: nowrap;
     }
     .btn-adjust:active { transform: scale(0.96); }
@@ -157,7 +181,7 @@
     .net-bal-amount { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .neg { color: #fb7185 !important; }
 
-    /* Bandeau B : Dépenses Personnelles */
+    /* ---- Bandeau 2 : Dépenses Personnelles ---- */
     .exp-banner {
       background: linear-gradient(160deg, rgba(244, 63, 94, 0.11), #131c31 75%);
       border: 1px solid var(--exp-bd);
@@ -165,71 +189,76 @@
       padding: 13px;
       margin-bottom: 12px;
     }
-    .exp-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+    .exp-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; cursor: pointer;
+    }
     .exp-total-val { font-size: 19px; font-weight: 900; color: #fda4af; line-height: 1.1; }
     .exp-toggle-pill {
       background: var(--exp-bg); border: 1px solid var(--exp-bd); color: #fda4af;
-      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800; white-space: nowrap;
+      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800; white-space: nowrap;
     }
     .exp-mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .exp-mini-card {
       background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong);
-      border-radius: 11px; padding: 7px 6px; text-align: center; cursor: pointer;
+      border-radius: 11px; padding: 7px 5px; text-align: center; cursor: pointer;
     }
     .exp-mini-card:active { transform: scale(0.96); }
     .exp-mini-card.active { border-color: var(--exp); background: var(--exp-bg); }
     .exp-mini-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
     .exp-mini-val { font-size: 11.5px; font-weight: 900; color: #fff; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .exp-mini-cnt { font-size: 9.5px; color: var(--text-muted); }
+    .exp-details-panel { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--exp-bd); }
 
-    .exp-details-panel {
-      margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--exp-bd);
-    }
-
-    /* Bandeau C : Urgences Opérateurs */
+    /* ---- Bandeau 3 : Urgences Opérateurs ---- */
     .emergency-banner {
       background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px;
+      border-radius: var(--radius); padding: 10px 12px; margin-bottom: 13px;
     }
-    .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .emergency-btn {
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      text-decoration: none; border-radius: 11px; padding: 9px 6px;
-      font-size: 12px; font-weight: 800; white-space: nowrap;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      text-decoration: none; border-radius: 11px; padding: 9px 4px;
+      font-size: 11.5px; font-weight: 800; white-space: nowrap;
     }
     .emergency-btn:active { transform: scale(0.96); }
     .emergency-btn.mtn { background: var(--mtn-bg); border: 1px solid var(--mtn-bd); color: var(--mtn); }
     .emergency-btn.moov { background: var(--moov-bg); border: 1px solid var(--moov-bd); color: var(--moov); }
     .emergency-btn.celtiis { background: var(--celtiis-bg); border: 1px solid var(--celtiis-bd); color: var(--celtiis); }
 
-    /* Mode Switcher */
+    /* ---- Sélecteurs / Formulaires ---- */
     .mode-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
       background: var(--bg-input); border: 1px solid var(--border-strong);
-      border-radius: 14px; padding: 5px; margin-bottom: 13px;
+      border-radius: 14px; padding: 5px; margin-bottom: 12px;
     }
     .mode-btn {
       border: none; background: transparent; color: var(--text-muted);
-      border-radius: 10px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+      border-radius: 10px; padding: 10px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
     .mode-btn.active-kiosk { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
     .mode-btn.active-exp { background: linear-gradient(135deg, #e11d48, #f43f5e); color: #fff; }
 
-    /* Forms & Controls */
     .form-group { margin-bottom: 12px; }
     .input-ctrl, .select-ctrl {
       width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm); color: var(--text-main);
-      padding: 11px 12px; font-size: 15px; font-weight: 600; outline: none; appearance: none;
+      padding: 11px 12px; font-size: 15px; font-weight: 600; outline: none;
+      appearance: none; -webkit-appearance: none;
     }
-    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--moov); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+    .input-ctrl:focus, .select-ctrl:focus {
+      border-color: var(--moov);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 
     .net-pill {
       border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
-      border-radius: 12px; padding: 11px 6px; font-size: 13px; font-weight: 800; text-align: center; cursor: pointer;
+      border-radius: 12px; padding: 11px 6px; font-size: 12.5px; font-weight: 800;
+      text-align: center; cursor: pointer;
     }
     .net-pill.active.mtn { background: var(--mtn-bg); border-color: var(--mtn); color: var(--mtn); box-shadow: 0 0 0 1px var(--mtn); }
     .net-pill.active.moov { background: var(--moov-bg); border-color: var(--moov); color: var(--moov); box-shadow: 0 0 0 1px var(--moov); }
@@ -239,7 +268,8 @@
     .op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .op-pill {
       border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
-      border-radius: 11px; padding: 10px 8px; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer;
+      border-radius: 11px; padding: 10px 7px; font-size: 12px; font-weight: 700;
+      text-align: center; cursor: pointer;
     }
     .op-pill.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; box-shadow: 0 0 0 1px var(--moov); }
 
@@ -249,6 +279,7 @@
       border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .chip-btn.active-chip { background: var(--exp-bg); border-color: var(--exp); color: #fda4af; }
+    .chip-btn.active-blue { background: var(--moov-bg); border-color: var(--moov); color: #7dd3fc; }
     .chip-btn:active { transform: scale(0.95); }
 
     .live-box {
@@ -261,7 +292,7 @@
 
     .warn-box {
       background: rgba(245, 158, 11, 0.14); border: 1px solid var(--amber-bd);
-      color: #fde68a; border-radius: 10px; padding: 8px 10px; font-size: 12px;
+      color: #fde68a; border-radius: 10px; padding: 9px 11px; font-size: 12px;
       font-weight: 700; margin-bottom: 12px;
     }
 
@@ -270,28 +301,30 @@
       border-radius: 12px; padding: 11px 12px; margin-bottom: 12px;
     }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
-    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--amber); cursor: pointer; }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--amber); cursor: pointer; flex-shrink: 0; }
 
-    /* Buttons */
+    /* ---- Boutons ---- */
     .btn-primary {
       width: 100%; background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff;
-      border-radius: 13px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer;
+      border-radius: 13px; padding: 14px; font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .btn-primary.exp-submit { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .btn-primary.pdf-share { background: linear-gradient(135deg, #059669, #10b981); }
     .btn-primary:active { transform: scale(0.98); }
 
     .btn-sm {
       border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-main);
-      border-radius: 9px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-sm:active { transform: scale(0.96); }
     .btn-purple { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
     .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
     .btn-green { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-blue { background: #0284c7; border-color: #38bdf8; color: #fff; }
     .btn-exp { background: var(--exp-bg); border-color: var(--exp-bd); color: #fda4af; }
 
-    /* Search & Synthesis */
+    /* ---- Recherche & Synthèse ---- */
     .search-wrap { position: relative; display: flex; align-items: center; }
     .search-icon { position: absolute; left: 12px; color: var(--text-muted); pointer-events: none; }
     .search-input {
@@ -300,29 +333,29 @@
     }
     .search-input:focus { border-color: var(--moov); }
     .search-clear {
-      position: absolute; right: 8px; width: 26px; height: 26px; border-radius: 50%;
-      border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 16px; cursor: pointer;
+      position: absolute; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+      border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 17px; cursor: pointer;
     }
 
     .synth-card {
       background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--moov-bd); border-radius: var(--radius); padding: 14px; margin-bottom: 13px;
+      border: 1px solid var(--moov-bd); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
     }
     .synth-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
-    .synth-phone { font-size: 18px; font-weight: 900; color: #fff; }
+    .synth-phone { font-size: 17px; font-weight: 900; color: #fff; }
     .synth-badge {
       background: var(--cash-bg); border: 1px solid var(--cash-bd); color: #34d399;
-      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
-    .synth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .synth-tile { background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 11px; }
+    .synth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .synth-tile { background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 10px; }
     .synth-tile.clickable { cursor: pointer; border-color: var(--moov-bd); background: rgba(56, 189, 248, 0.12); }
-    .synth-tile-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-    .synth-tile-val { font-size: 16px; font-weight: 900; margin-top: 2px; color: #fff; }
-    .synth-tile-hint { font-size: 10.5px; color: #7dd3fc; font-weight: 700; margin-top: 3px; }
+    .synth-tile-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+    .synth-tile-val { font-size: 15.5px; font-weight: 900; margin-top: 2px; color: #fff; }
+    .synth-tile-hint { font-size: 10px; color: #7dd3fc; font-weight: 700; margin-top: 3px; }
     .synth-details { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--moov-bd); }
 
-    /* Badges & Items */
+    /* ---- Badges & Lignes ---- */
     .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .badge-mtn { background: var(--mtn-bg); color: var(--mtn); border: 1px solid var(--mtn-bd); }
     .badge-moov { background: var(--moov-bg); color: var(--moov); border: 1px solid var(--moov-bd); }
@@ -347,11 +380,60 @@
       margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.9); flex-wrap: wrap;
     }
 
-    /* Progress & Calc */
-    .progress-track { width: 100%; height: 11px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-strong); margin: 8px 0 6px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+    /* ---- Relevé de Situation ---- */
+    .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .preset-btn {
+      border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
+      border-radius: 10px; padding: 9px 4px; font-size: 11.5px; font-weight: 800;
+      text-align: center; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; }
 
-    .calc-screen { background: #070c18; border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px; text-align: right; margin-bottom: 10px; }
+    .rel-header-box {
+      background: linear-gradient(155deg, #162442 0%, #0f172a 100%);
+      border: 1px solid var(--moov-bd);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .rel-title { font-size: 17px; font-weight: 900; letter-spacing: 0.02em; color: #fff; }
+    .rel-period-pill {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
+      font-size: 11.5px; font-weight: 800;
+    }
+
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .data-table th, .data-table td {
+      padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    .data-table th {
+      color: var(--text-muted); font-size: 10px; font-weight: 800; text-transform: uppercase;
+      background: rgba(11, 17, 32, 0.55);
+    }
+    .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
+    .data-table tr.total-row td {
+      font-weight: 900; background: rgba(56, 189, 248, 0.1);
+      border-top: 1px solid var(--border-strong); color: #fff;
+    }
+
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    /* ---- Jauge Bouclier & Calculatrice ---- */
+    .progress-track {
+      width: 100%; height: 11px; background: var(--bg-input); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border-strong); margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981);
+      border-radius: 999px; transition: width 0.25s ease;
+    }
+
+    .calc-screen {
+      background: #070c18; border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 12px 14px; text-align: right; margin-bottom: 10px;
+    }
     .calc-expr { font-size: 12px; color: var(--text-muted); min-height: 17px; word-break: break-all; }
     .calc-val { font-size: 26px; font-weight: 900; color: #fff; word-break: break-all; }
     .calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -364,55 +446,85 @@
     .calc-key.eq { background: linear-gradient(135deg, #0284c7, #10b981); border: none; color: #fff; }
     .calc-key.clr { background: var(--exp-bg); color: #fda4af; border-color: var(--exp-bd); }
 
-    /* Grids table */
-    .grid-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .grid-table th, .grid-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left; }
-    .grid-table th { color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; }
+    /* ---- Grilles ---- */
     .grid-num-input {
-      width: 74px; background: var(--bg-input); border: 1px solid var(--border-strong);
-      color: #fff; border-radius: 8px; padding: 6px; font-size: 12.5px; font-weight: 700; text-align: right;
+      width: 72px; background: var(--bg-input); border: 1px solid var(--border-strong);
+      color: #fff; border-radius: 8px; padding: 6px; font-size: 12px; font-weight: 700; text-align: right;
     }
 
-    /* Bottom Nav */
+    /* ---- Barre de navigation fixe (5 onglets) ---- */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-      background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border); padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(11, 17, 32, 0.97);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
     }
-    .nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn {
       background: transparent; border: none; color: var(--text-muted); border-radius: 12px;
-      padding: 7px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 700; cursor: pointer;
+      padding: 7px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .nav-btn.active { background: var(--moov-bg); color: var(--moov); }
 
-    /* Modal & Toast */
+    /* ---- Modale & Toast ---- */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.8);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.82);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-card {
-      width: 100%; max-width: 420px; background: var(--bg-card);
-      border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px;
+      width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 16px;
     }
     .toast {
-      position: fixed; top: calc(66px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
-      z-index: 90; background: #0f172a; color: #fff; border: 1px solid var(--moov);
+      position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translateX(-50%); z-index: 95;
+      background: #0f172a; color: #fff; border: 1px solid var(--moov);
       border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); white-space: nowrap; max-width: 92vw;
-      overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); white-space: nowrap;
+      max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
 
     .text-green { color: #34d399; }
     .text-red { color: #fb7185; }
     .text-orange { color: #fbbf24; }
+    .text-blue { color: #7dd3fc; }
     .text-muted { color: var(--text-muted); }
     .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ============================================================
+       IMPRESSION / PDF SAFARI (FEUILLE BLANCHE PROPRE)
+       ============================================================ */
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      .app-header, .bottom-nav, #topBannersWrap, #tab-saisie, #tab-cahier, #tab-calc, #tab-grilles,
+      #releveControlsCard, #releveExportCard, .modal-overlay, .toast, .no-print {
+        display: none !important;
+      }
+      #tab-releve { display: block !important; }
+      .app-main { max-width: 100% !important; padding: 0 !important; }
+      .card, .rel-header-box, .synth-tile, .op-item {
+        background: #fff !important; color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important; box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .rel-title, .synth-tile-val, .data-table td, .data-table th, .data-table tr.total-row td {
+        color: #0f172a !important;
+      }
+      .text-muted, .label-xs, .synth-tile-lbl { color: #475569 !important; }
+      .text-green { color: #047857 !important; }
+      .text-red { color: #be123c !important; }
+      .text-orange { color: #b45309 !important; }
+      .rel-period-pill { background: #f1f5f9 !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+      #relOpsListWrap { display: block !important; }
+    }
   </style>
 </head>
 <body>
+  <!-- EN-TÊTE -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
@@ -422,21 +534,21 @@
           <div class="brand-sub">MTN · Moov · Celtiis · Espèces</div>
         </div>
       </div>
-      <span class="offline-pill">Hors-ligne v5</span>
+      <span class="offline-pill">Hors-ligne v6</span>
     </div>
   </header>
 
   <main class="app-main">
-    <!-- ==================== BANDEAUX PERMANENTS (SAISIE & CAHIER UNIQUEMENT) ==================== -->
+    <!-- ==================== BANDEAUX SUPÉRIEURS (SAISIE & CAHIER UNIQUEMENT) ==================== -->
     <div id="topBannersWrap">
-      <!-- A. SOLDES DISPONIBLES -->
+      <!-- 1. TOTAL GÉNÉRAL DISPONIBLE -->
       <section class="balances-banner" aria-label="Soldes disponibles">
         <div class="bal-top">
           <div>
             <span class="label-xs" style="margin-bottom:3px;">Total Général Disponible</span>
             <div id="heroGrandTotal" class="bal-total-val">0 FCFA</div>
           </div>
-          <button type="button" class="btn-adjust" id="openBalanceModalBtn">⚙ Ajuster / Approv.</button>
+          <button type="button" class="btn-adjust" id="openBalanceModalBtn">⚙️ Ajuster / Approv.</button>
         </div>
 
         <div class="sub-bal-grid">
@@ -445,7 +557,7 @@
             <div id="heroNetsTotal" class="sub-bal-val">0 FCFA</div>
           </div>
           <div class="sub-bal-card cash">
-            <div class="sub-bal-lbl">💵 Solde Espèces Disponible</div>
+            <div class="sub-bal-lbl">💵 Solde Espèces Dispo.</div>
             <div id="heroBalCASH" class="sub-bal-val">0 FCFA</div>
           </div>
         </div>
@@ -466,7 +578,7 @@
         </div>
       </section>
 
-      <!-- B. DÉPENSES PERSONNELLES (SOLDES & DÉTAILS) -->
+      <!-- 2. DÉPENSES PERSONNELLES -->
       <section class="exp-banner" aria-label="Dépenses personnelles">
         <div class="exp-header" id="toggleExpBannerBtn">
           <div>
@@ -501,8 +613,8 @@
 
         <div id="expDetailsPanel" class="exp-details-panel hidden">
           <div class="flex-between" style="margin-bottom:8px;">
-            <span class="label-xs" style="color:#fda4af; margin:0;">Détail des dépenses personnelles</span>
-            <button type="button" class="btn-sm btn-exp" id="quickAddExpBtn">+ Enregistrer une dépense</button>
+            <span class="label-xs" style="color:#fda4af; margin:0;">Détail des dépenses</span>
+            <button type="button" class="btn-sm btn-exp" id="quickAddExpBtn">+ Nouvelle dépense</button>
           </div>
           <div class="quick-chips" id="expPanelFilterChips" style="margin-top:0; margin-bottom:10px;">
             <button type="button" class="chip-btn active-chip" data-ef="ALL">Tout</button>
@@ -515,7 +627,7 @@
         </div>
       </section>
 
-      <!-- C. URGENCES OPÉRATEURS -->
+      <!-- 3. URGENCES OPÉRATEURS -->
       <section class="emergency-banner" aria-label="Urgences opérateurs">
         <span class="label-xs" style="margin-bottom:7px;">Urgences Opérateurs (Appel Direct)</span>
         <div class="emergency-grid">
@@ -529,22 +641,12 @@
     <!-- ==================== ONGLET 1 : SAISIE ==================== -->
     <section id="tab-saisie" class="tab-panel">
       <div class="mode-switch">
-        <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk">📱 Opération Kiosque</button>
+        <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk">📱 Opération Client</button>
         <button type="button" id="modeExpBtn" class="mode-btn">💸 Dépense Personnelle</button>
       </div>
 
-      <!-- MODE A : OPÉRATION KIOSQUE -->
+      <!-- FORMULAIRE OPÉRATION CLIENT -->
       <div id="saisieKioskWrap">
-        <div id="emptyDemoShortcut" class="card hidden" style="border-style:dashed; border-color:rgba(139,92,246,0.55); background:rgba(139,92,246,0.08);">
-          <div class="flex-between">
-            <div>
-              <div style="font-weight:800; color:#ddd6fe;">Journal vide — Tester l'affichage ?</div>
-              <div style="font-size:12px; color:var(--text-muted);">Charge 8 opérations + 3 dépenses d'exemple.</div>
-            </div>
-            <button type="button" class="btn-sm btn-purple" id="quickLoadDemoBtn">+ Exemples</button>
-          </div>
-        </div>
-
         <form id="opForm" class="card">
           <div class="grid-2 form-group">
             <div>
@@ -558,7 +660,7 @@
           </div>
 
           <div class="form-group">
-            <span class="label-xs">Réseau</span>
+            <span class="label-xs">Opérateur / Réseau</span>
             <div class="grid-3" id="netSelector">
               <button type="button" class="net-pill mtn active" data-net="MTN">MTN</button>
               <button type="button" class="net-pill moov" data-net="MOOV">Moov</button>
@@ -567,19 +669,19 @@
           </div>
 
           <div class="form-group">
-            <span class="label-xs">Type d'opération (6 types)</span>
+            <span class="label-xs">Type d'opération</span>
             <div class="op-grid" id="typeSelector">
               <button type="button" class="op-pill active" data-type="depot">Dépôt</button>
               <button type="button" class="op-pill" data-type="retrait">Retrait</button>
               <button type="button" class="op-pill" data-type="credit">Crédit simple</button>
               <button type="button" class="op-pill" data-type="forfait_appel">Forfait Appel</button>
               <button type="button" class="op-pill" data-type="forfait_internet">Forfait Internet</button>
-              <button type="button" class="op-pill" data-type="forfait_mix">Forfait Appel + Internet</button>
+              <button type="button" class="op-pill" data-type="forfait_mixte">Forfait Appel + Internet</button>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="label-xs" for="opPhone">Numéro de téléphone client (Bénin 10 chiffres)</label>
+            <label class="label-xs" for="opPhone">Numéro de téléphone client (Bénin)</label>
             <input type="tel" id="opPhone" class="input-ctrl" placeholder="Ex: 01 97 45 12 80" autocomplete="off" required />
           </div>
 
@@ -629,12 +731,12 @@
             <div id="reliquatFields" class="hidden" style="margin-top:10px;">
               <div class="grid-2">
                 <div>
-                  <label class="label-xs" for="reliquatAmount">Reliquat dû (FCFA)</label>
-                  <input type="number" id="reliquatAmount" class="input-ctrl" placeholder="Ex: 500" min="0" inputmode="numeric" />
-                </div>
-                <div>
                   <label class="label-xs" for="clientGiven">Somme remise (aide)</label>
                   <input type="number" id="clientGiven" class="input-ctrl" placeholder="Ex: 10000" min="0" inputmode="numeric" />
+                </div>
+                <div>
+                  <label class="label-xs" for="reliquatAmount">Reliquat dû (FCFA)</label>
+                  <input type="number" id="reliquatAmount" class="input-ctrl" placeholder="Ex: 500" min="0" inputmode="numeric" />
                 </div>
               </div>
             </div>
@@ -644,38 +746,29 @@
         </form>
       </div>
 
-      <!-- MODE B : DÉPENSE PERSONNELLE -->
+      <!-- FORMULAIRE DÉPENSE PERSONNELLE -->
       <div id="saisieExpWrap" class="hidden">
         <form id="expForm" class="card" style="border-color:var(--exp-bd);">
           <div class="form-group">
-            <span class="label-xs" style="color:#fda4af;">Catégorie de sortie de dépense</span>
-            <div class="grid-2">
-              <button type="button" id="expCatCashBtn" class="net-pill cash active">💵 Espèces disponible</button>
-              <button type="button" id="expCatNetBtn" class="net-pill moov">📱 Réseau Mobile Money</button>
-            </div>
-          </div>
-
-          <div id="expNetWrap" class="form-group hidden">
-            <span class="label-xs">Réseau concerné</span>
-            <div class="grid-3" id="expNetSelector">
-              <button type="button" class="net-pill mtn active" data-enet="MTN">MTN</button>
-              <button type="button" class="net-pill moov" data-enet="MOOV">Moov</button>
-              <button type="button" class="net-pill celtiis" data-enet="CELTIIS">Celtiis</button>
+            <span class="label-xs" style="color:#fda4af;">Source de sortie de la dépense</span>
+            <div class="grid-4" id="expSourceSelector">
+              <button type="button" class="net-pill cash active" data-esrc="CASH">💵 Espèces</button>
+              <button type="button" class="net-pill mtn" data-esrc="MTN">MTN</button>
+              <button type="button" class="net-pill moov" data-esrc="MOOV">Moov</button>
+              <button type="button" class="net-pill celtiis" data-esrc="CELTIIS">Celtiis</button>
             </div>
           </div>
 
           <div class="form-group">
             <label class="label-xs" for="expNature">Nature de la dépense</label>
-            <input type="text" id="expNature" class="input-ctrl" placeholder="Ex: Repas, Carburant, Famille..." required />
+            <input type="text" id="expNature" class="input-ctrl" placeholder="Ex: Carburant, Repas, Transport..." required />
             <div class="quick-chips" id="expNatureChips">
-              <button type="button" class="chip-btn" data-nat="Repas">Repas</button>
               <button type="button" class="chip-btn" data-nat="Carburant">Carburant</button>
+              <button type="button" class="chip-btn" data-nat="Repas">Repas</button>
               <button type="button" class="chip-btn" data-nat="Transport">Transport</button>
-              <button type="button" class="chip-btn" data-nat="Famille">Famille</button>
-              <button type="button" class="chip-btn" data-nat="Répétiteur">Répétiteur</button>
-              <button type="button" class="chip-btn" data-nat="Facture">Facture</button>
-              <button type="button" class="chip-btn" data-nat="Achat divers">Achat divers</button>
               <button type="button" class="chip-btn" data-nat="Loyer">Loyer</button>
+              <button type="button" class="chip-btn" data-nat="Famille">Famille</button>
+              <button type="button" class="chip-btn" data-nat="Divers">Divers</button>
             </div>
           </div>
 
@@ -710,7 +803,7 @@
                 <div id="expSourceCurrVal" class="live-val">0 F</div>
               </div>
               <div>
-                <div class="live-lbl">Nouveau solde après sortie</div>
+                <div class="live-lbl">Solde après sortie</div>
                 <div id="expSourceNewVal" class="live-val text-red">0 F</div>
               </div>
             </div>
@@ -772,6 +865,16 @@
         </div>
       </div>
 
+      <!-- Objectif Bouclier 4 000 FCFA / semaine -->
+      <div class="card">
+        <div class="flex-between">
+          <span style="font-size:12px; font-weight:800; color:#e0f2fe;">🛡️ Objectif Bouclier : 4 000 FCFA / semaine</span>
+          <span id="cahierShieldPct" style="font-size:12px; font-weight:900; color:#34d399;">0%</span>
+        </div>
+        <div class="progress-track"><div id="cahierShieldBar" class="progress-fill" style="width:0%;"></div></div>
+        <div id="cahierShieldMsg" style="font-size:11.5px; color:var(--text-muted);">0 F / 4 000 F cette semaine</div>
+      </div>
+
       <!-- Alerte Reliquats -->
       <div id="reliquatAlertBanner" class="card hidden" style="background:var(--amber-bg); border-color:var(--amber-bd);">
         <div class="flex-between">
@@ -783,7 +886,7 @@
         </div>
       </div>
 
-      <!-- Sélecteur de vue Cahier -->
+      <!-- Sous-onglets Journal Opérations / Journal Dépenses -->
       <div class="mode-switch">
         <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk">Journal Opérations</button>
         <button type="button" id="cahierViewExpBtn" class="mode-btn">Journal Dépenses</button>
@@ -798,7 +901,7 @@
             <option value="all" selected>Toutes dates</option>
           </select>
           <select id="filterSource" class="select-ctrl" style="padding:8px; font-size:12.5px;">
-            <option value="ALL">Toutes sources / réseaux</option>
+            <option value="ALL">Tous réseaux / sources</option>
             <option value="CASH">💵 Espèces (Dépenses)</option>
             <option value="MTN">MTN</option>
             <option value="MOOV">Moov</option>
@@ -806,8 +909,8 @@
           </select>
         </div>
         <div class="flex-wrap">
-          <button type="button" id="whatsappBtn" class="btn-sm btn-green" style="flex:1;">Copier bilan WhatsApp</button>
-          <button type="button" id="exportCsvBtn" class="btn-sm" style="flex:1;">Exporter CSV (Excel)</button>
+          <button type="button" id="whatsappBtn" class="btn-sm btn-green" style="flex:1;">💬 Bilan WhatsApp</button>
+          <button type="button" id="exportCsvBtn" class="btn-sm" style="flex:1;">⬇️ Exporter CSV</button>
         </div>
       </div>
 
@@ -818,7 +921,7 @@
       <div class="card" style="background:rgba(139,92,246,0.09); border-color:rgba(139,92,246,0.38);">
         <div style="font-weight:800; color:#ddd6fe; margin-bottom:3px;">Mode Exemple / Démo</div>
         <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Injecte 8 opérations réalistes (dont 3 sur <strong>01 97 45 12 80</strong>) + 3 dépenses personnelles (Espèces, MTN, Moov). Effaçable sans toucher à vos vraies saisies.
+          Ajoute manuellement 8 opérations réalistes (dont 3 sur <strong>01 97 45 12 80</strong>) + 2 dépenses exemples. Effaçable sans toucher à vos vraies saisies ni à vos vrais soldes.
         </div>
         <div class="flex-wrap">
           <button type="button" id="addDemoBtn" class="btn-sm btn-purple">+ Ajouter exemples</button>
@@ -827,7 +930,184 @@
       </div>
     </section>
 
-    <!-- ==================== ONGLET 3 : CALCULATRICE (SANS SOLDES NI URGENCES) ==================== -->
+    <!-- ==================== ONGLET 3 : RELEVÉ (SANS BANDEAUX SUPÉRIEURS) ==================== -->
+    <section id="tab-releve" class="tab-panel hidden">
+      <!-- Contrôles de sélection de période -->
+      <div id="releveControlsCard" class="card">
+        <span class="label-xs" style="color:var(--moov);">Paramètres du Relevé de Situation</span>
+
+        <div class="preset-grid" id="relPresetGrid">
+          <button type="button" class="preset-btn active" data-preset="mensuel">Mensuel</button>
+          <button type="button" class="preset-btn" data-preset="trimestriel">Trimestriel</button>
+          <button type="button" class="preset-btn" data-preset="semaine">Semaine</button>
+          <button type="button" class="preset-btn" data-preset="perso">Perso.</button>
+        </div>
+
+        <!-- Sélecteur Mensuel -->
+        <div id="relWrapMensuel" class="form-group">
+          <label class="label-xs" for="relMonthInput">Mois sélectionné</label>
+          <input type="month" id="relMonthInput" class="input-ctrl" style="padding:9px 11px; font-size:14px;" />
+        </div>
+
+        <!-- Sélecteur Trimestriel -->
+        <div id="relWrapTrimestriel" class="grid-2 form-group hidden">
+          <div>
+            <label class="label-xs" for="relQuarterSelect">Trimestre</label>
+            <select id="relQuarterSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+              <option value="1">T1 (Jan – Mar)</option>
+              <option value="2">T2 (Avr – Juin)</option>
+              <option value="3">T3 (Juil – Sep)</option>
+              <option value="4">T4 (Oct – Déc)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-xs" for="relYearSelect">Année</label>
+            <select id="relYearSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;"></select>
+          </div>
+        </div>
+
+        <!-- Sélecteur Personnalisé -->
+        <div id="relWrapPerso" class="grid-2 form-group hidden">
+          <div>
+            <label class="label-xs" for="relDateStart">Date début</label>
+            <input type="date" id="relDateStart" class="input-ctrl" style="padding:9px; font-size:13.5px;" />
+          </div>
+          <div>
+            <label class="label-xs" for="relDateEnd">Date fin</label>
+            <input type="date" id="relDateEnd" class="input-ctrl" style="padding:9px; font-size:13.5px;" />
+          </div>
+        </div>
+
+        <!-- Filtre périmètre opérateur -->
+        <div class="form-group">
+          <label class="label-xs" for="relScopeSelect">Périmètre opérateur</label>
+          <select id="relScopeSelect" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+            <option value="ALL">Tous les réseaux (MTN, Moov, Celtiis)</option>
+            <option value="MTN">MTN uniquement</option>
+            <option value="MOOV">Moov uniquement</option>
+            <option value="CELTIIS">Celtiis uniquement</option>
+          </select>
+        </div>
+
+        <label class="switch-row" style="padding:4px 2px;">
+          <span style="font-size:12.5px; color:var(--text-muted); font-weight:700;">Inclure les opérations d'exemple</span>
+          <input type="checkbox" id="relIncludeDemo" />
+        </label>
+      </div>
+
+      <!-- Boutons d'export PDF & Partage WhatsApp -->
+      <div id="releveExportCard" class="card" style="border-color:var(--cash-bd); background:linear-gradient(155deg, rgba(16,185,129,0.1), #131c31 70%);">
+        <span class="label-xs" style="color:#6ee7b7;">Export &amp; Partage (100 % Hors-Ligne)</span>
+        <button type="button" id="relSharePdfBtn" class="btn-primary pdf-share">📄 Partager PDF (WhatsApp)</button>
+        <div class="export-grid">
+          <button type="button" id="relDownloadPdfBtn" class="btn-sm btn-blue">⬇️ Télécharger PDF</button>
+          <button type="button" id="relShareTextBtn" class="btn-sm btn-green">💬 Résumé WhatsApp</button>
+        </div>
+        <button type="button" id="relPrintBtn" class="btn-sm" style="width:100%; margin-top:8px;">🖨️ Imprimer / PDF Safari</button>
+      </div>
+
+      <!-- APERÇU IMPRIMABLE DU RELEVÉ DE SITUATION -->
+      <div id="relevePrintableArea">
+        <!-- 1. En-tête du relevé -->
+        <div class="rel-header-box">
+          <div class="flex-between" style="align-items:flex-start;">
+            <div>
+              <div class="rel-title">RELEVÉ DE SITUATION</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Cahier de Point — Mobile Money &amp; Crédits (Bénin)</div>
+            </div>
+            <span id="relScopeBadge" class="badge badge-moov">Tous réseaux</span>
+          </div>
+          <div id="relPeriodDisplay" class="rel-period-pill">Du — au —</div>
+          <div id="relEditionDate" style="font-size:11px; color:var(--text-muted); margin-top:6px;">Édité le —</div>
+        </div>
+
+        <!-- 2. Cartes de synthèse -->
+        <div class="synth-grid" style="margin-bottom:12px;">
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Commissions période</div>
+            <div id="relKpiComm" class="synth-tile-val text-green">+0 FCFA</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Dépenses perso. période</div>
+            <div id="relKpiExp" class="synth-tile-val text-red">-0 FCFA</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Résultat Net (Comm. − Dép.)</div>
+            <div id="relKpiNet" class="synth-tile-val">0 FCFA</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Volume &amp; Opérations</div>
+            <div id="relKpiVol" class="synth-tile-val" style="font-size:14px;">0 F</div>
+            <div id="relKpiOpsCnt" style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">0 op. · Reliquat: 0 F</div>
+          </div>
+        </div>
+
+        <!-- 3. Revenus de commissions par opérateur -->
+        <div class="card">
+          <span class="label-xs" style="color:var(--moov);">Revenus de Commissions par Opérateur</span>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Opér.</th>
+                  <th class="num">Ops</th>
+                  <th class="num">Dép./Ventes</th>
+                  <th class="num">Retraits</th>
+                  <th class="num">Comm.</th>
+                </tr>
+              </thead>
+              <tbody id="relCommByNetBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:11px; padding-top:10px; border-top:1px dashed var(--border-strong);">
+            <span class="label-xs" style="margin-bottom:5px;">Répartition par Type d'Opération</span>
+            <div id="relCommByTypeList"></div>
+          </div>
+        </div>
+
+        <!-- 4. Capital & Soldes disponibles actuels -->
+        <div class="card" style="border-color:var(--cash-bd);">
+          <span class="label-xs" style="color:#6ee7b7;">Capital &amp; Soldes Disponibles Actuels</span>
+          <div class="table-scroll">
+            <table class="data-table">
+              <tbody id="relCapitalBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Dépenses personnelles de la période -->
+        <div class="card" style="border-color:var(--exp-bd);">
+          <span class="label-xs" style="color:#fda4af;">Dépenses Personnelles de la Période</span>
+          <div id="relExpSubtotals" class="grid-4" style="margin-bottom:10px;"></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date/H</th>
+                  <th>Source</th>
+                  <th>Nature</th>
+                  <th class="num">Montant</th>
+                </tr>
+              </thead>
+              <tbody id="relExpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Détail des opérations de la période -->
+        <div class="card">
+          <div class="flex-between no-print" style="margin-bottom:8px;">
+            <span class="label-xs" style="margin:0; color:var(--moov);" id="relOpsSectionTitle">Détail des Opérations de la Période (0)</span>
+            <button type="button" id="relToggleOpsBtn" class="btn-sm" style="padding:5px 10px;">Déplier ▾</button>
+          </div>
+          <div id="relOpsListWrap" class="hidden">
+            <div id="relOpsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 4 : CALCULATRICE (SANS BANDEAUX SUPÉRIEURS) ==================== -->
     <section id="tab-calc" class="tab-panel hidden">
       <div class="card">
         <div class="flex-between" style="margin-bottom:10px;">
@@ -843,15 +1123,15 @@
         <div class="grid-3" style="margin-bottom:12px;">
           <div class="synth-tile" style="text-align:center;">
             <div class="synth-tile-lbl">Opérations</div>
-            <div id="statTotalOps" class="synth-tile-val" style="font-size:16px;">0</div>
+            <div id="statTotalOps" class="synth-tile-val">0</div>
           </div>
           <div class="synth-tile" style="text-align:center;">
             <div class="synth-tile-lbl">Volume</div>
-            <div id="statTotalVol" class="synth-tile-val" style="font-size:14px;">0 F</div>
+            <div id="statTotalVol" class="synth-tile-val" style="font-size:13.5px;">0 F</div>
           </div>
           <div class="synth-tile" style="text-align:center;">
             <div class="synth-tile-lbl">Commissions</div>
-            <div id="statTotalComm" class="synth-tile-val text-green" style="font-size:15px;">+0 F</div>
+            <div id="statTotalComm" class="synth-tile-val text-green" style="font-size:14px;">+0 F</div>
           </div>
         </div>
 
@@ -866,17 +1146,7 @@
       </div>
 
       <div class="card">
-        <span class="label-xs">Commissions par Réseau (MTN · Moov · Celtiis)</span>
-        <div id="statsByNet"></div>
-      </div>
-
-      <div class="card">
-        <span class="label-xs">Détail par Type d'Opération (6 types)</span>
-        <div id="statsByType"></div>
-      </div>
-
-      <div class="card">
-        <span class="label-xs" style="color:var(--moov);">Simulateur de Lot &amp; Calcul Frais/Commissions</span>
+        <span class="label-xs">Simulateur Instantané &amp; Lot de Calcul</span>
         <div class="grid-2 form-group">
           <div>
             <label class="label-xs" for="simNet">Réseau</label>
@@ -894,7 +1164,7 @@
               <option value="credit">Crédit simple</option>
               <option value="forfait_appel">Forfait Appel</option>
               <option value="forfait_internet">Forfait Internet</option>
-              <option value="forfait_mix">Forfait Appel + Internet</option>
+              <option value="forfait_mixte">Forfait Appel + Internet</option>
             </select>
           </div>
         </div>
@@ -909,7 +1179,7 @@
           </div>
         </div>
         <div class="flex-wrap">
-          <button type="button" id="addToLotBtn" class="btn-sm btn-primary" style="width:auto; flex:1; padding:10px;">+ Ajouter au lot</button>
+          <button type="button" id="addToLotBtn" class="btn-sm btn-blue" style="flex:1;">+ Ajouter au lot</button>
           <button type="button" id="clearLotBtn" class="btn-sm btn-danger">Vider</button>
         </div>
         <div id="lotContainer" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-strong);">
@@ -946,9 +1216,14 @@
           <button type="button" class="calc-key" data-k=".">.</button>
         </div>
       </div>
+
+      <div class="card">
+        <span class="label-xs">Commissions par Réseau (Période sélectionnée)</span>
+        <div id="statsByNet"></div>
+      </div>
     </section>
 
-    <!-- ==================== ONGLET 4 : GRILLES (SANS SOLDES NI URGENCES) ==================== -->
+    <!-- ==================== ONGLET 5 : GRILLES (SANS BANDEAUX SUPÉRIEURS) ==================== -->
     <section id="tab-grilles" class="tab-panel hidden">
       <div class="card">
         <span class="label-xs" style="color:var(--moov);">Grilles Tarifaires Officielles Bénin 2026</span>
@@ -966,7 +1241,7 @@
     </section>
   </main>
 
-  <!-- BARRE DE NAVIGATION BASSE -->
+  <!-- BARRE DE NAVIGATION BASSE (5 ONGLETS) -->
   <nav class="bottom-nav" aria-label="Navigation principale">
     <div class="nav-inner">
       <button type="button" class="nav-btn active" data-tab="saisie">
@@ -976,6 +1251,10 @@
       <button type="button" class="nav-btn" data-tab="cahier">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span>Cahier</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="releve">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        <span>Relevé</span>
       </button>
       <button type="button" class="nav-btn" data-tab="calc">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
@@ -988,35 +1267,71 @@
     </div>
   </nav>
 
-  <!-- MODALE AJUSTEMENT / APPROVISIONNEMENT SOLDES -->
+  <!-- MODALE AJUSTEMENT DIRECT & APPROVISIONNEMENT DES SOLDES -->
   <div id="balanceModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="flex-between" style="margin-bottom:12px;">
-        <div style="font-size:16px; font-weight:800;">Ajuster / Approvisionner</div>
-        <button type="button" id="closeBalanceModalBtn" class="btn-sm" style="padding:5px 10px;">&times;</button>
+        <div style="font-size:16px; font-weight:800;">Gestion des Soldes</div>
+        <button type="button" id="closeBalanceModalBtn" class="btn-sm" style="padding:5px 11px;">&times;</button>
       </div>
-      <div class="form-group">
-        <label class="label-xs" for="balModalSource">Compte / Solde concerné</label>
-        <select id="balModalSource" class="select-ctrl">
-          <option value="CASH">💵 Espèces Disponible</option>
-          <option value="MTN">MTN MoMo</option>
-          <option value="MOOV">Moov Money</option>
-          <option value="CELTIIS">Celtiis Cash</option>
-        </select>
+
+      <div class="mode-switch" style="margin-bottom:12px;">
+        <button type="button" id="balTabExactBtn" class="mode-btn active-kiosk">Soldes exacts</button>
+        <button type="button" id="balTabApprovBtn" class="mode-btn">Approv. / Retrait</button>
       </div>
-      <div class="form-group">
-        <label class="label-xs" for="balModalAction">Action</label>
-        <select id="balModalAction" class="select-ctrl">
-          <option value="add">+ Approvisionner (Ajouter)</option>
-          <option value="sub">- Retirer du solde (Soustraire)</option>
-          <option value="set">= Définir le solde exact actuel</option>
-        </select>
+
+      <!-- Mode 1 : Définir les 4 soldes exacts (incluant 0 FCFA) -->
+      <div id="balModalExactWrap">
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="exactMTN" style="color:var(--mtn);">MTN (FCFA)</label>
+            <input type="number" id="exactMTN" class="input-ctrl" min="0" inputmode="numeric" />
+          </div>
+          <div>
+            <label class="label-xs" for="exactMOOV" style="color:var(--moov);">Moov (FCFA)</label>
+            <input type="number" id="exactMOOV" class="input-ctrl" min="0" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="exactCELTIIS" style="color:var(--celtiis);">Celtiis (FCFA)</label>
+            <input type="number" id="exactCELTIIS" class="input-ctrl" min="0" inputmode="numeric" />
+          </div>
+          <div>
+            <label class="label-xs" for="exactCASH" style="color:#34d399;">💵 Espèces (FCFA)</label>
+            <input type="number" id="exactCASH" class="input-ctrl" min="0" inputmode="numeric" />
+          </div>
+        </div>
+        <button type="button" id="zeroAllBalancesBtn" class="btn-sm" style="width:100%; margin-bottom:10px; border-color:var(--exp-bd); color:#fda4af;">
+          Remettre les 4 soldes à 0 FCFA
+        </button>
+        <button type="button" id="confirmExactBalancesBtn" class="btn-primary">Enregistrer les soldes exacts</button>
       </div>
-      <div class="form-group">
-        <label class="label-xs" for="balModalAmount">Montant (FCFA)</label>
-        <input type="number" id="balModalAmount" class="input-ctrl" placeholder="Ex: 100000" min="0" inputmode="numeric" />
+
+      <!-- Mode 2 : Approvisionner (+) ou Retirer (-) sur un compte -->
+      <div id="balModalApprovWrap" class="hidden">
+        <div class="form-group">
+          <label class="label-xs" for="balModalSource">Compte concerné</label>
+          <select id="balModalSource" class="select-ctrl">
+            <option value="CASH">💵 Espèces Disponible</option>
+            <option value="MTN">MTN MoMo</option>
+            <option value="MOOV">Moov Money</option>
+            <option value="CELTIIS">Celtiis Cash</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label-xs" for="balModalAction">Action</label>
+          <select id="balModalAction" class="select-ctrl">
+            <option value="add">+ Approvisionner (Ajouter au solde)</option>
+            <option value="sub">- Retirer du solde (Soustraire)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label-xs" for="balModalAmount">Montant (FCFA)</label>
+          <input type="number" id="balModalAmount" class="input-ctrl" placeholder="Ex: 50000" min="0" inputmode="numeric" />
+        </div>
+        <button type="button" id="confirmApprovBtn" class="btn-primary">Valider le mouvement</button>
       </div>
-      <button type="button" id="confirmBalanceBtn" class="btn-primary">Valider l'ajustement</button>
     </div>
   </div>
 
@@ -1026,17 +1341,21 @@
   (function() {
     'use strict';
 
+    /* ============================================================
+       CONSTANTES, GRILLES OFFICIELLES BÉNIN 2026 & STOCKAGE SÉCURISÉ
+       ============================================================ */
     const STORAGE_V5 = 'cahier_point_benin_v5';
     const STORAGE_V4 = 'cahier_point_benin_v4';
     const NETWORKS = ['MTN', 'MOOV', 'CELTIIS'];
     const ALL_SOURCES = ['CASH', 'MTN', 'MOOV', 'CELTIIS'];
+
     const OP_TYPES = [
       { id: 'depot', label: 'Dépôt' },
       { id: 'retrait', label: 'Retrait' },
       { id: 'credit', label: 'Crédit simple' },
       { id: 'forfait_appel', label: 'Forfait Appel' },
       { id: 'forfait_internet', label: 'Forfait Internet' },
-      { id: 'forfait_mix', label: 'Forfait Appel + Internet' }
+      { id: 'forfait_mixte', label: 'Forfait Appel + Internet' }
     ];
 
     function getDefaultGrids() {
@@ -1081,14 +1400,16 @@
         { min: 500001, max: 5000000, comm: 1800 }
       ];
       return {
-        MTN: { retrait: JSON.parse(JSON.stringify(mtnRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5, forfait_appel: 5, forfait_internet: 5, forfait_mix: 5 } },
-        MOOV: { retrait: JSON.parse(JSON.stringify(moovRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5.5, forfait_appel: 5.5, forfait_internet: 5, forfait_mix: 5.5 } },
-        CELTIIS: { retrait: JSON.parse(JSON.stringify(celtiisRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 6, forfait_appel: 6, forfait_internet: 5.5, forfait_mix: 6 } }
+        MTN: { retrait: JSON.parse(JSON.stringify(mtnRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5, forfait_appel: 5, forfait_internet: 5, forfait_mixte: 5 } },
+        MOOV: { retrait: JSON.parse(JSON.stringify(moovRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5.5, forfait_appel: 5.5, forfait_internet: 5, forfait_mixte: 5.5 } },
+        CELTIIS: { retrait: JSON.parse(JSON.stringify(celtiisRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 6, forfait_appel: 6, forfait_internet: 5.5, forfait_mixte: 6 } }
       };
     }
 
     let memoryFallback = null;
-    function normalizeState(s) {
+
+    function normalizeState(raw) {
+      const s = raw && typeof raw === 'object' ? raw : {};
       const def = getDefaultGrids();
       const rawBals = s.baseBalances || s.balances || {};
       const baseBalances = {
@@ -1097,13 +1418,28 @@
         MOOV: Number(rawBals.MOOV) || 0,
         CELTIIS: Number(rawBals.CELTIIS) || 0
       };
-      const ops = Array.isArray(s.ops) ? s.ops.filter(o => o && o.type !== 'transfert') : [];
-      const expenses = Array.isArray(s.expenses) ? s.expenses : [];
+
+      const ops = Array.isArray(s.ops)
+        ? s.ops
+            .filter(o => o && o.type !== 'transfert')
+            .map(o => ({
+              ...o,
+              type: o.type === 'forfait_mix' ? 'forfait_mixte' : o.type,
+              isDemo: Boolean(o.isDemo)
+            }))
+        : [];
+
+      const expenses = Array.isArray(s.expenses)
+        ? s.expenses.map(e => ({ ...e, isDemo: Boolean(e.isDemo) }))
+        : [];
+
       const grids = s.grids || def;
       NETWORKS.forEach(n => {
         if (!grids[n]) grids[n] = def[n];
         if (!grids[n].rates) grids[n].rates = def[n].rates;
-        if (grids[n].rates.forfait_mix === undefined) grids[n].rates.forfait_mix = 5;
+        if (grids[n].rates.forfait_mixte === undefined) {
+          grids[n].rates.forfait_mixte = grids[n].rates.forfait_mix !== undefined ? grids[n].rates.forfait_mix : def[n].rates.forfait_mixte;
+        }
       });
       return { baseBalances, ops, expenses, grids };
     }
@@ -1121,23 +1457,30 @@
       } catch (e) {
         if (memoryFallback) return memoryFallback;
       }
-      const initial = normalizeState({ baseBalances: { CASH: 100000, MTN: 150000, MOOV: 100000, CELTIIS: 75000 }, ops: [], expenses: [] });
+      /* Nouvelle installation vide : tous les soldes démarrent strictement à 0 FCFA et aucune donnée démo auto */
+      const initial = normalizeState({
+        baseBalances: { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 },
+        ops: [],
+        expenses: []
+      });
       memoryFallback = initial;
       return initial;
     }
 
     function saveState() {
       memoryFallback = state;
-      try { window.localStorage.setItem(STORAGE_V5, JSON.stringify(state)); } catch (e) {}
+      try {
+        window.localStorage.setItem(STORAGE_V5, JSON.stringify(state));
+      } catch (e) { /* Fallback mémoire silencieux si localStorage bloqué */ }
     }
 
+    /* ---- État global de l'interface ---- */
     let state = loadState();
     let currentTab = 'saisie';
     let saisieMode = 'kiosk';
     let selectedNet = 'MTN';
     let selectedType = 'depot';
-    let expCategory = 'CASH';
-    let expSelectedNet = 'MTN';
+    let expSource = 'CASH';
     let expDetailsOpen = false;
     let expDetailsFilter = 'ALL';
     let cahierView = 'ops';
@@ -1148,13 +1491,19 @@
     let calcExprStr = '';
     let calcValStr = '0';
 
-    // Helpers
+    /* État onglet Relevé */
+    let relPreset = 'mensuel';
+    let relOpsOpen = false;
+
+    /* ============================================================
+       OUTILS DE FORMATAGE & CALCULS MÉTIER
+       ============================================================ */
     function fmt(n) {
       const num = Math.round(Number(n) || 0);
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
     function cleanPhone(p) {
       let d = String(p || '').replace(/\D/g, '');
@@ -1169,11 +1518,11 @@
     }
     function todayISO() {
       const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
     function nowTimeStr() {
       const d = new Date();
-      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
     function formatDateFR(iso) {
       if (!iso || iso.length < 10) return iso || '—';
@@ -1185,13 +1534,13 @@
       return f ? f.label : id;
     }
     function getSourceLabel(src) {
-      return src === 'CASH' ? '💵 Espèces' : src;
+      return src === 'CASH' ? 'Espèces' : src;
     }
     function getSourceBadgeClass(src) {
       return src === 'CASH' ? 'badge-cash' : 'badge-' + src.toLowerCase();
     }
 
-    // Retrait: Réseau +M, Espèces -M | Dépôt/Crédit/Forfaits: Réseau -M, Espèces +M
+    /* Retrait : Réseau +M, Espèces -M | Dépôt/Crédit/Forfaits : Réseau -M, Espèces +M */
     function getNetSign(typeId) { return typeId === 'retrait' ? 1 : -1; }
     function getCashSign(typeId) { return typeId === 'retrait' ? -1 : 1; }
 
@@ -1213,6 +1562,7 @@
       return { fee: 0, comm: Math.round((amt * rate) / 100) };
     }
 
+    /* Calcul dynamique exact des soldes (supprimer une ligne annule exactement son effet) */
     function computeBalances() {
       const bals = {
         CASH: Number(state.baseBalances.CASH) || 0,
@@ -1232,16 +1582,40 @@
       return bals;
     }
 
+    function isDateInWeek(iso) {
+      const now = new Date();
+      const day = now.getDay() || 7;
+      const mon = new Date(now);
+      mon.setHours(0, 0, 0, 0);
+      mon.setDate(now.getDate() - day + 1);
+      return new Date(iso + 'T12:00:00') >= mon;
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    // ==================== RENDER TOP BANNERS ====================
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    /* ============================================================
+       RENDU DES BANDEAUX SUPÉRIEURS (SAISIE & CAHIER UNIQUEMENT)
+       ============================================================ */
     function renderTopBanners() {
       const bals = computeBalances();
       const netsTotal = bals.MTN + bals.MOOV + bals.CELTIIS;
@@ -1260,7 +1634,6 @@
         el.classList.toggle('neg', bals[n] < 0);
       });
 
-      // Personal Expenses Banner
       const sums = { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 };
       const cnts = { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 };
       let totalExp = 0;
@@ -1292,7 +1665,7 @@
         <div class="op-item" style="border-color:rgba(244,63,94,0.28);">
           <div class="op-item-top">
             <div class="flex-wrap" style="gap:5px; align-items:center;">
-              <span class="badge ${getSourceBadgeClass(ex.source)}">${getSourceLabel(ex.source)}</span>
+              <span class="badge ${getSourceBadgeClass(ex.source)}">${ex.source === 'CASH' ? '💵 Espèces' : ex.source}</span>
               <strong style="font-size:13.5px;">${escapeHtml(ex.nature)}</strong>
               ${ex.isDemo ? '<span class="badge badge-demo">EXEMPLE</span>' : ''}
             </div>
@@ -1310,27 +1683,31 @@
       document.querySelectorAll('#expPanelFilterChips .chip-btn').forEach(b => {
         b.classList.toggle('active-chip', b.dataset.ef === expDetailsFilter);
       });
-      const sorted = [...state.expenses].sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`));
+      const sorted = [...state.expenses].sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`));
       const filtered = expDetailsFilter === 'ALL' ? sorted : sorted.filter(e => e.source === expDetailsFilter);
       const container = document.getElementById('expDetailsList');
       container.innerHTML = filtered.length
         ? filtered.map(renderExpenseItemHTML).join('')
-        : '<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px 0;">Aucune dépense personnelle enregistrée pour ce filtre.</div>';
+        : '<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px 0;">Aucune dépense personnelle pour ce filtre.</div>';
     }
 
-    // ==================== NAVIGATION ====================
+    /* ============================================================
+       NAVIGATION (5 ONGLETS)
+       ============================================================ */
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 
+      /* AFFICHAGE STRICT : Bandeaux visibles UNIQUEMENT sur Saisie et Cahier */
       const showTop = (tab === 'saisie' || tab === 'cahier');
       document.getElementById('topBannersWrap').classList.toggle('hidden', !showTop);
 
       if (showTop) renderTopBanners();
-      if (tab === 'saisie') renderSaisie();
+      if (tab === 'saisie') { updateKioskLive(); updateExpLive(); }
       if (tab === 'cahier') renderCahier();
+      if (tab === 'releve') renderReleve();
       if (tab === 'calc') renderCalcTab();
       if (tab === 'grilles') renderGridEditor();
     }
@@ -1345,13 +1722,9 @@
       else updateExpLive();
     }
 
-    // ==================== SAISIE LIVE PREVIEWS ====================
-    function renderSaisie() {
-      document.getElementById('emptyDemoShortcut').classList.toggle('hidden', state.ops.length > 0 || state.expenses.length > 0);
-      updateKioskLive();
-      updateExpLive();
-    }
-
+    /* ============================================================
+       ONGLET 1 : SAISIE — APERÇUS EN DIRECT
+       ============================================================ */
     function updateKioskLive() {
       const amt = Number(document.getElementById('opAmount').value) || 0;
       const { fee, comm } = calcFeeAndComm(selectedNet, selectedType, amt);
@@ -1384,13 +1757,12 @@
     }
 
     function updateExpLive() {
-      const src = expCategory === 'CASH' ? 'CASH' : expSelectedNet;
       const amt = Number(document.getElementById('expAmount').value) || 0;
       const bals = computeBalances();
-      const curr = bals[src] || 0;
+      const curr = bals[expSource] || 0;
       const after = curr - amt;
 
-      document.getElementById('expSourceCurrLbl').textContent = `Solde actuel (${getSourceLabel(src)})`;
+      document.getElementById('expSourceCurrLbl').textContent = `Solde actuel (${getSourceLabel(expSource)})`;
       document.getElementById('expSourceCurrVal').textContent = `${fmt(curr)} F`;
       const newEl = document.getElementById('expSourceNewVal');
       newEl.textContent = `${fmt(after)} F`;
@@ -1398,14 +1770,16 @@
 
       const warn = document.getElementById('expWarnBox');
       if (amt > 0 && amt > curr) {
-        warn.textContent = `⚠ Attention : Cette dépense (${fmt(amt)} F) dépasse le solde disponible sur ${getSourceLabel(src)} (${fmt(curr)} F).`;
+        warn.textContent = `⚠ Attention : Cette dépense (${fmt(amt)} F) dépasse le solde ${getSourceLabel(expSource)} (${fmt(curr)} F).`;
         warn.classList.remove('hidden');
       } else {
         warn.classList.add('hidden');
       }
     }
 
-    // ==================== CAHIER ====================
+    /* ============================================================
+       ONGLET 2 : CAHIER
+       ============================================================ */
     function matchPeriod(iso, period) {
       const today = todayISO();
       if (period === 'today') return iso === today;
@@ -1420,7 +1794,7 @@
       const qClean = cleanPhone(document.getElementById('phoneSearchInput').value.trim());
       const period = document.getElementById('filterPeriod').value;
       const src = document.getElementById('filterSource').value;
-      const sorted = [...state.ops].sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`));
+      const sorted = [...state.ops].sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`));
 
       if (qClean.length > 0) return sorted.filter(o => cleanPhone(o.phone).includes(qClean));
 
@@ -1472,10 +1846,23 @@
       `;
     }
 
+    function updateShieldGauge(pctId, barId, msgId) {
+      const weekComm = state.ops.filter(o => isDateInWeek(o.date)).reduce((s, o) => s + Number(o.comm || 0), 0);
+      const pct = Math.min(100, Math.round((weekComm / 4000) * 100));
+      document.getElementById(pctId).textContent = `${pct}%`;
+      document.getElementById(barId).style.width = `${pct}%`;
+      const rem = 4000 - weekComm;
+      document.getElementById(msgId).textContent = rem > 0
+        ? `${fmt(weekComm)} F / 4 000 F cette semaine (reste ${fmt(rem)} F)`
+        : `Objectif atteint ! ${fmt(weekComm)} F (+${fmt(Math.abs(rem))} F)`;
+    }
+
     function renderCahier() {
       const qRaw = document.getElementById('phoneSearchInput').value.trim();
       const qClean = cleanPhone(qRaw);
       document.getElementById('clearSearchBtn').classList.toggle('hidden', qRaw.length === 0);
+
+      updateShieldGauge('cahierShieldPct', 'cahierShieldBar', 'cahierShieldMsg');
 
       const opsList = getFilteredOps();
       const synthCard = document.getElementById('phoneSynthCard');
@@ -1510,7 +1897,6 @@
         phoneDetailsOpen = false;
       }
 
-      // Reliquat alert
       const pend = state.ops.filter(o => o.reliquat > 0 && !o.reliquatRemis);
       const pendSum = pend.reduce((s, o) => s + Number(o.reliquat), 0);
       const alertBanner = document.getElementById('reliquatAlertBanner');
@@ -1530,12 +1916,12 @@
       if (cahierView === 'ops') {
         container.innerHTML = opsList.length
           ? opsList.map(o => renderOpCardHTML(o, false)).join('')
-          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune opération pour ces critères.</div>';
+          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune opération enregistrée pour ces critères.</div>';
       } else {
         const period = document.getElementById('filterPeriod').value;
         const src = document.getElementById('filterSource').value;
         const expList = [...state.expenses]
-          .sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`))
+          .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
           .filter(e => matchPeriod(e.date, period) && (src === 'ALL' || e.source === src));
         container.innerHTML = expList.length
           ? expList.map(renderExpenseItemHTML).join('')
@@ -1543,16 +1929,703 @@
       }
     }
 
-    // ==================== CALCULATRICE ====================
-    function isDateInWeek(iso) {
+    /* ============================================================
+       ONGLET 3 : RELEVÉ DE SITUATION (CALCUL + APERÇU + PDF 1.4 NATIF)
+       ============================================================ */
+    function initReleveDefaults() {
       const now = new Date();
-      const day = now.getDay() || 7;
-      const mon = new Date(now);
-      mon.setHours(0, 0, 0, 0);
-      mon.setDate(now.getDate() - day + 1);
-      return new Date(iso + 'T12:00:00') >= mon;
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      document.getElementById('relMonthInput').value = `${y}-${m}`;
+
+      const q = Math.floor(now.getMonth() / 3) + 1;
+      document.getElementById('relQuarterSelect').value = String(q);
+
+      const yrSel = document.getElementById('relYearSelect');
+      yrSel.innerHTML = '';
+      for (let yr = y - 2; yr <= y + 1; yr++) {
+        const opt = document.createElement('option');
+        opt.value = String(yr);
+        opt.textContent = String(yr);
+        if (yr === y) opt.selected = true;
+        yrSel.appendChild(opt);
+      }
+
+      document.getElementById('relDateStart').value = `${y}-${m}-01`;
+      document.getElementById('relDateEnd').value = todayISO();
     }
 
+    function getReleveRange() {
+      const now = new Date();
+      if (relPreset === 'mensuel') {
+        const val = document.getElementById('relMonthInput').value || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const [yr, mo] = val.split('-').map(Number);
+        const lastDay = new Date(yr, mo, 0).getDate();
+        const start = `${yr}-${String(mo).padStart(2, '0')}-01`;
+        const end = `${yr}-${String(mo).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+        return { start, end, label: `Mensuel (${String(mo).padStart(2, '0')}/${yr})`, fileTag: `${yr}-${String(mo).padStart(2, '0')}` };
+      }
+      if (relPreset === 'trimestriel') {
+        const q = Number(document.getElementById('relQuarterSelect').value) || 1;
+        const yr = Number(document.getElementById('relYearSelect').value) || now.getFullYear();
+        const startM = (q - 1) * 3 + 1;
+        const endM = startM + 2;
+        const lastDay = new Date(yr, endM, 0).getDate();
+        const start = `${yr}-${String(startM).padStart(2, '0')}-01`;
+        const end = `${yr}-${String(endM).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+        return { start, end, label: `Trimestre T${q} ${yr}`, fileTag: `T${q}-${yr}` };
+      }
+      if (relPreset === 'semaine') {
+        const day = now.getDay() || 7;
+        const mon = new Date(now);
+        mon.setDate(now.getDate() - day + 1);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        const toISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return { start: toISO(mon), end: toISO(sun), label: 'Cette semaine', fileTag: `semaine-${toISO(mon)}` };
+      }
+      let start = document.getElementById('relDateStart').value || todayISO();
+      let end = document.getElementById('relDateEnd').value || todayISO();
+      if (start > end) { const tmp = start; start = end; end = tmp; }
+      return { start, end, label: 'Période personnalisée', fileTag: `${start}_au_${end}` };
+    }
+
+    function computeReleveData() {
+      const range = getReleveRange();
+      const scope = document.getElementById('relScopeSelect').value || 'ALL';
+      const includeDemo = document.getElementById('relIncludeDemo').checked;
+
+      const ops = state.ops
+        .filter(o => {
+          if (!includeDemo && o.isDemo) return false;
+          if (o.date < range.start || o.date > range.end) return false;
+          if (scope !== 'ALL' && o.net !== scope) return false;
+          return true;
+        })
+        .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
+
+      const expenses = state.expenses
+        .filter(e => {
+          if (!includeDemo && e.isDemo) return false;
+          if (e.date < range.start || e.date > range.end) return false;
+          if (scope !== 'ALL' && e.source !== scope && e.source !== 'CASH') return false;
+          return true;
+        })
+        .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
+
+      const byNet = {};
+      NETWORKS.forEach(n => {
+        byNet[n] = { net: n, count: 0, volSales: 0, volRetrait: 0, volTotal: 0, comm: 0, fees: 0 };
+      });
+
+      const byType = {};
+      OP_TYPES.forEach(t => {
+        byType[t.id] = { id: t.id, label: t.label, count: 0, vol: 0, comm: 0 };
+      });
+
+      let totalComm = 0, totalVol = 0, totalSales = 0, totalRetrait = 0, totalFees = 0, reliquatsPending = 0;
+      ops.forEach(o => {
+        const amt = Number(o.amount) || 0;
+        const comm = Number(o.comm) || 0;
+        const fee = Number(o.fee) || 0;
+        totalVol += amt;
+        totalComm += comm;
+        totalFees += fee;
+        if (o.type === 'retrait') totalRetrait += amt;
+        else totalSales += amt;
+        if (o.reliquat > 0 && !o.reliquatRemis) reliquatsPending += Number(o.reliquat);
+
+        if (byNet[o.net]) {
+          byNet[o.net].count++;
+          byNet[o.net].volTotal += amt;
+          byNet[o.net].comm += comm;
+          byNet[o.net].fees += fee;
+          if (o.type === 'retrait') byNet[o.net].volRetrait += amt;
+          else byNet[o.net].volSales += amt;
+        }
+        if (byType[o.type]) {
+          byType[o.type].count++;
+          byType[o.type].vol += amt;
+          byType[o.type].comm += comm;
+        }
+      });
+
+      const expBySrc = { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 };
+      let totalExp = 0;
+      expenses.forEach(e => {
+        const a = Number(e.amount) || 0;
+        totalExp += a;
+        if (expBySrc[e.source] !== undefined) expBySrc[e.source] += a;
+      });
+
+      const bals = computeBalances();
+      const netsTotal = bals.MTN + bals.MOOV + bals.CELTIIS;
+      const grandTotal = netsTotal + bals.CASH;
+      const netResult = totalComm - totalExp;
+
+      return {
+        range, scope, includeDemo,
+        editedAt: `${formatDateFR(todayISO())} à ${nowTimeStr()}`,
+        ops, expenses,
+        totalComm, totalExp, netResult, totalVol, totalSales, totalRetrait, totalFees, reliquatsPending,
+        byNet, byType, expBySrc,
+        bals, netsTotal, grandTotal
+      };
+    }
+
+    function renderReleve() {
+      document.querySelectorAll('#relPresetGrid .preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === relPreset);
+      });
+      document.getElementById('relWrapMensuel').classList.toggle('hidden', relPreset !== 'mensuel');
+      document.getElementById('relWrapTrimestriel').classList.toggle('hidden', relPreset !== 'trimestriel');
+      document.getElementById('relWrapPerso').classList.toggle('hidden', relPreset !== 'perso');
+
+      const d = computeReleveData();
+
+      document.getElementById('relScopeBadge').textContent = d.scope === 'ALL' ? 'Tous réseaux' : d.scope;
+      document.getElementById('relPeriodDisplay').textContent = `Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)} · ${d.range.label}`;
+      document.getElementById('relEditionDate').textContent = `Édité le ${d.editedAt}${d.includeDemo ? ' (exemples inclus)' : ''}`;
+
+      document.getElementById('relKpiComm').textContent = `+${fmt(d.totalComm)} FCFA`;
+      document.getElementById('relKpiExp').textContent = `-${fmt(d.totalExp)} FCFA`;
+
+      const netEl = document.getElementById('relKpiNet');
+      netEl.textContent = `${d.netResult >= 0 ? '+' : ''}${fmt(d.netResult)} FCFA`;
+      netEl.className = 'synth-tile-val ' + (d.netResult >= 0 ? 'text-green' : 'text-red');
+
+      document.getElementById('relKpiVol').textContent = `${fmt(d.totalVol)} F`;
+      document.getElementById('relKpiOpsCnt').textContent = `${d.ops.length} op. · Reliquat: ${fmt(d.reliquatsPending)} F`;
+
+      /* Tableau Commissions par opérateur */
+      const visibleNets = d.scope === 'ALL' ? NETWORKS : [d.scope];
+      const netRows = visibleNets.map(n => {
+        const r = d.byNet[n];
+        return `
+          <tr>
+            <td><span class="badge badge-${n.toLowerCase()}">${n}</span></td>
+            <td class="num">${r.count}</td>
+            <td class="num">${fmt(r.volSales)} F</td>
+            <td class="num">${fmt(r.volRetrait)} F</td>
+            <td class="num text-green" style="font-weight:800;">+${fmt(r.comm)} F</td>
+          </tr>`;
+      }).join('');
+      const totRow = `
+        <tr class="total-row">
+          <td>TOTAL</td>
+          <td class="num">${d.ops.length}</td>
+          <td class="num">${fmt(d.totalSales)} F</td>
+          <td class="num">${fmt(d.totalRetrait)} F</td>
+          <td class="num text-green">+${fmt(d.totalComm)} F</td>
+        </tr>`;
+      document.getElementById('relCommByNetBody').innerHTML = netRows + totRow;
+
+      /* Répartition par type */
+      document.getElementById('relCommByTypeList').innerHTML = OP_TYPES.map(t => {
+        const r = d.byType[t.id];
+        return `
+          <div class="flex-between" style="padding:5px 0; border-bottom:1px solid var(--border); font-size:12px;">
+            <span>${t.label} <span class="text-muted">(${r.count} · ${fmt(r.vol)} F)</span></span>
+            <strong class="text-green">+${fmt(r.comm)} F</strong>
+          </div>`;
+      }).join('');
+
+      /* Capital & Soldes disponibles actuels */
+      document.getElementById('relCapitalBody').innerHTML = `
+        <tr><td>MTN MoMo</td><td class="num" style="font-weight:800;">${fmt(d.bals.MTN)} FCFA</td></tr>
+        <tr><td>Moov Money</td><td class="num" style="font-weight:800;">${fmt(d.bals.MOOV)} FCFA</td></tr>
+        <tr><td>Celtiis Cash</td><td class="num" style="font-weight:800;">${fmt(d.bals.CELTIIS)} FCFA</td></tr>
+        <tr><td style="font-weight:800;">Total 3 Réseaux</td><td class="num" style="font-weight:800;">${fmt(d.netsTotal)} FCFA</td></tr>
+        <tr><td style="color:#6ee7b7; font-weight:800;">💵 Solde Espèces Disponible</td><td class="num" style="color:#6ee7b7; font-weight:900;">${fmt(d.bals.CASH)} FCFA</td></tr>
+        <tr class="total-row"><td>CAPITAL TOTAL GÉNÉRAL DISPONIBLE</td><td class="num">${fmt(d.grandTotal)} FCFA</td></tr>
+      `;
+
+      /* Dépenses personnelles de la période */
+      document.getElementById('relExpSubtotals').innerHTML = ALL_SOURCES.map(src => `
+        <div class="exp-mini-card" style="cursor:default;">
+          <div class="exp-mini-lbl">${src === 'CASH' ? '💵 Esp.' : src}</div>
+          <div class="exp-mini-val text-red">-${fmt(d.expBySrc[src])}</div>
+        </div>
+      `).join('');
+
+      const expBody = document.getElementById('relExpTableBody');
+      if (d.expenses.length === 0) {
+        expBody.innerHTML = '<tr><td colspan="4" class="text-muted" style="text-align:center; padding:12px;">Aucune dépense personnelle sur cette période.</td></tr>';
+      } else {
+        expBody.innerHTML = d.expenses.map(e => `
+          <tr>
+            <td style="white-space:nowrap;">${formatDateFR(e.date).slice(0, 5)} ${e.time || ''}</td>
+            <td><span class="badge ${getSourceBadgeClass(e.source)}">${getSourceLabel(e.source)}</span></td>
+            <td>${escapeHtml(e.nature)}</td>
+            <td class="num text-red" style="font-weight:800;">-${fmt(e.amount)} F</td>
+          </tr>
+        `).join('') + `
+          <tr class="total-row">
+            <td colspan="3">TOTAL DÉPENSES PERSONNELLES (${d.expenses.length})</td>
+            <td class="num text-red">-${fmt(d.totalExp)} F</td>
+          </tr>`;
+      }
+
+      /* Détail chronologique des opérations */
+      document.getElementById('relOpsSectionTitle').textContent = `Détail des Opérations de la Période (${d.ops.length})`;
+      document.getElementById('relToggleOpsBtn').textContent = relOpsOpen ? 'Replier ▴' : 'Déplier ▾';
+      document.getElementById('relOpsListWrap').classList.toggle('hidden', !relOpsOpen);
+
+      document.getElementById('relOpsList').innerHTML = d.ops.length === 0
+        ? '<div class="text-muted" style="text-align:center; padding:12px; font-size:12px;">Aucune opération sur cette période.</div>'
+        : d.ops.map(o => `
+          <div class="op-item" style="margin-bottom:7px;">
+            <div class="op-item-top">
+              <div class="flex-wrap" style="gap:5px; align-items:center;">
+                <span class="badge badge-${o.net.toLowerCase()}">${o.net}</span>
+                <strong style="font-size:12.5px;">${getOpLabel(o.type)}</strong>
+              </div>
+              <strong style="font-size:13.5px;">${fmt(o.amount)} F</strong>
+            </div>
+            <div class="flex-between" style="font-size:11.5px; color:var(--text-muted);">
+              <span>${formatDateFR(o.date)} · ${o.time || '—'}</span>
+              <span>${formatPhoneDisplay(o.phone)}</span>
+            </div>
+            <div class="op-meta" style="margin-top:4px;">
+              <span>Frais: ${fmt(o.fee)} F</span>
+              <span class="text-green">Comm: +${fmt(o.comm)} F</span>
+              ${o.reliquat > 0 ? `<span class="text-orange">Reliquat: ${fmt(o.reliquat)} F ${o.reliquatRemis ? '(Remis)' : '(Dû)'}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    /* ============================================================
+       GÉNÉRATEUR PDF 1.4 NATIF (100 % JAVASCRIPT PUR, HORS-LIGNE)
+       Support complet des accents français via WinAnsiEncoding
+       ============================================================ */
+    function pdfEscapeWinAnsi(input) {
+      const str = String(input || '');
+      const specialMap = {
+        0x20AC: 0x80, /* € */
+        0x201A: 0x82,
+        0x201E: 0x84,
+        0x2026: 0x85, /* … */
+        0x2018: 0x91, /* ‘ */
+        0x2019: 0x92, /* ’ */
+        0x201C: 0x93, /* “ */
+        0x201D: 0x94, /* ” */
+        0x2022: 0x95, /* • */
+        0x2013: 0x96, /* – */
+        0x2014: 0x97, /* — */
+        0x0152: 0x8C, /* Œ */
+        0x0153: 0x9C, /* œ */
+        0x00A0: 0x20, /* espace insécable */
+        0x2212: 0x2D  /* signe moins − */
+      };
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        let b = null;
+        if (code >= 0x20 && code <= 0x7E) {
+          b = code;
+        } else if (code >= 0xA1 && code <= 0xFF) {
+          b = code;
+        } else if (specialMap[code] !== undefined) {
+          b = specialMap[code];
+        } else {
+          continue; /* Ignore emojis / caractères hors WinAnsi */
+        }
+
+        if (b === 0x5C) out += '\\\\';
+        else if (b === 0x28) out += '\\(';
+        else if (b === 0x29) out += '\\)';
+        else if (b >= 0x80) out += '\\' + b.toString(8).padStart(3, '0');
+        else out += String.fromCharCode(b);
+      }
+      return out;
+    }
+
+    function buildRelevePDFBytes(d) {
+      const W = 595, H = 842;
+      const ML = 34, MR = 34, UW = W - ML - MR; /* Largeur utile = 527 pt */
+      const TOP_Y = H - 36;
+      const BOT_Y = 48;
+
+      const pages = [];
+      let cmds = [];
+      let y = TOP_Y;
+
+      function startNewPage() {
+        if (cmds.length > 0) pages.push(cmds);
+        cmds = [];
+        y = TOP_Y;
+      }
+
+      function ensureSpace(needed, repeatHeaderFn) {
+        if (y - needed < BOT_Y) {
+          startNewPage();
+          if (typeof repeatHeaderFn === 'function') repeatHeaderFn();
+        }
+      }
+
+      function drawRect(x, topY, w, h, fillRGB, strokeRGB) {
+        const botY = topY - h;
+        let s = '';
+        if (fillRGB) s += `${fillRGB} rg `;
+        if (strokeRGB) s += `${strokeRGB} RG 0.6 w `;
+        s += `${x.toFixed(1)} ${botY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re `;
+        if (fillRGB && strokeRGB) s += 'B';
+        else if (fillRGB) s += 'f';
+        else s += 'S';
+        cmds.push(s);
+      }
+
+      function drawLine(x1, y1, x2, y2, strokeRGB, lw) {
+        cmds.push(`${strokeRGB || '0.82 0.85 0.90'} RG ${(lw || 0.5).toFixed(2)} w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S`);
+      }
+
+      function approxWidth(text, size, bold) {
+        const factor = bold ? 0.56 : 0.51;
+        return String(text || '').length * size * factor;
+      }
+
+      function fitText(text, maxW, size, bold) {
+        let s = String(text || '');
+        const maxChars = Math.max(3, Math.floor(maxW / (size * (bold ? 0.56 : 0.51))));
+        if (s.length > maxChars) s = s.slice(0, maxChars - 1) + '.';
+        return s;
+      }
+
+      function drawText(text, x, baselineY, opts) {
+        const o = opts || {};
+        const font = o.bold ? 'F2' : 'F1';
+        const size = o.size || 9;
+        const color = o.color || '0.08 0.11 0.18';
+        let str = String(text || '');
+        if (o.maxW) str = fitText(str, o.maxW, size, o.bold);
+        let tx = x;
+        if (o.align === 'right') tx = x - approxWidth(str, size, o.bold);
+        else if (o.align === 'center') tx = x - approxWidth(str, size, o.bold) / 2;
+        cmds.push(`BT /${font} ${size} Tf ${color} rg 1 0 0 1 ${tx.toFixed(1)} ${baselineY.toFixed(1)} Tm (${pdfEscapeWinAnsi(str)}) Tj ET`);
+      }
+
+      function drawSectionHeading(title) {
+        ensureSpace(34);
+        y -= 6;
+        drawRect(ML, y, UW, 18, '0.93 0.96 0.99', '0.80 0.86 0.93');
+        drawText(title, ML + 7, y - 12.5, { bold: true, size: 9.5, color: '0.07 0.15 0.30' });
+        y -= 24;
+      }
+
+      /* ---- PAGE 1 : EN-TÊTE OFFICIEL ---- */
+      drawRect(ML, y, UW, 66, '0.06 0.10 0.19');
+      drawText('CAHIER DE POINT — MOBILE MONEY & CRÉDITS (BÉNIN)', ML + 12, y - 20, { bold: true, size: 12.5, color: '1 1 1' });
+      drawText('RELEVÉ DE SITUATION FINANCIÈRE', ML + 12, y - 36, { bold: true, size: 10, color: '0.22 0.74 0.97' });
+      drawText(`Période : Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)} (${d.range.label})`, ML + 12, y - 52, { size: 8.8, color: '0.88 0.92 0.98' });
+      drawText(`Périmètre : ${d.scope === 'ALL' ? 'Tous réseaux' : d.scope}`, ML + UW - 12, y - 20, { bold: true, size: 9, color: '0.98 0.80 0.08', align: 'right' });
+      drawText(`Édité le ${d.editedAt}`, ML + UW - 12, y - 52, { size: 8.2, color: '0.78 0.84 0.92', align: 'right' });
+      y -= 78;
+
+      /* ---- CARTES KPI SYNTHÈSE ---- */
+      const boxW = (UW - 18) / 4;
+      const kpis = [
+        { lbl: 'COMMISSIONS PÉRIODE', val: `+${fmt(d.totalComm)} F`, col: '0.02 0.47 0.34', bg: '0.93 0.99 0.96' },
+        { lbl: 'DÉPENSES PERSO.', val: `-${fmt(d.totalExp)} F`, col: '0.75 0.07 0.24', bg: '0.99 0.94 0.95' },
+        { lbl: 'RÉSULTAT NET', val: `${d.netResult >= 0 ? '+' : ''}${fmt(d.netResult)} F`, col: d.netResult >= 0 ? '0.02 0.47 0.34' : '0.75 0.07 0.24', bg: '0.95 0.97 1.00' },
+        { lbl: `VOLUME (${d.ops.length} OP.)`, val: `${fmt(d.totalVol)} F`, col: '0.07 0.15 0.30', bg: '0.96 0.97 0.98' }
+      ];
+      kpis.forEach((k, i) => {
+        const bx = ML + i * (boxW + 6);
+        drawRect(bx, y, boxW, 42, k.bg, '0.80 0.85 0.90');
+        drawText(k.lbl, bx + 7, y - 14, { bold: true, size: 7.2, color: '0.35 0.42 0.52' });
+        drawText(k.val, bx + 7, y - 31, { bold: true, size: 11, color: k.col, maxW: boxW - 12 });
+      });
+      y -= 50;
+      if (d.reliquatsPending > 0) {
+        drawText(`Reliquats clients encore en attente sur la période : ${fmt(d.reliquatsPending)} FCFA`, ML + 2, y - 4, { bold: true, size: 8.5, color: '0.70 0.33 0.04' });
+        y -= 16;
+      }
+
+      /* ---- SECTION 1 : REVENUS DE COMMISSIONS PAR OPÉRATEUR ---- */
+      drawSectionHeading('1. REVENUS DE COMMISSIONS PAR OPÉRATEUR');
+      const cCols = [ML + 6, ML + 120, ML + 230, ML + 365, ML + UW - 6];
+      drawRect(ML, y, UW, 16, '0.12 0.18 0.30');
+      drawText('Opérateur', cCols[0], y - 11, { bold: true, size: 8, color: '1 1 1' });
+      drawText('Nb Ops', cCols[1], y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      drawText('Vol. Dépôts / Ventes', cCols[2], y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      drawText('Vol. Retraits', cCols[3], y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      drawText('Commissions PDV', cCols[4], y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+      y -= 16;
+
+      const visibleNets = d.scope === 'ALL' ? NETWORKS : [d.scope];
+      visibleNets.forEach((n, idx) => {
+        const r = d.byNet[n];
+        if (idx % 2 === 1) drawRect(ML, y, UW, 16, '0.97 0.98 0.99');
+        drawText(n, cCols[0], y - 11, { bold: true, size: 8.5 });
+        drawText(String(r.count), cCols[1], y - 11, { size: 8.5, align: 'right' });
+        drawText(`${fmt(r.volSales)} F`, cCols[2], y - 11, { size: 8.5, align: 'right' });
+        drawText(`${fmt(r.volRetrait)} F`, cCols[3], y - 11, { size: 8.5, align: 'right' });
+        drawText(`+${fmt(r.comm)} FCFA`, cCols[4], y - 11, { bold: true, size: 8.5, color: '0.02 0.47 0.34', align: 'right' });
+        drawLine(ML, y - 16, ML + UW, y - 16);
+        y -= 16;
+      });
+      drawRect(ML, y, UW, 18, '0.91 0.95 0.99', '0.70 0.80 0.92');
+      drawText('TOTAL PÉRIODE', cCols[0], y - 12.5, { bold: true, size: 8.5 });
+      drawText(String(d.ops.length), cCols[1], y - 12.5, { bold: true, size: 8.5, align: 'right' });
+      drawText(`${fmt(d.totalSales)} F`, cCols[2], y - 12.5, { bold: true, size: 8.5, align: 'right' });
+      drawText(`${fmt(d.totalRetrait)} F`, cCols[3], y - 12.5, { bold: true, size: 8.5, align: 'right' });
+      drawText(`+${fmt(d.totalComm)} FCFA`, cCols[4], y - 12.5, { bold: true, size: 9, color: '0.02 0.47 0.34', align: 'right' });
+      y -= 24;
+
+      /* Sous-détail compact par type d'opération (2 colonnes) */
+      ensureSpace(64);
+      drawText('Répartition des commissions par type d\'opération :', ML + 2, y - 4, { bold: true, size: 8.2, color: '0.25 0.32 0.44' });
+      y -= 14;
+      for (let i = 0; i < OP_TYPES.length; i += 2) {
+        const t1 = d.byType[OP_TYPES[i].id];
+        const t2 = OP_TYPES[i + 1] ? d.byType[OP_TYPES[i + 1].id] : null;
+        drawText(`${t1.label} (${t1.count}) : +${fmt(t1.comm)} F`, ML + 6, y - 9, { size: 8 });
+        if (t2) drawText(`${t2.label} (${t2.count}) : +${fmt(t2.comm)} F`, ML + UW / 2 + 6, y - 9, { size: 8 });
+        y -= 13;
+      }
+      y -= 6;
+
+      /* ---- SECTION 2 : CAPITAL & SOLDES DISPONIBLES ACTUELS ---- */
+      drawSectionHeading('2. CAPITAL & SOLDES DISPONIBLES ACTUELS');
+      ensureSpace(95);
+      const capRows = [
+        ['Solde MTN MoMo', `${fmt(d.bals.MTN)} FCFA`, false],
+        ['Solde Moov Money', `${fmt(d.bals.MOOV)} FCFA`, false],
+        ['Solde Celtiis Cash', `${fmt(d.bals.CELTIIS)} FCFA`, false],
+        ['Sous-total 3 Réseaux', `${fmt(d.netsTotal)} FCFA`, true],
+        ['Solde Espèces Disponible (Caisse)', `${fmt(d.bals.CASH)} FCFA`, true]
+      ];
+      capRows.forEach((row, idx) => {
+        if (idx % 2 === 1) drawRect(ML, y, UW, 15, '0.97 0.98 0.99');
+        drawText(row[0], ML + 8, y - 10.5, { bold: row[2], size: 8.5 });
+        drawText(row[1], ML + UW - 8, y - 10.5, { bold: row[2], size: 8.5, align: 'right' });
+        drawLine(ML, y - 15, ML + UW, y - 15);
+        y -= 15;
+      });
+      drawRect(ML, y, UW, 20, '0.06 0.38 0.28');
+      drawText('CAPITAL TOTAL GÉNÉRAL DISPONIBLE', ML + 8, y - 13.5, { bold: true, size: 9.2, color: '1 1 1' });
+      drawText(`${fmt(d.grandTotal)} FCFA`, ML + UW - 8, y - 13.5, { bold: true, size: 10, color: '1 1 1', align: 'right' });
+      y -= 28;
+
+      /* ---- SECTION 3 : DÉPENSES PERSONNELLES DE LA PÉRIODE ---- */
+      function drawExpTableHeader() {
+        drawRect(ML, y, UW, 16, '0.58 0.09 0.21');
+        drawText('Date & Heure', ML + 6, y - 11, { bold: true, size: 8, color: '1 1 1' });
+        drawText('Source', ML + 110, y - 11, { bold: true, size: 8, color: '1 1 1' });
+        drawText('Nature de la dépense', ML + 195, y - 11, { bold: true, size: 8, color: '1 1 1' });
+        drawText('Montant', ML + UW - 6, y - 11, { bold: true, size: 8, color: '1 1 1', align: 'right' });
+        y -= 16;
+      }
+
+      drawSectionHeading(`3. DÉPENSES PERSONNELLES DE LA PÉRIODE (${d.expenses.length})`);
+      drawText(`Sous-totaux — Espèces : -${fmt(d.expBySrc.CASH)} F | MTN : -${fmt(d.expBySrc.MTN)} F | Moov : -${fmt(d.expBySrc.MOOV)} F | Celtiis : -${fmt(d.expBySrc.CELTIIS)} F | TOTAL : -${fmt(d.totalExp)} FCFA`, ML + 2, y - 5, { bold: true, size: 7.8, color: '0.68 0.08 0.22', maxW: UW - 4 });
+      y -= 16;
+
+      if (d.expenses.length === 0) {
+        drawText('Aucune dépense personnelle enregistrée sur la période sélectionnée.', ML + 6, y - 8, { size: 8.5, color: '0.40 0.45 0.55' });
+        y -= 20;
+      } else {
+        ensureSpace(34);
+        drawExpTableHeader();
+        d.expenses.forEach((e, idx) => {
+          ensureSpace(16, drawExpTableHeader);
+          if (idx % 2 === 1) drawRect(ML, y, UW, 15, '0.99 0.96 0.97');
+          drawText(`${formatDateFR(e.date)} ${e.time || ''}`, ML + 6, y - 10.5, { size: 8 });
+          drawText(getSourceLabel(e.source), ML + 110, y - 10.5, { bold: true, size: 8 });
+          drawText(e.nature || '—', ML + 195, y - 10.5, { size: 8, maxW: 230 });
+          drawText(`-${fmt(e.amount)} F`, ML + UW - 6, y - 10.5, { bold: true, size: 8, color: '0.75 0.07 0.24', align: 'right' });
+          drawLine(ML, y - 15, ML + UW, y - 15);
+          y -= 15;
+        });
+        ensureSpace(18);
+        drawRect(ML, y, UW, 17, '0.99 0.93 0.94', '0.88 0.65 0.70');
+        drawText('TOTAL DÉPENSES PERSONNELLES', ML + 6, y - 12, { bold: true, size: 8.5, color: '0.68 0.08 0.22' });
+        drawText(`-${fmt(d.totalExp)} FCFA`, ML + UW - 6, y - 12, { bold: true, size: 8.5, color: '0.68 0.08 0.22', align: 'right' });
+        y -= 24;
+      }
+
+      /* ---- SECTION 4 : DÉTAIL DES OPÉRATIONS DE LA PÉRIODE ---- */
+      function drawOpsTableHeader() {
+        drawRect(ML, y, UW, 16, '0.12 0.18 0.30');
+        drawText('Date / Heure', ML + 4, y - 11, { bold: true, size: 7.5, color: '1 1 1' });
+        drawText('Opér.', ML + 78, y - 11, { bold: true, size: 7.5, color: '1 1 1' });
+        drawText('Type', ML + 120, y - 11, { bold: true, size: 7.5, color: '1 1 1' });
+        drawText('Numéro', ML + 225, y - 11, { bold: true, size: 7.5, color: '1 1 1' });
+        drawText('Montant', ML + 365, y - 11, { bold: true, size: 7.5, color: '1 1 1', align: 'right' });
+        drawText('Frais', ML + 412, y - 11, { bold: true, size: 7.5, color: '1 1 1', align: 'right' });
+        drawText('Comm.', ML + 465, y - 11, { bold: true, size: 7.5, color: '1 1 1', align: 'right' });
+        drawText('Reliq.', ML + UW - 4, y - 11, { bold: true, size: 7.5, color: '1 1 1', align: 'right' });
+        y -= 16;
+      }
+
+      drawSectionHeading(`4. JOURNAL DES OPÉRATIONS DE LA PÉRIODE (${d.ops.length})`);
+      if (d.ops.length === 0) {
+        drawText('Aucune opération enregistrée sur la période sélectionnée.', ML + 6, y - 8, { size: 8.5, color: '0.40 0.45 0.55' });
+        y -= 20;
+      } else {
+        ensureSpace(34);
+        drawOpsTableHeader();
+        d.ops.forEach((o, idx) => {
+          ensureSpace(15, drawOpsTableHeader);
+          if (idx % 2 === 1) drawRect(ML, y, UW, 14.5, '0.97 0.98 0.99');
+          drawText(`${formatDateFR(o.date).slice(0, 5)}/${o.date.slice(2, 4)} ${o.time || ''}`, ML + 4, y - 10, { size: 7.4 });
+          drawText(o.net, ML + 78, y - 10, { bold: true, size: 7.4 });
+          drawText(getOpLabel(o.type), ML + 120, y - 10, { size: 7.4, maxW: 100 });
+          drawText(formatPhoneDisplay(o.phone), ML + 225, y - 10, { size: 7.4, maxW: 85 });
+          drawText(`${fmt(o.amount)} F`, ML + 365, y - 10, { bold: true, size: 7.5, align: 'right' });
+          drawText(`${fmt(o.fee)}`, ML + 412, y - 10, { size: 7.4, align: 'right' });
+          drawText(`+${fmt(o.comm)}`, ML + 465, y - 10, { bold: true, size: 7.5, color: '0.02 0.47 0.34', align: 'right' });
+          const relStr = o.reliquat > 0 ? `${fmt(o.reliquat)}${o.reliquatRemis ? ' ok' : ''}` : '-';
+          drawText(relStr, ML + UW - 4, y - 10, { size: 7.3, color: o.reliquat > 0 && !o.reliquatRemis ? '0.75 0.35 0.04' : '0.45 0.50 0.58', align: 'right' });
+          drawLine(ML, y - 14.5, ML + UW, y - 14.5, '0.88 0.90 0.94', 0.4);
+          y -= 14.5;
+        });
+      }
+
+      if (cmds.length > 0) pages.push(cmds);
+
+      /* Ajout du pied de page avec pagination exacte Page X / Y */
+      const totalPages = pages.length;
+      pages.forEach((pCmds, idx) => {
+        pCmds.push(`0.80 0.84 0.90 RG 0.5 w ${ML} 34 m ${ML + UW} 34 l S`);
+        const leftFooter = pdfEscapeWinAnsi('Cahier de Point Mobile Money & Crédits (Bénin) — Relevé généré hors-ligne');
+        const rightFooter = pdfEscapeWinAnsi(`Page ${idx + 1} / ${totalPages}`);
+        pCmds.push(`BT /F1 7.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${ML} 22 Tm (${leftFooter}) Tj ET`);
+        const rw = approxWidth(`Page ${idx + 1} / ${totalPages}`, 7.5, false);
+        pCmds.push(`BT /F2 7.5 Tf 0.20 0.25 0.35 rg 1 0 0 1 ${(ML + UW - rw).toFixed(1)} 22 Tm (${rightFooter}) Tj ET`);
+      });
+
+      /* Assemblage PDF 1.4 strictement ASCII 7-bit pour offsets xref exacts */
+      const objects = [];
+      const addObj = body => { objects.push(body); return objects.length; };
+
+      const catalogId = addObj(''); /* 1 */
+      const pagesId = addObj('');   /* 2 */
+      const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'); /* 3 */
+      const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'); /* 4 */
+
+      const pageIds = [];
+      pages.forEach(pCmds => {
+        const stream = pCmds.join('\n');
+        const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+        const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+        pageIds.push(pageId);
+      });
+
+      objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+      objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objects.forEach((body, idx) => {
+        offsets.push(pdf.length);
+        pdf += `${idx + 1} 0 obj\n${body}\nendobj\n`;
+      });
+
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xFF;
+      return bytes;
+    }
+
+    function downloadPdfBlob(bytes, filename) {
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function shareRelevePDF() {
+      try {
+        const d = computeReleveData();
+        const bytes = buildRelevePDFBytes(d);
+        const filename = `Releve_Cahier_Point_${d.range.fileTag}.pdf`;
+        const file = new File([bytes], filename, { type: 'application/pdf' });
+
+        if (navigator.share && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Relevé de Situation (${d.range.label})`,
+            text: `Relevé de situation du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)} — Commissions : +${fmt(d.totalComm)} FCFA.`
+          });
+          showToast('PDF prêt pour partage WhatsApp !');
+        } else {
+          downloadPdfBlob(bytes, filename);
+          showToast('PDF téléchargé (partagez-le depuis Fichiers vers WhatsApp).');
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        const d = computeReleveData();
+        const bytes = buildRelevePDFBytes(d);
+        downloadPdfBlob(bytes, `Releve_Cahier_Point_${d.range.fileTag}.pdf`);
+        showToast('PDF téléchargé dans vos Fichiers.');
+      }
+    }
+
+    function downloadRelevePDF() {
+      const d = computeReleveData();
+      const bytes = buildRelevePDFBytes(d);
+      downloadPdfBlob(bytes, `Releve_Cahier_Point_${d.range.fileTag}.pdf`);
+      showToast('Relevé PDF téléchargé !');
+    }
+
+    async function shareReleveWhatsAppText() {
+      const d = computeReleveData();
+      const lines = [
+        `📊 *RELEVÉ DE SITUATION — CAHIER DE POINT (BÉNIN)*`,
+        `📅 Période : Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)}`,
+        `🔎 Périmètre : ${d.scope === 'ALL' ? 'Tous réseaux' : d.scope}`,
+        ``,
+        `✅ *SYNTHÈSE DE LA PÉRIODE*`,
+        `• Opérations : ${d.ops.length} | Volume : ${fmt(d.totalVol)} FCFA`,
+        `• Commissions PDV : +${fmt(d.totalComm)} FCFA`,
+        `• Dépenses perso. : -${fmt(d.totalExp)} FCFA (${d.expenses.length})`,
+        `• *Résultat Net* : ${d.netResult >= 0 ? '+' : ''}${fmt(d.netResult)} FCFA`,
+        ``,
+        `📱 *COMMISSIONS PAR OPÉRATEUR*`,
+        `• MTN : +${fmt(d.byNet.MTN.comm)} F (${d.byNet.MTN.count} op.)`,
+        `• Moov : +${fmt(d.byNet.MOOV.comm)} F (${d.byNet.MOOV.count} op.)`,
+        `• Celtiis : +${fmt(d.byNet.CELTIIS.comm)} F (${d.byNet.CELTIIS.count} op.)`,
+        ``,
+        `💰 *CAPITAL DISPONIBLE ACTUEL*`,
+        `• MTN : ${fmt(d.bals.MTN)} F | Moov : ${fmt(d.bals.MOOV)} F | Celtiis : ${fmt(d.bals.CELTIIS)} F`,
+        `• Espèces Dispo : ${fmt(d.bals.CASH)} FCFA`,
+        `• *TOTAL GÉNÉRAL* : ${fmt(d.grandTotal)} FCFA`
+      ];
+      if (d.expenses.length > 0) {
+        lines.push('', `💸 *DÉPENSES PERSO. (${fmt(d.totalExp)} F)*`);
+        lines.push(`Espèces: -${fmt(d.expBySrc.CASH)} F | MTN: -${fmt(d.expBySrc.MTN)} F | Moov: -${fmt(d.expBySrc.MOOV)} F | Celtiis: -${fmt(d.expBySrc.CELTIIS)} F`);
+      }
+      const text = lines.join('\n');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Relevé de Situation', text });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      if (copyTextFallback(text)) showToast('Résumé WhatsApp copié !');
+      else showToast('Impossible de copier le résumé.');
+    }
+
+    /* ============================================================
+       ONGLET 4 : CALCULATRICE INTELLIGENTE
+       ============================================================ */
     function renderCalcTab() {
       const period = document.getElementById('statsPeriod').value;
       const today = todayISO();
@@ -1570,14 +2643,7 @@
       document.getElementById('statTotalVol').textContent = `${fmt(vol)} F`;
       document.getElementById('statTotalComm').textContent = `+${fmt(comm)} F`;
 
-      const weekComm = state.ops.filter(o => isDateInWeek(o.date)).reduce((s, o) => s + Number(o.comm || 0), 0);
-      const pct = Math.min(100, Math.round((weekComm / 4000) * 100));
-      document.getElementById('shieldPct').textContent = `${pct}%`;
-      document.getElementById('shieldBar').style.width = `${pct}%`;
-      const rem = 4000 - weekComm;
-      document.getElementById('shieldMsg').textContent = rem > 0
-        ? `${fmt(weekComm)} F / 4 000 F cette semaine (reste ${fmt(rem)} F)`
-        : `Objectif atteint ! ${fmt(weekComm)} F (+${fmt(Math.abs(rem))} F)`;
+      updateShieldGauge('shieldPct', 'shieldBar', 'shieldMsg');
 
       document.getElementById('statsByNet').innerHTML = NETWORKS.map(n => {
         const sub = ops.filter(o => o.net === n);
@@ -1595,21 +2661,16 @@
           </div>`;
       }).join('');
 
-      document.getElementById('statsByType').innerHTML = OP_TYPES.map(t => {
-        const sub = ops.filter(o => o.type === t.id);
-        const c = sub.reduce((s, o) => s + Number(o.comm || 0), 0);
-        return `<div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
-          <span>${t.label} <span class="text-muted">(${sub.length})</span></span>
-          <strong class="text-green">+${fmt(c)} F</strong>
-        </div>`;
-      }).join('');
-
       updateSimLive();
       renderLot();
     }
 
     function updateSimLive() {
-      const { fee, comm } = calcFeeAndComm(document.getElementById('simNet').value, document.getElementById('simType').value, Number(document.getElementById('simAmount').value) || 0);
+      const { fee, comm } = calcFeeAndComm(
+        document.getElementById('simNet').value,
+        document.getElementById('simType').value,
+        Number(document.getElementById('simAmount').value) || 0
+      );
       document.getElementById('simFee').textContent = `${fmt(fee)} F`;
       document.getElementById('simComm').textContent = `+${fmt(comm)} F`;
     }
@@ -1619,7 +2680,7 @@
       if (!simLot.length) { cont.classList.add('hidden'); return; }
       cont.classList.remove('hidden');
       document.getElementById('lotList').innerHTML = simLot.map((it, idx) => `
-        <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+        <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12px;">
           <div><span class="badge badge-${it.net.toLowerCase()}">${it.net}</span> <strong>${getOpLabel(it.type)}</strong> · ${fmt(it.amount)} F</div>
           <div style="display:flex; align-items:center; gap:7px;">
             <span class="text-green" style="font-weight:800;">+${fmt(it.comm)} F</span>
@@ -1638,13 +2699,15 @@
         </div>`;
     }
 
-    // ==================== GRILLES ====================
+    /* ============================================================
+       ONGLET 5 : GRILLES TARIFAIRES 2026
+       ============================================================ */
     function renderGridEditor() {
       const g = state.grids[selectedGridNet];
       document.getElementById('gridEditorContainer').innerHTML = `
         <div style="margin-bottom:14px;">
           <span class="label-xs">Retrait — Frais client &amp; Commission PDV (FCFA)</span>
-          <table class="grid-table">
+          <table class="data-table">
             <thead><tr><th>Tranche (FCFA)</th><th>Frais</th><th>Comm.</th></tr></thead>
             <tbody>${g.retrait.map((r, i) => `
               <tr>
@@ -1656,7 +2719,7 @@
         </div>
         <div style="margin-bottom:14px;">
           <span class="label-xs">Dépôt — Commission PDV (FCFA)</span>
-          <table class="grid-table">
+          <table class="data-table">
             <thead><tr><th>Tranche (FCFA)</th><th>Comm. PDV</th></tr></thead>
             <tbody>${g.depot.map((d, i) => `
               <tr>
@@ -1671,26 +2734,24 @@
             <div><label class="label-xs">Crédit simple (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="credit" value="${g.rates.credit}" /></div>
             <div><label class="label-xs">Forfait Appel (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_appel" value="${g.rates.forfait_appel}" /></div>
             <div><label class="label-xs">Forfait Internet (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_internet" value="${g.rates.forfait_internet}" /></div>
-            <div><label class="label-xs">Forfait Appel + Internet (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_mix" value="${g.rates.forfait_mix}" /></div>
+            <div><label class="label-xs">Forfait Appel + Internet (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_mixte" value="${g.rates.forfait_mixte}" /></div>
           </div>
         </div>`;
     }
 
-    // ==================== DEMO DATA ====================
+    /* ============================================================
+       MODE EXEMPLE / DÉMO (STRICTEMENT MANUEL, RÉVERSIBLE À 100 %)
+       ============================================================ */
     function addDemoData() {
-      const bals = computeBalances();
-      if (bals.CASH === 0 && bals.MTN === 0 && bals.MOOV === 0 && bals.CELTIIS === 0) {
-        state.baseBalances = { CASH: 100000, MTN: 150000, MOOV: 100000, CELTIIS: 75000 };
-      }
       const today = todayISO();
       const d1 = new Date(); d1.setDate(d1.getDate() - 1);
-      const yest = `${d1.getFullYear()}-${String(d1.getMonth()+1).padStart(2,'0')}-${String(d1.getDate()).padStart(2,'0')}`;
+      const yest = `${d1.getFullYear()}-${String(d1.getMonth() + 1).padStart(2, '0')}-${String(d1.getDate()).padStart(2, '0')}`;
       const d2 = new Date(); d2.setDate(d2.getDate() - 2);
-      const twoD = `${d2.getFullYear()}-${String(d2.getMonth()+1).padStart(2,'0')}-${String(d2.getDate()).padStart(2,'0')}`;
+      const twoD = `${d2.getFullYear()}-${String(d2.getMonth() + 1).padStart(2, '0')}-${String(d2.getDate()).padStart(2, '0')}`;
 
       const opsSamples = [
         { date: today, time: '14:35', net: 'MTN', type: 'retrait', phone: '01 97 45 12 80', amount: 25000, reliquat: 0 },
-        { date: yest, time: '10:15', net: 'MTN', type: 'forfait_mix', phone: '01 97 45 12 80', amount: 1000, reliquat: 0 },
+        { date: yest, time: '10:15', net: 'MTN', type: 'forfait_mixte', phone: '01 97 45 12 80', amount: 1000, reliquat: 0 },
         { date: twoD, time: '16:50', net: 'MTN', type: 'depot', phone: '01 97 45 12 80', amount: 15000, reliquat: 500 },
         { date: today, time: '11:20', net: 'MOOV', type: 'depot', phone: '01 95 22 14 09', amount: 10000, reliquat: 0 },
         { date: today, time: '09:40', net: 'MOOV', type: 'forfait_internet', phone: '01 64 18 33 21', amount: 2000, reliquat: 0 },
@@ -1705,8 +2766,7 @@
 
       const expSamples = [
         { date: today, time: '13:05', source: 'CASH', nature: 'Repas', amount: 1500 },
-        { date: today, time: '08:45', source: 'MTN', nature: 'Carburant', amount: 3000 },
-        { date: yest, time: '17:20', source: 'MOOV', nature: 'Famille', amount: 5000 }
+        { date: today, time: '08:45', source: 'MTN', nature: 'Carburant', amount: 3000 }
       ];
       expSamples.forEach((e, i) => {
         state.expenses.push({ id: 'demo_ex_' + Date.now() + '_' + i, ...e, isDemo: true });
@@ -1714,9 +2774,9 @@
 
       saveState();
       renderTopBanners();
-      renderSaisie();
       if (currentTab === 'cahier') renderCahier();
-      showToast('8 opérations + 3 dépenses d\'exemple ajoutées !');
+      if (currentTab === 'releve') renderReleve();
+      showToast('8 opérations + 2 dépenses d\'exemple ajoutées !');
     }
 
     function clearDemoData() {
@@ -1726,13 +2786,15 @@
       const removed = before - (state.ops.length + state.expenses.length);
       saveState();
       renderTopBanners();
-      renderSaisie();
       if (currentTab === 'cahier') renderCahier();
-      showToast(removed > 0 ? `${removed} élément(s) d'exemple effacé(s).` : 'Aucun exemple à effacer.');
+      if (currentTab === 'releve') renderReleve();
+      showToast(removed > 0 ? `${removed} exemple(s) effacé(s) — soldes réels intacts.` : 'Aucun exemple à effacer.');
     }
 
-    // ==================== EXPORTS ====================
-    function copyWhatsApp() {
+    /* ============================================================
+       EXPORTS CAHIER (WHATSAPP & CSV)
+       ============================================================ */
+    function copyCahierWhatsApp() {
       const ops = getFilteredOps();
       const vol = ops.reduce((s, o) => s + Number(o.amount || 0), 0);
       const comm = ops.reduce((s, o) => s + Number(o.comm || 0), 0);
@@ -1740,7 +2802,7 @@
       const totalExp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const text = [
         `📊 *BILAN CAHIER DE POINT (${formatDateFR(todayISO())})*`,
-        `• Opérations : ${ops.length} | Vol: ${fmt(vol)} F`,
+        `• Opérations : ${ops.length} | Volume : ${fmt(vol)} F`,
         `• Commissions PDV : +${fmt(comm)} FCFA`,
         `💰 *SOLDES DISPONIBLES*`,
         `• Espèces Dispo : ${fmt(bals.CASH)} F`,
@@ -1749,11 +2811,8 @@
         `💸 *DÉPENSES PERSONNELLES* : -${fmt(totalExp)} FCFA (${state.expenses.length})`
       ].join('\n');
 
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Bilan WhatsApp copié !'); } catch (e) { showToast('Copie impossible.'); }
-      document.body.removeChild(ta);
+      if (copyTextFallback(text)) showToast('Bilan WhatsApp copié !');
+      else showToast('Copie impossible.');
     }
 
     function exportCSV() {
@@ -1762,35 +2821,42 @@
         ['Type_Ligne', 'Date', 'Heure', 'Source_Reseau', 'Operation_Nature', 'Numero', 'Montant', 'Frais', 'Commission', 'Reliquat']
       ];
       ops.forEach(o => rows.push(['OPERATION', o.date, o.time || '', o.net, getOpLabel(o.type), formatPhoneDisplay(o.phone), o.amount, o.fee, o.comm, o.reliquat || 0]));
-      state.expenses.forEach(e => rows.push(['DEPENSE', e.date, e.time || '', getSourceLabel(e.source), e.nature.replace(/;/g, ','), '', -e.amount, 0, 0, 0]));
+      state.expenses.forEach(e => rows.push(['DEPENSE', e.date, e.time || '', getSourceLabel(e.source), String(e.nature || '').replace(/;/g, ','), '', -e.amount, 0, 0, 0]));
       const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `cahier_point_${todayISO()}.csv`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      a.href = url;
+      a.download = `cahier_point_${todayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
       showToast('Export CSV téléchargé !');
     }
 
-    // ==================== INIT & EVENTS ====================
+    /* ============================================================
+       INITIALISATION & ÉCOUTEURS D'ÉVÉNEMENTS
+       ============================================================ */
     function init() {
       const t = todayISO(), tm = nowTimeStr();
       document.getElementById('opDate').value = t;
       document.getElementById('opTime').value = tm;
       document.getElementById('expDate').value = t;
       document.getElementById('expTime').value = tm;
+      initReleveDefaults();
 
+      /* Navigation 5 onglets */
       document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('modeKioskBtn').addEventListener('click', () => setSaisieMode('kiosk'));
       document.getElementById('modeExpBtn').addEventListener('click', () => setSaisieMode('exp'));
 
-      // Expenses Banner interactions
+      /* Bandeau Dépenses Personnelles */
       document.getElementById('toggleExpBannerBtn').addEventListener('click', () => {
         expDetailsOpen = !expDetailsOpen;
         renderTopBanners();
       });
-      document.querySelectorAll('.exp-mini-card').forEach(card => {
+      document.querySelectorAll('.exp-mini-card[data-exp-filter]').forEach(card => {
         card.addEventListener('click', () => {
           const f = card.dataset.expFilter;
           if (expDetailsOpen && expDetailsFilter === f) expDetailsOpen = false;
@@ -1810,27 +2876,33 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Delegated delete expense (works in top banner & in Cahier)
-      document.body.addEventListener('click', (e) => {
+      /* Suppression de dépense (confirmation en 2 clics sans confirm()) */
+      document.body.addEventListener('click', e => {
         const delExp = e.target.closest('[data-del-exp]');
-        if (delExp) {
-          if (delExp.dataset.confirm === '1') {
-            state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp);
-            saveState();
-            renderTopBanners();
-            if (currentTab === 'cahier') renderCahier();
-            if (currentTab === 'saisie') updateExpLive();
-            showToast('Dépense supprimée et solde recrédité ✓');
-          } else {
-            delExp.dataset.confirm = '1';
-            delExp.textContent = 'Confirmer ?';
-            delExp.classList.add('btn-danger');
-            setTimeout(() => { if (delExp && delExp.parentNode) { delExp.dataset.confirm = '0'; delExp.textContent = 'Supprimer'; delExp.classList.remove('btn-danger'); } }, 3000);
-          }
+        if (!delExp) return;
+        if (delExp.dataset.confirm === '1') {
+          state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp);
+          saveState();
+          renderTopBanners();
+          if (currentTab === 'cahier') renderCahier();
+          if (currentTab === 'saisie') updateExpLive();
+          if (currentTab === 'releve') renderReleve();
+          showToast('Dépense supprimée — solde recrédité ✓');
+        } else {
+          delExp.dataset.confirm = '1';
+          delExp.textContent = 'Confirmer ?';
+          delExp.classList.add('btn-danger');
+          setTimeout(() => {
+            if (delExp && delExp.parentNode) {
+              delExp.dataset.confirm = '0';
+              delExp.textContent = 'Supprimer';
+              delExp.classList.remove('btn-danger');
+            }
+          }, 3000);
         }
       });
 
-      // Kiosk Form selectors
+      /* Formulaire Opération Client */
       document.querySelectorAll('#netSelector .net-pill').forEach(b => b.addEventListener('click', () => {
         selectedNet = b.dataset.net;
         document.querySelectorAll('#netSelector .net-pill').forEach(x => x.classList.remove('active'));
@@ -1866,7 +2938,7 @@
         const reliquat = document.getElementById('hasReliquat').checked ? (Number(document.getElementById('reliquatAmount').value) || 0) : 0;
 
         state.ops.push({
-          id: 'op_' + Date.now() + '_' + Math.floor(Math.random()*999),
+          id: 'op_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           date: document.getElementById('opDate').value || todayISO(),
           time: document.getElementById('opTime').value || nowTimeStr(),
           net: selectedNet, type: selectedType, phone, amount, fee, comm,
@@ -1881,28 +2953,14 @@
         document.getElementById('reliquatAmount').value = '';
         document.getElementById('clientGiven').value = '';
         document.getElementById('opTime').value = nowTimeStr();
-        renderSaisie();
+        updateKioskLive();
         showToast(`Opération enregistrée (+${fmt(comm)} F comm.)`);
       });
 
-      // Expense Form selectors
-      document.getElementById('expCatCashBtn').addEventListener('click', () => {
-        expCategory = 'CASH';
-        document.getElementById('expCatCashBtn').classList.add('active');
-        document.getElementById('expCatNetBtn').classList.remove('active');
-        document.getElementById('expNetWrap').classList.add('hidden');
-        updateExpLive();
-      });
-      document.getElementById('expCatNetBtn').addEventListener('click', () => {
-        expCategory = 'NET';
-        document.getElementById('expCatNetBtn').classList.add('active');
-        document.getElementById('expCatCashBtn').classList.remove('active');
-        document.getElementById('expNetWrap').classList.remove('hidden');
-        updateExpLive();
-      });
-      document.querySelectorAll('#expNetSelector .net-pill').forEach(b => b.addEventListener('click', () => {
-        expSelectedNet = b.dataset.enet;
-        document.querySelectorAll('#expNetSelector .net-pill').forEach(x => x.classList.remove('active'));
+      /* Formulaire Dépense Personnelle */
+      document.querySelectorAll('#expSourceSelector .net-pill').forEach(b => b.addEventListener('click', () => {
+        expSource = b.dataset.esrc;
+        document.querySelectorAll('#expSourceSelector .net-pill').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
         updateExpLive();
       }));
@@ -1920,12 +2978,11 @@
         const nature = document.getElementById('expNature').value.trim();
         const amount = Number(document.getElementById('expAmount').value) || 0;
         if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return; }
-        const source = expCategory === 'CASH' ? 'CASH' : expSelectedNet;
         state.expenses.push({
-          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random()*999),
+          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           date: document.getElementById('expDate').value || todayISO(),
           time: document.getElementById('expTime').value || nowTimeStr(),
-          source, nature, amount, isDemo: false
+          source: expSource, nature, amount, isDemo: false
         });
         saveState();
         renderTopBanners();
@@ -1933,36 +2990,74 @@
         document.getElementById('expAmount').value = '';
         document.getElementById('expTime').value = nowTimeStr();
         updateExpLive();
-        showToast(`Dépense enregistrée (-${fmt(amount)} F sur ${getSourceLabel(source)})`);
+        showToast(`Dépense enregistrée (-${fmt(amount)} F sur ${getSourceLabel(expSource)})`);
       });
 
-      // Balance Modal
+      /* Modale Gestion des Soldes (Soldes exacts & Approv./Retrait) */
+      function setBalModalTab(mode) {
+        const isExact = mode === 'exact';
+        document.getElementById('balTabExactBtn').className = 'mode-btn' + (isExact ? ' active-kiosk' : '');
+        document.getElementById('balTabApprovBtn').className = 'mode-btn' + (!isExact ? ' active-kiosk' : '');
+        document.getElementById('balModalExactWrap').classList.toggle('hidden', !isExact);
+        document.getElementById('balModalApprovWrap').classList.toggle('hidden', isExact);
+      }
+
       document.getElementById('openBalanceModalBtn').addEventListener('click', () => {
+        const bals = computeBalances();
+        document.getElementById('exactMTN').value = bals.MTN;
+        document.getElementById('exactMOOV').value = bals.MOOV;
+        document.getElementById('exactCELTIIS').value = bals.CELTIIS;
+        document.getElementById('exactCASH').value = bals.CASH;
         document.getElementById('balModalAmount').value = '';
+        setBalModalTab('exact');
         document.getElementById('balanceModal').classList.remove('hidden');
       });
       document.getElementById('closeBalanceModalBtn').addEventListener('click', () => {
         document.getElementById('balanceModal').classList.add('hidden');
       });
-      document.getElementById('confirmBalanceBtn').addEventListener('click', () => {
-        const src = document.getElementById('balModalSource').value;
-        const act = document.getElementById('balModalAction').value;
-        const amt = Number(document.getElementById('balModalAmount').value);
-        if (isNaN(amt) || amt < 0) { showToast('Montant invalide.'); return; }
-        if (act === 'add') state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) + amt;
-        else if (act === 'sub') state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) - amt;
-        else if (act === 'set') {
-          const curr = computeBalances()[src];
-          state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) + (amt - curr);
+      document.getElementById('balTabExactBtn').addEventListener('click', () => setBalModalTab('exact'));
+      document.getElementById('balTabApprovBtn').addEventListener('click', () => setBalModalTab('approv'));
+
+      document.getElementById('zeroAllBalancesBtn').addEventListener('click', () => {
+        document.getElementById('exactMTN').value = 0;
+        document.getElementById('exactMOOV').value = 0;
+        document.getElementById('exactCELTIIS').value = 0;
+        document.getElementById('exactCASH').value = 0;
+      });
+
+      document.getElementById('confirmExactBalancesBtn').addEventListener('click', () => {
+        const curr = computeBalances();
+        const targets = {
+          MTN: Number(document.getElementById('exactMTN').value),
+          MOOV: Number(document.getElementById('exactMOOV').value),
+          CELTIIS: Number(document.getElementById('exactCELTIIS').value),
+          CASH: Number(document.getElementById('exactCASH').value)
+        };
+        for (const k of ALL_SOURCES) {
+          if (isNaN(targets[k])) { showToast('Vérifiez les montants saisis.'); return; }
+          state.baseBalances[k] = (Number(state.baseBalances[k]) || 0) + (targets[k] - curr[k]);
         }
         saveState();
         renderTopBanners();
         if (currentTab === 'saisie') { updateKioskLive(); updateExpLive(); }
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast(`Solde ${getSourceLabel(src)} mis à jour !`);
+        showToast('Soldes exacts enregistrés ✓');
       });
 
-      // Cahier interactions
+      document.getElementById('confirmApprovBtn').addEventListener('click', () => {
+        const src = document.getElementById('balModalSource').value;
+        const act = document.getElementById('balModalAction').value;
+        const amt = Number(document.getElementById('balModalAmount').value);
+        if (isNaN(amt) || amt <= 0) { showToast('Saisissez un montant valide.'); return; }
+        state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) + (act === 'add' ? amt : -amt);
+        saveState();
+        renderTopBanners();
+        if (currentTab === 'saisie') { updateKioskLive(); updateExpLive(); }
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast(`Solde ${getSourceLabel(src)} mis à jour ✓`);
+      });
+
+      /* Interactions Cahier */
       document.getElementById('phoneSearchInput').addEventListener('input', renderCahier);
       document.getElementById('clearSearchBtn').addEventListener('click', () => {
         document.getElementById('phoneSearchInput').value = '';
@@ -1982,10 +3077,9 @@
         renderCahier();
       });
 
-      document.getElementById('quickLoadDemoBtn').addEventListener('click', addDemoData);
       document.getElementById('addDemoBtn').addEventListener('click', addDemoData);
       document.getElementById('clearDemoBtn').addEventListener('click', clearDemoData);
-      document.getElementById('whatsappBtn').addEventListener('click', copyWhatsApp);
+      document.getElementById('whatsappBtn').addEventListener('click', copyCahierWhatsApp);
       document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
 
       document.getElementById('tab-cahier').addEventListener('click', e => {
@@ -2010,17 +3104,42 @@
             saveState();
             renderTopBanners();
             renderCahier();
-            showToast('Opération supprimée (soldes recalculés).');
+            showToast('Opération supprimée — soldes recalculés.');
           } else {
             delOp.dataset.confirm = '1';
             delOp.textContent = 'Confirmer ?';
             delOp.classList.add('btn-danger');
-            setTimeout(() => { if (delOp && delOp.parentNode) { delOp.dataset.confirm = '0'; delOp.textContent = 'Suppr.'; delOp.classList.remove('btn-danger'); } }, 3000);
+            setTimeout(() => {
+              if (delOp && delOp.parentNode) {
+                delOp.dataset.confirm = '0';
+                delOp.textContent = 'Suppr.';
+                delOp.classList.remove('btn-danger');
+              }
+            }, 3000);
           }
         }
       });
 
-      // Calculatrice
+      /* Interactions Onglet Relevé */
+      document.querySelectorAll('#relPresetGrid .preset-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          relPreset = b.dataset.preset;
+          renderReleve();
+        });
+      });
+      ['relMonthInput', 'relQuarterSelect', 'relYearSelect', 'relDateStart', 'relDateEnd', 'relScopeSelect', 'relIncludeDemo'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderReleve);
+      });
+      document.getElementById('relToggleOpsBtn').addEventListener('click', () => {
+        relOpsOpen = !relOpsOpen;
+        renderReleve();
+      });
+      document.getElementById('relSharePdfBtn').addEventListener('click', shareRelevePDF);
+      document.getElementById('relDownloadPdfBtn').addEventListener('click', downloadRelevePDF);
+      document.getElementById('relShareTextBtn').addEventListener('click', shareReleveWhatsAppText);
+      document.getElementById('relPrintBtn').addEventListener('click', () => window.print());
+
+      /* Interactions Calculatrice */
       document.getElementById('statsPeriod').addEventListener('change', renderCalcTab);
       document.getElementById('simNet').addEventListener('change', updateSimLive);
       document.getElementById('simType').addEventListener('change', updateSimLive);
@@ -2039,7 +3158,6 @@
         const b = e.target.closest('[data-lot-del]');
         if (b) { simLot.splice(Number(b.dataset.lotDel), 1); renderLot(); }
       });
-
       document.getElementById('calcPad').addEventListener('click', e => {
         const key = e.target.closest('.calc-key');
         if (!key) return;
@@ -2060,7 +3178,7 @@
         document.getElementById('calcDisplay').textContent = calcValStr;
       });
 
-      // Grilles
+      /* Interactions Grilles */
       document.querySelectorAll('#gridNetTabs .net-pill').forEach(b => b.addEventListener('click', () => {
         selectedGridNet = b.dataset.gnet;
         document.querySelectorAll('#gridNetTabs .net-pill').forEach(x => x.classList.remove('active'));
@@ -2076,7 +3194,7 @@
           g.rates[inp.dataset.grate] = Number(inp.value) || 0;
         });
         saveState();
-        showToast(`Grille ${selectedGridNet} enregistrée !`);
+        showToast(`Grille ${selectedGridNet} enregistrée ✓`);
       });
       document.getElementById('resetGridsBtn').addEventListener('click', () => {
         state.grids = getDefaultGrids();
@@ -2091,6 +3209,15 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  </script>
+
+  <!-- ENREGISTREMENT DU SERVICE WORKER POUR LE MODE 100 % HORS-LIGNE -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
