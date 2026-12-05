@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Cahier de Point — Mobile Money &amp; Crédits (Bénin)</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-elevated: #1a2640;
+      --bg-input: #0e1628;
+      --border: #1e293b;
+      --border-strong: #32446b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --mtn: #facc15;
+      --mtn-bg: rgba(250, 204, 21, 0.13);
+      --mtn-bd: rgba(250, 204, 21, 0.45);
+      --moov: #38bdf8;
+      --moov-bg: rgba(56, 189, 248, 0.14);
+      --moov-bd: rgba(56, 189, 248, 0.45);
+      --celtiis: #22c55e;
+      --celtiis-bg: rgba(34, 197, 94, 0.14);
+      --celtiis-bd: rgba(34, 197, 94, 0.45);
+      --cash: #10b981;
+      --cash-bg: rgba(16, 185, 129, 0.14);
+      --cash-bd: rgba(16, 185, 129, 0.48);
+      --exp: #f43f5e;
+      --exp-bg: rgba(244, 63, 94, 0.13);
+      --exp-bd: rgba(244, 63, 94, 0.45);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bd: rgba(245, 158, 11, 0.45);
+      --purple: #8b5cf6;
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      color: #0b1120; font-weight: 900; font-size: 15px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .offline-pill {
+      font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd);
+      white-space: nowrap;
+    }
+
+    .app-main { max-width: 680px; margin: 0 auto; padding: 14px 14px 20px; }
+
+    .label-xs {
+      display: block; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 13px;
+    }
+
+    /* Bandeau A : Soldes Disponibles */
+    .balances-banner {
+      background: linear-gradient(160deg, #131f38 0%, #0f172a 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .bal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .bal-total-val { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; color: #fff; line-height: 1.1; }
+    .btn-adjust {
+      background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
+      border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap;
+    }
+    .btn-adjust:active { transform: scale(0.96); }
+
+    .sub-bal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+    .sub-bal-card {
+      border-radius: 12px; padding: 9px 10px;
+      background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong);
+    }
+    .sub-bal-card.cash { background: var(--cash-bg); border-color: var(--cash-bd); }
+    .sub-bal-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .sub-bal-card.cash .sub-bal-lbl { color: #6ee7b7; }
+    .sub-bal-val { font-size: 15px; font-weight: 900; color: #fff; margin-top: 2px; }
+
+    .net-bal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .net-bal-card { border-radius: 12px; padding: 8px; background: rgba(11, 17, 32, 0.65); border: 1px solid var(--border); }
+    .net-bal-card.mtn { border-color: var(--mtn-bd); background: var(--mtn-bg); }
+    .net-bal-card.moov { border-color: var(--moov-bd); background: var(--moov-bg); }
+    .net-bal-card.celtiis { border-color: var(--celtiis-bd); background: var(--celtiis-bg); }
+    .net-bal-name { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .net-bal-card.mtn .net-bal-name { color: var(--mtn); }
+    .net-bal-card.moov .net-bal-name { color: var(--moov); }
+    .net-bal-card.celtiis .net-bal-name { color: var(--celtiis); }
+    .net-bal-amount { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .neg { color: #fb7185 !important; }
+
+    /* Bandeau B : Dépenses Personnelles */
+    .exp-banner {
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.11), #131c31 75%);
+      border: 1px solid var(--exp-bd);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .exp-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+    .exp-total-val { font-size: 19px; font-weight: 900; color: #fda4af; line-height: 1.1; }
+    .exp-toggle-pill {
+      background: var(--exp-bg); border: 1px solid var(--exp-bd); color: #fda4af;
+      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800; white-space: nowrap;
+    }
+    .exp-mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .exp-mini-card {
+      background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong);
+      border-radius: 11px; padding: 7px 6px; text-align: center; cursor: pointer;
+    }
+    .exp-mini-card:active { transform: scale(0.96); }
+    .exp-mini-card.active { border-color: var(--exp); background: var(--exp-bg); }
+    .exp-mini-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .exp-mini-val { font-size: 11.5px; font-weight: 900; color: #fff; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .exp-mini-cnt { font-size: 9.5px; color: var(--text-muted); }
+
+    .exp-details-panel {
+      margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--exp-bd);
+    }
+
+    /* Bandeau C : Urgences Opérateurs */
+    .emergency-banner {
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: 10px 12px; margin-bottom: 14px;
+    }
+    .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .emergency-btn {
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none; border-radius: 11px; padding: 9px 6px;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
+    }
+    .emergency-btn:active { transform: scale(0.96); }
+    .emergency-btn.mtn { background: var(--mtn-bg); border: 1px solid var(--mtn-bd); color: var(--mtn); }
+    .emergency-btn.moov { background: var(--moov-bg); border: 1px solid var(--moov-bd); color: var(--moov); }
+    .emergency-btn.celtiis { background: var(--celtiis-bg); border: 1px solid var(--celtiis-bd); color: var(--celtiis); }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 5px; margin-bottom: 13px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      border-radius: 10px; padding: 10px 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .mode-btn.active-kiosk { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
+    .mode-btn.active-exp { background: linear-gradient(135deg, #e11d48, #f43f5e); color: #fff; }
+
+    /* Forms & Controls */
+    .form-group { margin-bottom: 12px; }
+    .input-ctrl, .select-ctrl {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); color: var(--text-main);
+      padding: 11px 12px; font-size: 15px; font-weight: 600; outline: none; appearance: none;
+    }
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--moov); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .net-pill {
+      border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
+      border-radius: 12px; padding: 11px 6px; font-size: 13px; font-weight: 800; text-align: center; cursor: pointer;
+    }
+    .net-pill.active.mtn { background: var(--mtn-bg); border-color: var(--mtn); color: var(--mtn); box-shadow: 0 0 0 1px var(--mtn); }
+    .net-pill.active.moov { background: var(--moov-bg); border-color: var(--moov); color: var(--moov); box-shadow: 0 0 0 1px var(--moov); }
+    .net-pill.active.celtiis { background: var(--celtiis-bg); border-color: var(--celtiis); color: var(--celtiis); box-shadow: 0 0 0 1px var(--celtiis); }
+    .net-pill.active.cash { background: var(--cash-bg); border-color: var(--cash); color: #34d399; box-shadow: 0 0 0 1px var(--cash); }
+
+    .op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .op-pill {
+      border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-muted);
+      border-radius: 11px; padding: 10px 8px; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .op-pill.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; box-shadow: 0 0 0 1px var(--moov); }
+
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-main);
+      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn.active-chip { background: var(--exp-bg); border-color: var(--exp); color: #fda4af; }
+    .chip-btn:active { transform: scale(0.95); }
+
+    .live-box {
+      background: rgba(14, 22, 40, 0.92); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 11px; margin-bottom: 12px;
+    }
+    .live-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+    .live-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .live-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid var(--amber-bd);
+      color: #fde68a; border-radius: 10px; padding: 8px 10px; font-size: 12px;
+      font-weight: 700; margin-bottom: 12px;
+    }
+
+    .reliquat-box {
+      background: rgba(245, 158, 11, 0.08); border: 1px solid var(--amber-bd);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 12px;
+    }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--amber); cursor: pointer; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%; background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff;
+      border-radius: 13px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary.exp-submit { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-sm {
+      border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-main);
+      border-radius: 9px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-sm:active { transform: scale(0.96); }
+    .btn-purple { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
+    .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
+    .btn-green { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-exp { background: var(--exp-bg); border-color: var(--exp-bd); color: #fda4af; }
+
+    /* Search & Synthesis */
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 12px; color: var(--text-muted); pointer-events: none; }
+    .search-input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: 12px; color: #fff; padding: 11px 38px; font-size: 15px; font-weight: 700; outline: none;
+    }
+    .search-input:focus { border-color: var(--moov); }
+    .search-clear {
+      position: absolute; right: 8px; width: 26px; height: 26px; border-radius: 50%;
+      border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 16px; cursor: pointer;
+    }
+
+    .synth-card {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--moov-bd); border-radius: var(--radius); padding: 14px; margin-bottom: 13px;
+    }
+    .synth-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+    .synth-phone { font-size: 18px; font-weight: 900; color: #fff; }
+    .synth-badge {
+      background: var(--cash-bg); border: 1px solid var(--cash-bd); color: #34d399;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .synth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .synth-tile { background: rgba(11, 17, 32, 0.72); border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 11px; }
+    .synth-tile.clickable { cursor: pointer; border-color: var(--moov-bd); background: rgba(56, 189, 248, 0.12); }
+    .synth-tile-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .synth-tile-val { font-size: 16px; font-weight: 900; margin-top: 2px; color: #fff; }
+    .synth-tile-hint { font-size: 10.5px; color: #7dd3fc; font-weight: 700; margin-top: 3px; }
+    .synth-details { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--moov-bd); }
+
+    /* Badges & Items */
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .badge-mtn { background: var(--mtn-bg); color: var(--mtn); border: 1px solid var(--mtn-bd); }
+    .badge-moov { background: var(--moov-bg); color: var(--moov); border: 1px solid var(--moov-bd); }
+    .badge-celtiis { background: var(--celtiis-bg); color: var(--celtiis); border: 1px solid var(--celtiis-bd); }
+    .badge-cash { background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd); }
+    .badge-demo { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.55); }
+    .badge-rel { background: var(--amber-bg); color: #fbbf24; border: 1px solid var(--amber-bd); }
+    .badge-ok { background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd); }
+
+    .op-item {
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px 12px; margin-bottom: 9px;
+    }
+    .op-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+    .op-phone-link {
+      background: none; border: none; padding: 0; color: #7dd3fc; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-decoration: underline; text-decoration-color: rgba(125, 211, 252, 0.4);
+    }
+    .op-meta { font-size: 11.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+    .op-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.9); flex-wrap: wrap;
+    }
+
+    /* Progress & Calc */
+    .progress-track { width: 100%; height: 11px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-strong); margin: 8px 0 6px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+
+    .calc-screen { background: #070c18; border: 1px solid var(--border-strong); border-radius: 12px; padding: 12px 14px; text-align: right; margin-bottom: 10px; }
+    .calc-expr { font-size: 12px; color: var(--text-muted); min-height: 17px; word-break: break-all; }
+    .calc-val { font-size: 26px; font-weight: 900; color: #fff; word-break: break-all; }
+    .calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .calc-key {
+      border: 1px solid var(--border-strong); background: var(--bg-elevated); color: #fff;
+      border-radius: 12px; padding: 14px 6px; font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .calc-key:active { transform: scale(0.95); }
+    .calc-key.op { background: var(--moov-bg); color: #7dd3fc; border-color: var(--moov-bd); }
+    .calc-key.eq { background: linear-gradient(135deg, #0284c7, #10b981); border: none; color: #fff; }
+    .calc-key.clr { background: var(--exp-bg); color: #fda4af; border-color: var(--exp-bd); }
+
+    /* Grids table */
+    .grid-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .grid-table th, .grid-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left; }
+    .grid-table th { color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; }
+    .grid-num-input {
+      width: 74px; background: var(--bg-input); border: 1px solid var(--border-strong);
+      color: #fff; border-radius: 8px; padding: 6px; font-size: 12.5px; font-weight: 700; text-align: right;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-btn {
+      background: transparent; border: none; color: var(--text-muted); border-radius: 12px;
+      padding: 7px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { background: var(--moov-bg); color: var(--moov); }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.8);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 420px; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 18px; padding: 16px;
+    }
+    .toast {
+      position: fixed; top: calc(66px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+      z-index: 90; background: #0f172a; color: #fff; border: 1px solid var(--moov);
+      border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); white-space: nowrap; max-width: 92vw;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .text-green { color: #34d399; }
+    .text-red { color: #fb7185; }
+    .text-orange { color: #fbbf24; }
+    .text-muted { color: var(--text-muted); }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">CP</div>
+        <div>
+          <div class="brand-title">Cahier de Point — Bénin</div>
+          <div class="brand-sub">MTN · Moov · Celtiis · Espèces</div>
+        </div>
+      </div>
+      <span class="offline-pill">Hors-ligne v5</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== BANDEAUX PERMANENTS (SAISIE & CAHIER UNIQUEMENT) ==================== -->
+    <div id="topBannersWrap">
+      <!-- A. SOLDES DISPONIBLES -->
+      <section class="balances-banner" aria-label="Soldes disponibles">
+        <div class="bal-top">
+          <div>
+            <span class="label-xs" style="margin-bottom:3px;">Total Général Disponible</span>
+            <div id="heroGrandTotal" class="bal-total-val">0 FCFA</div>
+          </div>
+          <button type="button" class="btn-adjust" id="openBalanceModalBtn">⚙ Ajuster / Approv.</button>
+        </div>
+
+        <div class="sub-bal-grid">
+          <div class="sub-bal-card">
+            <div class="sub-bal-lbl">Total 3 Réseaux</div>
+            <div id="heroNetsTotal" class="sub-bal-val">0 FCFA</div>
+          </div>
+          <div class="sub-bal-card cash">
+            <div class="sub-bal-lbl">💵 Solde Espèces Disponible</div>
+            <div id="heroBalCASH" class="sub-bal-val">0 FCFA</div>
+          </div>
+        </div>
+
+        <div class="net-bal-grid">
+          <div class="net-bal-card mtn">
+            <div class="net-bal-name">MTN</div>
+            <div id="heroBalMTN" class="net-bal-amount">0 F</div>
+          </div>
+          <div class="net-bal-card moov">
+            <div class="net-bal-name">Moov</div>
+            <div id="heroBalMOOV" class="net-bal-amount">0 F</div>
+          </div>
+          <div class="net-bal-card celtiis">
+            <div class="net-bal-name">Celtiis</div>
+            <div id="heroBalCELTIIS" class="net-bal-amount">0 F</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. DÉPENSES PERSONNELLES (SOLDES & DÉTAILS) -->
+      <section class="exp-banner" aria-label="Dépenses personnelles">
+        <div class="exp-header" id="toggleExpBannerBtn">
+          <div>
+            <span class="label-xs" style="color:#fda4af; margin-bottom:2px;">Dépenses Personnelles (Soldes &amp; Détails)</span>
+            <div id="heroExpTotal" class="exp-total-val">0 FCFA <span style="font-size:12px; font-weight:700; color:var(--text-muted);">(0)</span></div>
+          </div>
+          <span id="expTogglePill" class="exp-toggle-pill">Voir détails ▾</span>
+        </div>
+
+        <div class="exp-mini-grid">
+          <div class="exp-mini-card" data-exp-filter="CASH">
+            <div class="exp-mini-lbl">💵 Espèces</div>
+            <div id="expSumCASH" class="exp-mini-val">0 F</div>
+            <div id="expCntCASH" class="exp-mini-cnt">0 dép.</div>
+          </div>
+          <div class="exp-mini-card" data-exp-filter="MTN">
+            <div class="exp-mini-lbl" style="color:var(--mtn);">MTN</div>
+            <div id="expSumMTN" class="exp-mini-val">0 F</div>
+            <div id="expCntMTN" class="exp-mini-cnt">0 dép.</div>
+          </div>
+          <div class="exp-mini-card" data-exp-filter="MOOV">
+            <div class="exp-mini-lbl" style="color:var(--moov);">Moov</div>
+            <div id="expSumMOOV" class="exp-mini-val">0 F</div>
+            <div id="expCntMOOV" class="exp-mini-cnt">0 dép.</div>
+          </div>
+          <div class="exp-mini-card" data-exp-filter="CELTIIS">
+            <div class="exp-mini-lbl" style="color:var(--celtiis);">Celtiis</div>
+            <div id="expSumCELTIIS" class="exp-mini-val">0 F</div>
+            <div id="expCntCELTIIS" class="exp-mini-cnt">0 dép.</div>
+          </div>
+        </div>
+
+        <div id="expDetailsPanel" class="exp-details-panel hidden">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <span class="label-xs" style="color:#fda4af; margin:0;">Détail des dépenses personnelles</span>
+            <button type="button" class="btn-sm btn-exp" id="quickAddExpBtn">+ Enregistrer une dépense</button>
+          </div>
+          <div class="quick-chips" id="expPanelFilterChips" style="margin-top:0; margin-bottom:10px;">
+            <button type="button" class="chip-btn active-chip" data-ef="ALL">Tout</button>
+            <button type="button" class="chip-btn" data-ef="CASH">Espèces</button>
+            <button type="button" class="chip-btn" data-ef="MTN">MTN</button>
+            <button type="button" class="chip-btn" data-ef="MOOV">Moov</button>
+            <button type="button" class="chip-btn" data-ef="CELTIIS">Celtiis</button>
+          </div>
+          <div id="expDetailsList"></div>
+        </div>
+      </section>
+
+      <!-- C. URGENCES OPÉRATEURS -->
+      <section class="emergency-banner" aria-label="Urgences opérateurs">
+        <span class="label-xs" style="margin-bottom:7px;">Urgences Opérateurs (Appel Direct)</span>
+        <div class="emergency-grid">
+          <a href="tel:175" class="emergency-btn mtn">📞 MTN · 175</a>
+          <a href="tel:1919" class="emergency-btn moov">📞 Moov · 1919</a>
+          <a href="tel:7373" class="emergency-btn celtiis">📞 Celtiis · 7373</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ONGLET 1 : SAISIE ==================== -->
+    <section id="tab-saisie" class="tab-panel">
+      <div class="mode-switch">
+        <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk">📱 Opération Kiosque</button>
+        <button type="button" id="modeExpBtn" class="mode-btn">💸 Dépense Personnelle</button>
+      </div>
+
+      <!-- MODE A : OPÉRATION KIOSQUE -->
+      <div id="saisieKioskWrap">
+        <div id="emptyDemoShortcut" class="card hidden" style="border-style:dashed; border-color:rgba(139,92,246,0.55); background:rgba(139,92,246,0.08);">
+          <div class="flex-between">
+            <div>
+              <div style="font-weight:800; color:#ddd6fe;">Journal vide — Tester l'affichage ?</div>
+              <div style="font-size:12px; color:var(--text-muted);">Charge 8 opérations + 3 dépenses d'exemple.</div>
+            </div>
+            <button type="button" class="btn-sm btn-purple" id="quickLoadDemoBtn">+ Exemples</button>
+          </div>
+        </div>
+
+        <form id="opForm" class="card">
+          <div class="grid-2 form-group">
+            <div>
+              <label class="label-xs" for="opDate">Date</label>
+              <input type="date" id="opDate" class="input-ctrl" required />
+            </div>
+            <div>
+              <label class="label-xs" for="opTime">Heure</label>
+              <input type="time" id="opTime" class="input-ctrl" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="label-xs">Réseau</span>
+            <div class="grid-3" id="netSelector">
+              <button type="button" class="net-pill mtn active" data-net="MTN">MTN</button>
+              <button type="button" class="net-pill moov" data-net="MOOV">Moov</button>
+              <button type="button" class="net-pill celtiis" data-net="CELTIIS">Celtiis</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="label-xs">Type d'opération (6 types)</span>
+            <div class="op-grid" id="typeSelector">
+              <button type="button" class="op-pill active" data-type="depot">Dépôt</button>
+              <button type="button" class="op-pill" data-type="retrait">Retrait</button>
+              <button type="button" class="op-pill" data-type="credit">Crédit simple</button>
+              <button type="button" class="op-pill" data-type="forfait_appel">Forfait Appel</button>
+              <button type="button" class="op-pill" data-type="forfait_internet">Forfait Internet</button>
+              <button type="button" class="op-pill" data-type="forfait_mix">Forfait Appel + Internet</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label-xs" for="opPhone">Numéro de téléphone client (Bénin 10 chiffres)</label>
+            <input type="tel" id="opPhone" class="input-ctrl" placeholder="Ex: 01 97 45 12 80" autocomplete="off" required />
+          </div>
+
+          <div class="form-group">
+            <label class="label-xs" for="opAmount">Montant (FCFA)</label>
+            <input type="number" id="opAmount" class="input-ctrl" placeholder="Ex: 10000" min="50" step="50" inputmode="numeric" required />
+            <div class="quick-chips" id="quickAmounts">
+              <button type="button" class="chip-btn" data-amt="1000">1 000</button>
+              <button type="button" class="chip-btn" data-amt="2000">2 000</button>
+              <button type="button" class="chip-btn" data-amt="5000">5 000</button>
+              <button type="button" class="chip-btn" data-amt="10000">10 000</button>
+              <button type="button" class="chip-btn" data-amt="25000">25 000</button>
+              <button type="button" class="chip-btn" data-amt="50000">50 000</button>
+            </div>
+          </div>
+
+          <div class="live-box">
+            <div class="live-grid-2" style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+              <div>
+                <div class="live-lbl">Frais client</div>
+                <div id="liveFee" class="live-val">0 F</div>
+              </div>
+              <div>
+                <div class="live-lbl">Commission PDV</div>
+                <div id="liveComm" class="live-val text-green">+0 F</div>
+              </div>
+            </div>
+            <div class="live-grid-2">
+              <div>
+                <div class="live-lbl" id="liveNetLbl">Impact Solde MTN</div>
+                <div id="liveNetImpact" class="live-val text-red">-0 F</div>
+              </div>
+              <div>
+                <div class="live-lbl">Impact Espèces Dispo.</div>
+                <div id="liveCashImpact" class="live-val text-green">+0 F</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="opWarnBox" class="warn-box hidden"></div>
+
+          <div class="reliquat-box">
+            <label class="switch-row">
+              <span style="font-weight:700; color:#fde68a;">Reliquat à remettre au client</span>
+              <input type="checkbox" id="hasReliquat" />
+            </label>
+            <div id="reliquatFields" class="hidden" style="margin-top:10px;">
+              <div class="grid-2">
+                <div>
+                  <label class="label-xs" for="reliquatAmount">Reliquat dû (FCFA)</label>
+                  <input type="number" id="reliquatAmount" class="input-ctrl" placeholder="Ex: 500" min="0" inputmode="numeric" />
+                </div>
+                <div>
+                  <label class="label-xs" for="clientGiven">Somme remise (aide)</label>
+                  <input type="number" id="clientGiven" class="input-ctrl" placeholder="Ex: 10000" min="0" inputmode="numeric" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Enregistrer l'opération</button>
+        </form>
+      </div>
+
+      <!-- MODE B : DÉPENSE PERSONNELLE -->
+      <div id="saisieExpWrap" class="hidden">
+        <form id="expForm" class="card" style="border-color:var(--exp-bd);">
+          <div class="form-group">
+            <span class="label-xs" style="color:#fda4af;">Catégorie de sortie de dépense</span>
+            <div class="grid-2">
+              <button type="button" id="expCatCashBtn" class="net-pill cash active">💵 Espèces disponible</button>
+              <button type="button" id="expCatNetBtn" class="net-pill moov">📱 Réseau Mobile Money</button>
+            </div>
+          </div>
+
+          <div id="expNetWrap" class="form-group hidden">
+            <span class="label-xs">Réseau concerné</span>
+            <div class="grid-3" id="expNetSelector">
+              <button type="button" class="net-pill mtn active" data-enet="MTN">MTN</button>
+              <button type="button" class="net-pill moov" data-enet="MOOV">Moov</button>
+              <button type="button" class="net-pill celtiis" data-enet="CELTIIS">Celtiis</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label-xs" for="expNature">Nature de la dépense</label>
+            <input type="text" id="expNature" class="input-ctrl" placeholder="Ex: Repas, Carburant, Famille..." required />
+            <div class="quick-chips" id="expNatureChips">
+              <button type="button" class="chip-btn" data-nat="Repas">Repas</button>
+              <button type="button" class="chip-btn" data-nat="Carburant">Carburant</button>
+              <button type="button" class="chip-btn" data-nat="Transport">Transport</button>
+              <button type="button" class="chip-btn" data-nat="Famille">Famille</button>
+              <button type="button" class="chip-btn" data-nat="Répétiteur">Répétiteur</button>
+              <button type="button" class="chip-btn" data-nat="Facture">Facture</button>
+              <button type="button" class="chip-btn" data-nat="Achat divers">Achat divers</button>
+              <button type="button" class="chip-btn" data-nat="Loyer">Loyer</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label-xs" for="expAmount">Montant de la dépense (FCFA)</label>
+            <input type="number" id="expAmount" class="input-ctrl" placeholder="Ex: 2000" min="50" inputmode="numeric" required />
+            <div class="quick-chips" id="expQuickAmounts">
+              <button type="button" class="chip-btn" data-eamt="500">500</button>
+              <button type="button" class="chip-btn" data-eamt="1000">1 000</button>
+              <button type="button" class="chip-btn" data-eamt="2000">2 000</button>
+              <button type="button" class="chip-btn" data-eamt="5000">5 000</button>
+              <button type="button" class="chip-btn" data-eamt="10000">10 000</button>
+              <button type="button" class="chip-btn" data-eamt="20000">20 000</button>
+            </div>
+          </div>
+
+          <div class="grid-2 form-group">
+            <div>
+              <label class="label-xs" for="expDate">Date</label>
+              <input type="date" id="expDate" class="input-ctrl" required />
+            </div>
+            <div>
+              <label class="label-xs" for="expTime">Heure</label>
+              <input type="time" id="expTime" class="input-ctrl" required />
+            </div>
+          </div>
+
+          <div class="live-box" style="border-color:var(--exp-bd);">
+            <div class="live-grid-2">
+              <div>
+                <div class="live-lbl" id="expSourceCurrLbl">Solde actuel (Espèces)</div>
+                <div id="expSourceCurrVal" class="live-val">0 F</div>
+              </div>
+              <div>
+                <div class="live-lbl">Nouveau solde après sortie</div>
+                <div id="expSourceNewVal" class="live-val text-red">0 F</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="expWarnBox" class="warn-box hidden"></div>
+
+          <button type="submit" class="btn-primary exp-submit">Enregistrer la dépense personnelle</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 2 : CAHIER ==================== -->
+    <section id="tab-cahier" class="tab-panel hidden">
+      <!-- Recherche rapide par numéro -->
+      <div class="card">
+        <span class="label-xs" style="color:var(--moov);">Recherche rapide par numéro de téléphone</span>
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="tel" id="phoneSearchInput" class="search-input" placeholder="Ex: 01 97 45 12 80 ou 97451280" autocomplete="off" />
+          <button type="button" id="clearSearchBtn" class="search-clear hidden">&times;</button>
+        </div>
+        <div id="searchStatusMsg" style="font-size:11.5px; color:var(--text-muted); margin-top:7px;">
+          Tolère espaces, tirets et préfixes +229 / 01 (toutes dates).
+        </div>
+      </div>
+
+      <!-- Synthèse du numéro recherché -->
+      <div id="phoneSynthCard" class="synth-card hidden">
+        <div class="synth-head">
+          <div>
+            <span class="label-xs" style="color:var(--moov); margin-bottom:2px;">Synthèse du numéro recherché</span>
+            <div id="synthPhoneTitle" class="synth-phone">—</div>
+          </div>
+          <button type="button" id="synthCountBadge" class="synth-badge">0 résultat(s) ▾</button>
+        </div>
+        <div class="synth-grid">
+          <div id="synthOpsTile" class="synth-tile clickable" role="button" tabindex="0">
+            <div class="synth-tile-lbl">Opérations trouvées</div>
+            <div id="synthOpsCount" class="synth-tile-val">0</div>
+            <div id="synthOpsHint" class="synth-tile-hint">Cliquer pour détails ▾</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Volume total</div>
+            <div id="synthVolume" class="synth-tile-val">0 FCFA</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Commissions générées</div>
+            <div id="synthComm" class="synth-tile-val text-green">+0 FCFA</div>
+          </div>
+          <div class="synth-tile">
+            <div class="synth-tile-lbl">Reliquat en attente</div>
+            <div id="synthReliquat" class="synth-tile-val text-orange">0 FCFA</div>
+          </div>
+        </div>
+        <div id="phoneDetailsPanel" class="synth-details hidden">
+          <span class="label-xs" style="color:var(--moov); margin-bottom:8px;">Détail des opérations du numéro</span>
+          <div id="phoneDetailsList"></div>
+        </div>
+      </div>
+
+      <!-- Alerte Reliquats -->
+      <div id="reliquatAlertBanner" class="card hidden" style="background:var(--amber-bg); border-color:var(--amber-bd);">
+        <div class="flex-between">
+          <div>
+            <div style="font-weight:800; color:#fbbf24;">Reliquats clients en attente</div>
+            <div id="reliquatAlertText" style="font-size:12.5px; color:#fde68a;">0 FCFA à remettre</div>
+          </div>
+          <button type="button" id="filterReliquatBtn" class="btn-sm" style="border-color:var(--amber-bd); color:#fbbf24;">Filtrer</button>
+        </div>
+      </div>
+
+      <!-- Sélecteur de vue Cahier -->
+      <div class="mode-switch">
+        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk">Journal Opérations</button>
+        <button type="button" id="cahierViewExpBtn" class="mode-btn">Journal Dépenses</button>
+      </div>
+
+      <!-- Filtres & Exports -->
+      <div class="card">
+        <div class="grid-2" style="margin-bottom:8px;">
+          <select id="filterPeriod" class="select-ctrl" style="padding:8px; font-size:12.5px;">
+            <option value="today">Aujourd'hui</option>
+            <option value="7days">7 derniers jours</option>
+            <option value="all" selected>Toutes dates</option>
+          </select>
+          <select id="filterSource" class="select-ctrl" style="padding:8px; font-size:12.5px;">
+            <option value="ALL">Toutes sources / réseaux</option>
+            <option value="CASH">💵 Espèces (Dépenses)</option>
+            <option value="MTN">MTN</option>
+            <option value="MOOV">Moov</option>
+            <option value="CELTIIS">Celtiis</option>
+          </select>
+        </div>
+        <div class="flex-wrap">
+          <button type="button" id="whatsappBtn" class="btn-sm btn-green" style="flex:1;">Copier bilan WhatsApp</button>
+          <button type="button" id="exportCsvBtn" class="btn-sm" style="flex:1;">Exporter CSV (Excel)</button>
+        </div>
+      </div>
+
+      <!-- Liste du Journal -->
+      <div id="cahierListContainer"></div>
+
+      <!-- Mode Exemple / Démo -->
+      <div class="card" style="background:rgba(139,92,246,0.09); border-color:rgba(139,92,246,0.38);">
+        <div style="font-weight:800; color:#ddd6fe; margin-bottom:3px;">Mode Exemple / Démo</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          Injecte 8 opérations réalistes (dont 3 sur <strong>01 97 45 12 80</strong>) + 3 dépenses personnelles (Espèces, MTN, Moov). Effaçable sans toucher à vos vraies saisies.
+        </div>
+        <div class="flex-wrap">
+          <button type="button" id="addDemoBtn" class="btn-sm btn-purple">+ Ajouter exemples</button>
+          <button type="button" id="clearDemoBtn" class="btn-sm btn-danger">Effacer les exemples</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 3 : CALCULATRICE (SANS SOLDES NI URGENCES) ==================== -->
+    <section id="tab-calc" class="tab-panel hidden">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <span class="label-xs" style="margin:0; color:var(--moov);">Bilan Intelligent des Commissions</span>
+          <select id="statsPeriod" class="select-ctrl" style="width:auto; padding:6px 10px; font-size:12px;">
+            <option value="today">Aujourd'hui</option>
+            <option value="week" selected>Cette semaine</option>
+            <option value="month">Ce mois</option>
+            <option value="all">Tout</option>
+          </select>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="synth-tile" style="text-align:center;">
+            <div class="synth-tile-lbl">Opérations</div>
+            <div id="statTotalOps" class="synth-tile-val" style="font-size:16px;">0</div>
+          </div>
+          <div class="synth-tile" style="text-align:center;">
+            <div class="synth-tile-lbl">Volume</div>
+            <div id="statTotalVol" class="synth-tile-val" style="font-size:14px;">0 F</div>
+          </div>
+          <div class="synth-tile" style="text-align:center;">
+            <div class="synth-tile-lbl">Commissions</div>
+            <div id="statTotalComm" class="synth-tile-val text-green" style="font-size:15px;">+0 F</div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-input); border:1px solid var(--border-strong); border-radius:12px; padding:11px;">
+          <div class="flex-between">
+            <span style="font-size:12px; font-weight:800; color:#e0f2fe;">Objectif Bouclier : 4 000 FCFA / semaine</span>
+            <span id="shieldPct" style="font-size:12px; font-weight:900; color:#34d399;">0%</span>
+          </div>
+          <div class="progress-track"><div id="shieldBar" class="progress-fill" style="width:0%;"></div></div>
+          <div id="shieldMsg" style="font-size:11.5px; color:var(--text-muted);">0 F / 4 000 F cette semaine</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label-xs">Commissions par Réseau (MTN · Moov · Celtiis)</span>
+        <div id="statsByNet"></div>
+      </div>
+
+      <div class="card">
+        <span class="label-xs">Détail par Type d'Opération (6 types)</span>
+        <div id="statsByType"></div>
+      </div>
+
+      <div class="card">
+        <span class="label-xs" style="color:var(--moov);">Simulateur de Lot &amp; Calcul Frais/Commissions</span>
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="simNet">Réseau</label>
+            <select id="simNet" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+              <option value="MTN">MTN</option>
+              <option value="MOOV">Moov</option>
+              <option value="CELTIIS">Celtiis</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-xs" for="simType">Opération</label>
+            <select id="simType" class="select-ctrl" style="padding:9px; font-size:13.5px;">
+              <option value="depot">Dépôt</option>
+              <option value="retrait">Retrait</option>
+              <option value="credit">Crédit simple</option>
+              <option value="forfait_appel">Forfait Appel</option>
+              <option value="forfait_internet">Forfait Internet</option>
+              <option value="forfait_mix">Forfait Appel + Internet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="label-xs" for="simAmount">Montant simulé (FCFA)</label>
+          <input type="number" id="simAmount" class="input-ctrl" placeholder="Ex: 10000" min="50" inputmode="numeric" />
+        </div>
+        <div class="live-box">
+          <div class="live-grid-2">
+            <div><div class="live-lbl">Frais client</div><div id="simFee" class="live-val">0 F</div></div>
+            <div><div class="live-lbl">Commission PDV</div><div id="simComm" class="live-val text-green">+0 F</div></div>
+          </div>
+        </div>
+        <div class="flex-wrap">
+          <button type="button" id="addToLotBtn" class="btn-sm btn-primary" style="width:auto; flex:1; padding:10px;">+ Ajouter au lot</button>
+          <button type="button" id="clearLotBtn" class="btn-sm btn-danger">Vider</button>
+        </div>
+        <div id="lotContainer" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+          <div id="lotList"></div>
+          <div id="lotSummary" style="background:var(--bg-input); border-radius:10px; padding:10px; margin-top:8px; font-size:12.5px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label-xs">Calculatrice Tactile</span>
+        <div class="calc-screen">
+          <div id="calcExpr" class="calc-expr"></div>
+          <div id="calcDisplay" class="calc-val">0</div>
+        </div>
+        <div class="calc-pad" id="calcPad">
+          <button type="button" class="calc-key clr" data-k="C">C</button>
+          <button type="button" class="calc-key op" data-k="BS">⌫</button>
+          <button type="button" class="calc-key op" data-k="/">÷</button>
+          <button type="button" class="calc-key op" data-k="*">×</button>
+          <button type="button" class="calc-key" data-k="7">7</button>
+          <button type="button" class="calc-key" data-k="8">8</button>
+          <button type="button" class="calc-key" data-k="9">9</button>
+          <button type="button" class="calc-key op" data-k="-">−</button>
+          <button type="button" class="calc-key" data-k="4">4</button>
+          <button type="button" class="calc-key" data-k="5">5</button>
+          <button type="button" class="calc-key" data-k="6">6</button>
+          <button type="button" class="calc-key op" data-k="+">+</button>
+          <button type="button" class="calc-key" data-k="1">1</button>
+          <button type="button" class="calc-key" data-k="2">2</button>
+          <button type="button" class="calc-key" data-k="3">3</button>
+          <button type="button" class="calc-key eq" data-k="=" style="grid-row:span 2;">=</button>
+          <button type="button" class="calc-key" data-k="0">0</button>
+          <button type="button" class="calc-key" data-k="00">00</button>
+          <button type="button" class="calc-key" data-k=".">.</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 4 : GRILLES (SANS SOLDES NI URGENCES) ==================== -->
+    <section id="tab-grilles" class="tab-panel hidden">
+      <div class="card">
+        <span class="label-xs" style="color:var(--moov);">Grilles Tarifaires Officielles Bénin 2026</span>
+        <div class="grid-3" id="gridNetTabs" style="margin-bottom:12px;">
+          <button type="button" class="net-pill mtn active" data-gnet="MTN">MTN MoMo</button>
+          <button type="button" class="net-pill moov" data-gnet="MOOV">Moov Money</button>
+          <button type="button" class="net-pill celtiis" data-gnet="CELTIIS">Celtiis Cash</button>
+        </div>
+        <div id="gridEditorContainer"></div>
+        <div class="flex-wrap" style="margin-top:14px;">
+          <button type="button" id="saveGridsBtn" class="btn-sm btn-green" style="flex:1; padding:11px;">Enregistrer les grilles</button>
+          <button type="button" id="resetGridsBtn" class="btn-sm btn-danger" style="padding:11px;">Réinitialiser 2026</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRE DE NAVIGATION BASSE -->
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <button type="button" class="nav-btn active" data-tab="saisie">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Saisie</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cahier">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Cahier</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="calc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
+        <span>Calculatrice</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="grilles">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Grilles</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODALE AJUSTEMENT / APPROVISIONNEMENT SOLDES -->
+  <div id="balanceModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom:12px;">
+        <div style="font-size:16px; font-weight:800;">Ajuster / Approvisionner</div>
+        <button type="button" id="closeBalanceModalBtn" class="btn-sm" style="padding:5px 10px;">&times;</button>
+      </div>
+      <div class="form-group">
+        <label class="label-xs" for="balModalSource">Compte / Solde concerné</label>
+        <select id="balModalSource" class="select-ctrl">
+          <option value="CASH">💵 Espèces Disponible</option>
+          <option value="MTN">MTN MoMo</option>
+          <option value="MOOV">Moov Money</option>
+          <option value="CELTIIS">Celtiis Cash</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label-xs" for="balModalAction">Action</label>
+        <select id="balModalAction" class="select-ctrl">
+          <option value="add">+ Approvisionner (Ajouter)</option>
+          <option value="sub">- Retirer du solde (Soustraire)</option>
+          <option value="set">= Définir le solde exact actuel</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="label-xs" for="balModalAmount">Montant (FCFA)</label>
+        <input type="number" id="balModalAmount" class="input-ctrl" placeholder="Ex: 100000" min="0" inputmode="numeric" />
+      </div>
+      <button type="button" id="confirmBalanceBtn" class="btn-primary">Valider l'ajustement</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    const STORAGE_V5 = 'cahier_point_benin_v5';
+    const STORAGE_V4 = 'cahier_point_benin_v4';
+    const NETWORKS = ['MTN', 'MOOV', 'CELTIIS'];
+    const ALL_SOURCES = ['CASH', 'MTN', 'MOOV', 'CELTIIS'];
+    const OP_TYPES = [
+      { id: 'depot', label: 'Dépôt' },
+      { id: 'retrait', label: 'Retrait' },
+      { id: 'credit', label: 'Crédit simple' },
+      { id: 'forfait_appel', label: 'Forfait Appel' },
+      { id: 'forfait_internet', label: 'Forfait Internet' },
+      { id: 'forfait_mix', label: 'Forfait Appel + Internet' }
+    ];
+
+    function getDefaultGrids() {
+      const mtnRetrait = [
+        { min: 500, max: 5000, fee: 100, comm: 60 },
+        { min: 5001, max: 10000, fee: 200, comm: 110 },
+        { min: 10001, max: 20000, fee: 350, comm: 180 },
+        { min: 20001, max: 50000, fee: 700, comm: 350 },
+        { min: 50001, max: 100000, fee: 1000, comm: 500 },
+        { min: 100001, max: 200000, fee: 2000, comm: 900 },
+        { min: 200001, max: 500000, fee: 3500, comm: 1500 },
+        { min: 500001, max: 5000000, fee: 5000, comm: 2200 }
+      ];
+      const moovRetrait = [
+        { min: 500, max: 5000, fee: 100, comm: 60 },
+        { min: 5001, max: 10000, fee: 200, comm: 110 },
+        { min: 10001, max: 20000, fee: 300, comm: 165 },
+        { min: 20001, max: 50000, fee: 650, comm: 325 },
+        { min: 50001, max: 100000, fee: 1000, comm: 500 },
+        { min: 100001, max: 200000, fee: 1800, comm: 850 },
+        { min: 200001, max: 500000, fee: 3200, comm: 1400 },
+        { min: 500001, max: 5000000, fee: 4500, comm: 2000 }
+      ];
+      const celtiisRetrait = [
+        { min: 500, max: 5000, fee: 50, comm: 40 },
+        { min: 5001, max: 10000, fee: 150, comm: 90 },
+        { min: 10001, max: 20000, fee: 250, comm: 150 },
+        { min: 20001, max: 50000, fee: 500, comm: 280 },
+        { min: 50001, max: 100000, fee: 900, comm: 450 },
+        { min: 100001, max: 200000, fee: 1500, comm: 750 },
+        { min: 200001, max: 500000, fee: 2800, comm: 1300 },
+        { min: 500001, max: 5000000, fee: 4000, comm: 1800 }
+      ];
+      const stdDepot = [
+        { min: 500, max: 5000, comm: 35 },
+        { min: 5001, max: 10000, comm: 70 },
+        { min: 10001, max: 20000, comm: 120 },
+        { min: 20001, max: 50000, comm: 250 },
+        { min: 50001, max: 100000, comm: 400 },
+        { min: 100001, max: 200000, comm: 700 },
+        { min: 200001, max: 500000, comm: 1200 },
+        { min: 500001, max: 5000000, comm: 1800 }
+      ];
+      return {
+        MTN: { retrait: JSON.parse(JSON.stringify(mtnRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5, forfait_appel: 5, forfait_internet: 5, forfait_mix: 5 } },
+        MOOV: { retrait: JSON.parse(JSON.stringify(moovRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 5.5, forfait_appel: 5.5, forfait_internet: 5, forfait_mix: 5.5 } },
+        CELTIIS: { retrait: JSON.parse(JSON.stringify(celtiisRetrait)), depot: JSON.parse(JSON.stringify(stdDepot)), rates: { credit: 6, forfait_appel: 6, forfait_internet: 5.5, forfait_mix: 6 } }
+      };
+    }
+
+    let memoryFallback = null;
+    function normalizeState(s) {
+      const def = getDefaultGrids();
+      const rawBals = s.baseBalances || s.balances || {};
+      const baseBalances = {
+        CASH: Number(rawBals.CASH) || 0,
+        MTN: Number(rawBals.MTN) || 0,
+        MOOV: Number(rawBals.MOOV) || 0,
+        CELTIIS: Number(rawBals.CELTIIS) || 0
+      };
+      const ops = Array.isArray(s.ops) ? s.ops.filter(o => o && o.type !== 'transfert') : [];
+      const expenses = Array.isArray(s.expenses) ? s.expenses : [];
+      const grids = s.grids || def;
+      NETWORKS.forEach(n => {
+        if (!grids[n]) grids[n] = def[n];
+        if (!grids[n].rates) grids[n].rates = def[n].rates;
+        if (grids[n].rates.forfait_mix === undefined) grids[n].rates.forfait_mix = 5;
+      });
+      return { baseBalances, ops, expenses, grids };
+    }
+
+    function loadState() {
+      try {
+        const raw5 = window.localStorage.getItem(STORAGE_V5);
+        if (raw5) return normalizeState(JSON.parse(raw5));
+        const raw4 = window.localStorage.getItem(STORAGE_V4);
+        if (raw4) {
+          const migrated = normalizeState(JSON.parse(raw4));
+          window.localStorage.setItem(STORAGE_V5, JSON.stringify(migrated));
+          return migrated;
+        }
+      } catch (e) {
+        if (memoryFallback) return memoryFallback;
+      }
+      const initial = normalizeState({ baseBalances: { CASH: 100000, MTN: 150000, MOOV: 100000, CELTIIS: 75000 }, ops: [], expenses: [] });
+      memoryFallback = initial;
+      return initial;
+    }
+
+    function saveState() {
+      memoryFallback = state;
+      try { window.localStorage.setItem(STORAGE_V5, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentTab = 'saisie';
+    let saisieMode = 'kiosk';
+    let selectedNet = 'MTN';
+    let selectedType = 'depot';
+    let expCategory = 'CASH';
+    let expSelectedNet = 'MTN';
+    let expDetailsOpen = false;
+    let expDetailsFilter = 'ALL';
+    let cahierView = 'ops';
+    let phoneDetailsOpen = false;
+    let onlyReliquatFilter = false;
+    let selectedGridNet = 'MTN';
+    let simLot = [];
+    let calcExprStr = '';
+    let calcValStr = '0';
+
+    // Helpers
+    function fmt(n) {
+      const num = Math.round(Number(n) || 0);
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function cleanPhone(p) {
+      let d = String(p || '').replace(/\D/g, '');
+      if (d.startsWith('229')) d = d.slice(3);
+      if (d.length === 8) d = '01' + d;
+      return d;
+    }
+    function formatPhoneDisplay(p) {
+      const d = cleanPhone(p);
+      if (d.length === 10) return d.replace(/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5');
+      return p || '—';
+    }
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function nowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+    function formatDateFR(iso) {
+      if (!iso || iso.length < 10) return iso || '—';
+      const p = iso.split('-');
+      return `${p[2]}/${p[1]}/${p[0]}`;
+    }
+    function getOpLabel(id) {
+      const f = OP_TYPES.find(t => t.id === id);
+      return f ? f.label : id;
+    }
+    function getSourceLabel(src) {
+      return src === 'CASH' ? '💵 Espèces' : src;
+    }
+    function getSourceBadgeClass(src) {
+      return src === 'CASH' ? 'badge-cash' : 'badge-' + src.toLowerCase();
+    }
+
+    // Retrait: Réseau +M, Espèces -M | Dépôt/Crédit/Forfaits: Réseau -M, Espèces +M
+    function getNetSign(typeId) { return typeId === 'retrait' ? 1 : -1; }
+    function getCashSign(typeId) { return typeId === 'retrait' ? -1 : 1; }
+
+    function calcFeeAndComm(net, type, amount) {
+      const amt = Number(amount) || 0;
+      if (amt <= 0) return { fee: 0, comm: 0 };
+      const g = state.grids[net] || getDefaultGrids()[net];
+      if (type === 'retrait') {
+        const list = g.retrait || [];
+        const tier = list.find(t => amt >= t.min && amt <= t.max) || list[list.length - 1];
+        return { fee: tier ? Number(tier.fee) : 0, comm: tier ? Number(tier.comm) : 0 };
+      }
+      if (type === 'depot') {
+        const list = g.depot || [];
+        const tier = list.find(t => amt >= t.min && amt <= t.max) || list[list.length - 1];
+        return { fee: 0, comm: tier ? Number(tier.comm) : 0 };
+      }
+      const rate = Number((g.rates && g.rates[type]) || 5);
+      return { fee: 0, comm: Math.round((amt * rate) / 100) };
+    }
+
+    function computeBalances() {
+      const bals = {
+        CASH: Number(state.baseBalances.CASH) || 0,
+        MTN: Number(state.baseBalances.MTN) || 0,
+        MOOV: Number(state.baseBalances.MOOV) || 0,
+        CELTIIS: Number(state.baseBalances.CELTIIS) || 0
+      };
+      state.ops.forEach(op => {
+        const amt = Number(op.amount) || 0;
+        if (bals[op.net] !== undefined) bals[op.net] += getNetSign(op.type) * amt;
+        bals.CASH += getCashSign(op.type) * amt;
+      });
+      state.expenses.forEach(ex => {
+        const amt = Number(ex.amount) || 0;
+        if (bals[ex.source] !== undefined) bals[ex.source] -= amt;
+      });
+      return bals;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== RENDER TOP BANNERS ====================
+    function renderTopBanners() {
+      const bals = computeBalances();
+      const netsTotal = bals.MTN + bals.MOOV + bals.CELTIIS;
+      const grandTotal = netsTotal + bals.CASH;
+
+      document.getElementById('heroGrandTotal').textContent = `${fmt(grandTotal)} FCFA`;
+      document.getElementById('heroNetsTotal').textContent = `${fmt(netsTotal)} FCFA`;
+
+      const cashEl = document.getElementById('heroBalCASH');
+      cashEl.textContent = `${fmt(bals.CASH)} FCFA`;
+      cashEl.classList.toggle('neg', bals.CASH < 0);
+
+      NETWORKS.forEach(n => {
+        const el = document.getElementById('heroBal' + n);
+        el.textContent = `${fmt(bals[n])} F`;
+        el.classList.toggle('neg', bals[n] < 0);
+      });
+
+      // Personal Expenses Banner
+      const sums = { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 };
+      const cnts = { CASH: 0, MTN: 0, MOOV: 0, CELTIIS: 0 };
+      let totalExp = 0;
+      state.expenses.forEach(ex => {
+        const a = Number(ex.amount) || 0;
+        totalExp += a;
+        if (sums[ex.source] !== undefined) { sums[ex.source] += a; cnts[ex.source]++; }
+      });
+
+      document.getElementById('heroExpTotal').innerHTML = `${fmt(totalExp)} FCFA <span style="font-size:12px; font-weight:700; color:var(--text-muted);">(${state.expenses.length})</span>`;
+      document.getElementById('expTogglePill').textContent = expDetailsOpen ? 'Masquer ▴' : 'Voir détails ▾';
+
+      ALL_SOURCES.forEach(src => {
+        document.getElementById('expSum' + src).textContent = `${fmt(sums[src])} F`;
+        document.getElementById('expCnt' + src).textContent = `${cnts[src]} dép.`;
+      });
+
+      document.querySelectorAll('.exp-mini-card').forEach(c => {
+        c.classList.toggle('active', expDetailsOpen && expDetailsFilter === c.dataset.expFilter);
+      });
+
+      const panel = document.getElementById('expDetailsPanel');
+      panel.classList.toggle('hidden', !expDetailsOpen);
+      if (expDetailsOpen) renderExpDetailsList();
+    }
+
+    function renderExpenseItemHTML(ex) {
+      return `
+        <div class="op-item" style="border-color:rgba(244,63,94,0.28);">
+          <div class="op-item-top">
+            <div class="flex-wrap" style="gap:5px; align-items:center;">
+              <span class="badge ${getSourceBadgeClass(ex.source)}">${getSourceLabel(ex.source)}</span>
+              <strong style="font-size:13.5px;">${escapeHtml(ex.nature)}</strong>
+              ${ex.isDemo ? '<span class="badge badge-demo">EXEMPLE</span>' : ''}
+            </div>
+            <div class="text-red" style="font-size:15px; font-weight:900;">-${fmt(ex.amount)} F</div>
+          </div>
+          <div class="flex-between" style="font-size:12px; color:var(--text-muted);">
+            <span>${formatDateFR(ex.date)} · ${ex.time || '—'}</span>
+            <button type="button" class="btn-sm" style="padding:5px 9px; color:#fda4af; border-color:var(--exp-bd);" data-del-exp="${ex.id}">Supprimer</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExpDetailsList() {
+      document.querySelectorAll('#expPanelFilterChips .chip-btn').forEach(b => {
+        b.classList.toggle('active-chip', b.dataset.ef === expDetailsFilter);
+      });
+      const sorted = [...state.expenses].sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`));
+      const filtered = expDetailsFilter === 'ALL' ? sorted : sorted.filter(e => e.source === expDetailsFilter);
+      const container = document.getElementById('expDetailsList');
+      container.innerHTML = filtered.length
+        ? filtered.map(renderExpenseItemHTML).join('')
+        : '<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:10px 0;">Aucune dépense personnelle enregistrée pour ce filtre.</div>';
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      const showTop = (tab === 'saisie' || tab === 'cahier');
+      document.getElementById('topBannersWrap').classList.toggle('hidden', !showTop);
+
+      if (showTop) renderTopBanners();
+      if (tab === 'saisie') renderSaisie();
+      if (tab === 'cahier') renderCahier();
+      if (tab === 'calc') renderCalcTab();
+      if (tab === 'grilles') renderGridEditor();
+    }
+
+    function setSaisieMode(mode) {
+      saisieMode = mode;
+      document.getElementById('modeKioskBtn').className = 'mode-btn' + (mode === 'kiosk' ? ' active-kiosk' : '');
+      document.getElementById('modeExpBtn').className = 'mode-btn' + (mode === 'exp' ? ' active-exp' : '');
+      document.getElementById('saisieKioskWrap').classList.toggle('hidden', mode !== 'kiosk');
+      document.getElementById('saisieExpWrap').classList.toggle('hidden', mode !== 'exp');
+      if (mode === 'kiosk') updateKioskLive();
+      else updateExpLive();
+    }
+
+    // ==================== SAISIE LIVE PREVIEWS ====================
+    function renderSaisie() {
+      document.getElementById('emptyDemoShortcut').classList.toggle('hidden', state.ops.length > 0 || state.expenses.length > 0);
+      updateKioskLive();
+      updateExpLive();
+    }
+
+    function updateKioskLive() {
+      const amt = Number(document.getElementById('opAmount').value) || 0;
+      const { fee, comm } = calcFeeAndComm(selectedNet, selectedType, amt);
+      const netSign = getNetSign(selectedType);
+      const cashSign = getCashSign(selectedType);
+      const bals = computeBalances();
+
+      document.getElementById('liveFee').textContent = `${fmt(fee)} F`;
+      document.getElementById('liveComm').textContent = `+${fmt(comm)} F`;
+      document.getElementById('liveNetLbl').textContent = `Impact Solde ${selectedNet}`;
+
+      const netEl = document.getElementById('liveNetImpact');
+      netEl.textContent = `${netSign > 0 ? '+' : '-'}${fmt(amt)} F`;
+      netEl.className = 'live-val ' + (netSign > 0 ? 'text-green' : 'text-red');
+
+      const cashEl = document.getElementById('liveCashImpact');
+      cashEl.textContent = `${cashSign > 0 ? '+' : '-'}${fmt(amt)} F`;
+      cashEl.className = 'live-val ' + (cashSign > 0 ? 'text-green' : 'text-red');
+
+      const warnEl = document.getElementById('opWarnBox');
+      if (amt > 0 && selectedType === 'retrait' && amt > bals.CASH) {
+        warnEl.textContent = `⚠ Attention : Solde Espèces Disponible insuffisant (${fmt(bals.CASH)} F) pour payer ce retrait de ${fmt(amt)} F.`;
+        warnEl.classList.remove('hidden');
+      } else if (amt > 0 && selectedType !== 'retrait' && amt > bals[selectedNet]) {
+        warnEl.textContent = `⚠ Attention : Solde ${selectedNet} insuffisant (${fmt(bals[selectedNet])} F) pour cette opération de ${fmt(amt)} F.`;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
+      }
+    }
+
+    function updateExpLive() {
+      const src = expCategory === 'CASH' ? 'CASH' : expSelectedNet;
+      const amt = Number(document.getElementById('expAmount').value) || 0;
+      const bals = computeBalances();
+      const curr = bals[src] || 0;
+      const after = curr - amt;
+
+      document.getElementById('expSourceCurrLbl').textContent = `Solde actuel (${getSourceLabel(src)})`;
+      document.getElementById('expSourceCurrVal').textContent = `${fmt(curr)} F`;
+      const newEl = document.getElementById('expSourceNewVal');
+      newEl.textContent = `${fmt(after)} F`;
+      newEl.className = 'live-val ' + (after < 0 ? 'text-red' : 'text-green');
+
+      const warn = document.getElementById('expWarnBox');
+      if (amt > 0 && amt > curr) {
+        warn.textContent = `⚠ Attention : Cette dépense (${fmt(amt)} F) dépasse le solde disponible sur ${getSourceLabel(src)} (${fmt(curr)} F).`;
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    // ==================== CAHIER ====================
+    function matchPeriod(iso, period) {
+      const today = todayISO();
+      if (period === 'today') return iso === today;
+      if (period === '7days') {
+        const diff = (new Date(today) - new Date(iso)) / 86400000;
+        return diff <= 7 && diff >= -1;
+      }
+      return true;
+    }
+
+    function getFilteredOps() {
+      const qClean = cleanPhone(document.getElementById('phoneSearchInput').value.trim());
+      const period = document.getElementById('filterPeriod').value;
+      const src = document.getElementById('filterSource').value;
+      const sorted = [...state.ops].sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`));
+
+      if (qClean.length > 0) return sorted.filter(o => cleanPhone(o.phone).includes(qClean));
+
+      return sorted.filter(o => {
+        if (!matchPeriod(o.date, period)) return false;
+        if (src !== 'ALL' && src !== 'CASH' && o.net !== src) return false;
+        if (onlyReliquatFilter && !(o.reliquat > 0 && !o.reliquatRemis)) return false;
+        return true;
+      });
+    }
+
+    function renderOpCardHTML(op, compact) {
+      const netSign = getNetSign(op.type);
+      const cashSign = getCashSign(op.type);
+      const hasPending = op.reliquat > 0 && !op.reliquatRemis;
+      const hasPaid = op.reliquat > 0 && op.reliquatRemis;
+
+      return `
+        <div class="op-item">
+          <div class="op-item-top">
+            <div class="flex-wrap" style="gap:5px; align-items:center;">
+              <span class="badge badge-${op.net.toLowerCase()}">${op.net}</span>
+              <strong style="font-size:13px;">${getOpLabel(op.type)}</strong>
+              ${op.isDemo ? '<span class="badge badge-demo">EXEMPLE</span>' : ''}
+            </div>
+            <div style="font-size:15px; font-weight:900;">${fmt(op.amount)} F</div>
+          </div>
+          <div class="flex-between" style="font-size:12.5px;">
+            <button type="button" class="op-phone-link" data-search-phone="${formatPhoneDisplay(op.phone)}">${formatPhoneDisplay(op.phone)}</button>
+            <span class="text-muted" style="font-weight:600;">${formatDateFR(op.date)} · ${op.time || '—'}</span>
+          </div>
+          <div class="op-meta">
+            <span>Frais: <strong>${fmt(op.fee)} F</strong></span>
+            <span class="text-green">Comm: <strong>+${fmt(op.comm)} F</strong></span>
+            <span class="${netSign > 0 ? 'text-green' : 'text-red'}">${op.net}: <strong>${netSign > 0 ? '+' : '-'}${fmt(op.amount)} F</strong></span>
+            <span class="${cashSign > 0 ? 'text-green' : 'text-red'}">Espèces: <strong>${cashSign > 0 ? '+' : '-'}${fmt(op.amount)} F</strong></span>
+          </div>
+          <div class="op-actions">
+            <div>
+              ${hasPending ? `<span class="badge badge-rel">Reliquat dû : ${fmt(op.reliquat)} F</span>` : ''}
+              ${hasPaid ? `<span class="badge badge-ok">Reliquat remis ✓ (${fmt(op.reliquat)} F)</span>` : ''}
+            </div>
+            <div class="flex-wrap" style="gap:6px;">
+              ${hasPending ? `<button type="button" class="btn-sm btn-green" data-remis="${op.id}">Marquer remis ✓</button>` : ''}
+              ${!compact ? `<button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd);" data-del-op="${op.id}">Suppr.</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCahier() {
+      const qRaw = document.getElementById('phoneSearchInput').value.trim();
+      const qClean = cleanPhone(qRaw);
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', qRaw.length === 0);
+
+      const opsList = getFilteredOps();
+      const synthCard = document.getElementById('phoneSynthCard');
+      const statusMsg = document.getElementById('searchStatusMsg');
+
+      if (qClean.length > 0) {
+        statusMsg.textContent = `Recherche étendue à toutes les dates (${opsList.length} opération(s)).`;
+        synthCard.classList.remove('hidden');
+        const displayNum = opsList.length ? formatPhoneDisplay(opsList[0].phone) : formatPhoneDisplay(qRaw);
+        const vol = opsList.reduce((s, o) => s + Number(o.amount || 0), 0);
+        const comm = opsList.reduce((s, o) => s + Number(o.comm || 0), 0);
+        const rel = opsList.reduce((s, o) => s + (o.reliquat > 0 && !o.reliquatRemis ? Number(o.reliquat) : 0), 0);
+
+        document.getElementById('synthPhoneTitle').textContent = displayNum;
+        document.getElementById('synthCountBadge').textContent = `${opsList.length} résultat(s) ${phoneDetailsOpen ? '▴' : '▾'}`;
+        document.getElementById('synthOpsCount').textContent = opsList.length;
+        document.getElementById('synthOpsHint').textContent = phoneDetailsOpen ? 'Masquer détails ▴' : 'Cliquer pour détails ▾';
+        document.getElementById('synthVolume').textContent = `${fmt(vol)} FCFA`;
+        document.getElementById('synthComm').textContent = `+${fmt(comm)} FCFA`;
+        document.getElementById('synthReliquat').textContent = `${fmt(rel)} FCFA`;
+
+        const detPanel = document.getElementById('phoneDetailsPanel');
+        detPanel.classList.toggle('hidden', !phoneDetailsOpen);
+        if (phoneDetailsOpen) {
+          document.getElementById('phoneDetailsList').innerHTML = opsList.length
+            ? opsList.map(o => renderOpCardHTML(o, true)).join('')
+            : '<div class="text-muted" style="font-size:12px;">Aucune opération trouvée.</div>';
+        }
+      } else {
+        statusMsg.textContent = 'Tolère espaces, tirets et préfixes +229 / 01 (toutes dates).';
+        synthCard.classList.add('hidden');
+        phoneDetailsOpen = false;
+      }
+
+      // Reliquat alert
+      const pend = state.ops.filter(o => o.reliquat > 0 && !o.reliquatRemis);
+      const pendSum = pend.reduce((s, o) => s + Number(o.reliquat), 0);
+      const alertBanner = document.getElementById('reliquatAlertBanner');
+      if (pend.length > 0) {
+        alertBanner.classList.remove('hidden');
+        document.getElementById('reliquatAlertText').textContent = `${fmt(pendSum)} FCFA à remettre (${pend.length} client(s))`;
+        document.getElementById('filterReliquatBtn').textContent = onlyReliquatFilter ? 'Tout voir' : 'Filtrer';
+      } else {
+        alertBanner.classList.add('hidden');
+        onlyReliquatFilter = false;
+      }
+
+      document.getElementById('cahierViewOpsBtn').className = 'mode-btn' + (cahierView === 'ops' ? ' active-kiosk' : '');
+      document.getElementById('cahierViewExpBtn').className = 'mode-btn' + (cahierView === 'exp' ? ' active-exp' : '');
+
+      const container = document.getElementById('cahierListContainer');
+      if (cahierView === 'ops') {
+        container.innerHTML = opsList.length
+          ? opsList.map(o => renderOpCardHTML(o, false)).join('')
+          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune opération pour ces critères.</div>';
+      } else {
+        const period = document.getElementById('filterPeriod').value;
+        const src = document.getElementById('filterSource').value;
+        const expList = [...state.expenses]
+          .sort((a, b) => `${b.date}T${b.time||'00:00'}`.localeCompare(`${a.date}T${a.time||'00:00'}`))
+          .filter(e => matchPeriod(e.date, period) && (src === 'ALL' || e.source === src));
+        container.innerHTML = expList.length
+          ? expList.map(renderExpenseItemHTML).join('')
+          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune dépense personnelle pour ces critères.</div>';
+      }
+    }
+
+    // ==================== CALCULATRICE ====================
+    function isDateInWeek(iso) {
+      const now = new Date();
+      const day = now.getDay() || 7;
+      const mon = new Date(now);
+      mon.setHours(0, 0, 0, 0);
+      mon.setDate(now.getDate() - day + 1);
+      return new Date(iso + 'T12:00:00') >= mon;
+    }
+
+    function renderCalcTab() {
+      const period = document.getElementById('statsPeriod').value;
+      const today = todayISO();
+      const monthPrefix = today.slice(0, 7);
+      const ops = state.ops.filter(o => {
+        if (period === 'today') return o.date === today;
+        if (period === 'week') return isDateInWeek(o.date);
+        if (period === 'month') return (o.date || '').startsWith(monthPrefix);
+        return true;
+      });
+
+      const vol = ops.reduce((s, o) => s + Number(o.amount || 0), 0);
+      const comm = ops.reduce((s, o) => s + Number(o.comm || 0), 0);
+      document.getElementById('statTotalOps').textContent = ops.length;
+      document.getElementById('statTotalVol').textContent = `${fmt(vol)} F`;
+      document.getElementById('statTotalComm').textContent = `+${fmt(comm)} F`;
+
+      const weekComm = state.ops.filter(o => isDateInWeek(o.date)).reduce((s, o) => s + Number(o.comm || 0), 0);
+      const pct = Math.min(100, Math.round((weekComm / 4000) * 100));
+      document.getElementById('shieldPct').textContent = `${pct}%`;
+      document.getElementById('shieldBar').style.width = `${pct}%`;
+      const rem = 4000 - weekComm;
+      document.getElementById('shieldMsg').textContent = rem > 0
+        ? `${fmt(weekComm)} F / 4 000 F cette semaine (reste ${fmt(rem)} F)`
+        : `Objectif atteint ! ${fmt(weekComm)} F (+${fmt(Math.abs(rem))} F)`;
+
+      document.getElementById('statsByNet').innerHTML = NETWORKS.map(n => {
+        const sub = ops.filter(o => o.net === n);
+        const v = sub.reduce((s, o) => s + Number(o.amount || 0), 0);
+        const c = sub.reduce((s, o) => s + Number(o.comm || 0), 0);
+        return `
+          <div class="op-item" style="margin-bottom:8px;">
+            <div class="flex-between">
+              <span class="badge badge-${n.toLowerCase()}">${n}</span>
+              <span class="text-green" style="font-weight:900;">+${fmt(c)} FCFA</span>
+            </div>
+            <div class="flex-between text-muted" style="font-size:12px; margin-top:4px;">
+              <span>${sub.length} opération(s)</span><span>Volume : ${fmt(v)} F</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('statsByType').innerHTML = OP_TYPES.map(t => {
+        const sub = ops.filter(o => o.type === t.id);
+        const c = sub.reduce((s, o) => s + Number(o.comm || 0), 0);
+        return `<div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+          <span>${t.label} <span class="text-muted">(${sub.length})</span></span>
+          <strong class="text-green">+${fmt(c)} F</strong>
+        </div>`;
+      }).join('');
+
+      updateSimLive();
+      renderLot();
+    }
+
+    function updateSimLive() {
+      const { fee, comm } = calcFeeAndComm(document.getElementById('simNet').value, document.getElementById('simType').value, Number(document.getElementById('simAmount').value) || 0);
+      document.getElementById('simFee').textContent = `${fmt(fee)} F`;
+      document.getElementById('simComm').textContent = `+${fmt(comm)} F`;
+    }
+
+    function renderLot() {
+      const cont = document.getElementById('lotContainer');
+      if (!simLot.length) { cont.classList.add('hidden'); return; }
+      cont.classList.remove('hidden');
+      document.getElementById('lotList').innerHTML = simLot.map((it, idx) => `
+        <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+          <div><span class="badge badge-${it.net.toLowerCase()}">${it.net}</span> <strong>${getOpLabel(it.type)}</strong> · ${fmt(it.amount)} F</div>
+          <div style="display:flex; align-items:center; gap:7px;">
+            <span class="text-green" style="font-weight:800;">+${fmt(it.comm)} F</span>
+            <button type="button" class="btn-sm" style="padding:2px 7px;" data-lot-del="${idx}">&times;</button>
+          </div>
+        </div>`).join('');
+
+      const byNet = { MTN: 0, MOOV: 0, CELTIIS: 0 };
+      let totalV = 0, totalC = 0;
+      simLot.forEach(i => { byNet[i.net] += i.comm; totalV += i.amount; totalC += i.comm; });
+      document.getElementById('lotSummary').innerHTML = `
+        <div class="flex-between" style="margin-bottom:4px;"><span>MTN: <strong>+${fmt(byNet.MTN)} F</strong></span><span>Moov: <strong>+${fmt(byNet.MOOV)} F</strong></span><span>Celtiis: <strong>+${fmt(byNet.CELTIIS)} F</strong></span></div>
+        <div class="flex-between" style="font-weight:900; padding-top:6px; border-top:1px solid var(--border);">
+          <span>${simLot.length} op. · Vol. ${fmt(totalV)} F</span>
+          <span class="text-green">+${fmt(totalC)} FCFA</span>
+        </div>`;
+    }
+
+    // ==================== GRILLES ====================
+    function renderGridEditor() {
+      const g = state.grids[selectedGridNet];
+      document.getElementById('gridEditorContainer').innerHTML = `
+        <div style="margin-bottom:14px;">
+          <span class="label-xs">Retrait — Frais client &amp; Commission PDV (FCFA)</span>
+          <table class="grid-table">
+            <thead><tr><th>Tranche (FCFA)</th><th>Frais</th><th>Comm.</th></tr></thead>
+            <tbody>${g.retrait.map((r, i) => `
+              <tr>
+                <td>${fmt(r.min)} – ${r.max >= 5000000 ? '+' : fmt(r.max)}</td>
+                <td><input type="number" class="grid-num-input" data-gkind="retrait" data-idx="${i}" data-field="fee" value="${r.fee}" /></td>
+                <td><input type="number" class="grid-num-input" data-gkind="retrait" data-idx="${i}" data-field="comm" value="${r.comm}" /></td>
+              </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div style="margin-bottom:14px;">
+          <span class="label-xs">Dépôt — Commission PDV (FCFA)</span>
+          <table class="grid-table">
+            <thead><tr><th>Tranche (FCFA)</th><th>Comm. PDV</th></tr></thead>
+            <tbody>${g.depot.map((d, i) => `
+              <tr>
+                <td>${fmt(d.min)} – ${d.max >= 5000000 ? '+' : fmt(d.max)}</td>
+                <td><input type="number" class="grid-num-input" data-gkind="depot" data-idx="${i}" data-field="comm" value="${d.comm}" /></td>
+              </tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div>
+          <span class="label-xs">Crédits &amp; Forfaits — Taux Commission PDV (%)</span>
+          <div class="grid-2">
+            <div><label class="label-xs">Crédit simple (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="credit" value="${g.rates.credit}" /></div>
+            <div><label class="label-xs">Forfait Appel (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_appel" value="${g.rates.forfait_appel}" /></div>
+            <div><label class="label-xs">Forfait Internet (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_internet" value="${g.rates.forfait_internet}" /></div>
+            <div><label class="label-xs">Forfait Appel + Internet (%)</label><input type="number" step="0.1" class="input-ctrl" style="padding:8px;" data-grate="forfait_mix" value="${g.rates.forfait_mix}" /></div>
+          </div>
+        </div>`;
+    }
+
+    // ==================== DEMO DATA ====================
+    function addDemoData() {
+      const bals = computeBalances();
+      if (bals.CASH === 0 && bals.MTN === 0 && bals.MOOV === 0 && bals.CELTIIS === 0) {
+        state.baseBalances = { CASH: 100000, MTN: 150000, MOOV: 100000, CELTIIS: 75000 };
+      }
+      const today = todayISO();
+      const d1 = new Date(); d1.setDate(d1.getDate() - 1);
+      const yest = `${d1.getFullYear()}-${String(d1.getMonth()+1).padStart(2,'0')}-${String(d1.getDate()).padStart(2,'0')}`;
+      const d2 = new Date(); d2.setDate(d2.getDate() - 2);
+      const twoD = `${d2.getFullYear()}-${String(d2.getMonth()+1).padStart(2,'0')}-${String(d2.getDate()).padStart(2,'0')}`;
+
+      const opsSamples = [
+        { date: today, time: '14:35', net: 'MTN', type: 'retrait', phone: '01 97 45 12 80', amount: 25000, reliquat: 0 },
+        { date: yest, time: '10:15', net: 'MTN', type: 'forfait_mix', phone: '01 97 45 12 80', amount: 1000, reliquat: 0 },
+        { date: twoD, time: '16:50', net: 'MTN', type: 'depot', phone: '01 97 45 12 80', amount: 15000, reliquat: 500 },
+        { date: today, time: '11:20', net: 'MOOV', type: 'depot', phone: '01 95 22 14 09', amount: 10000, reliquat: 0 },
+        { date: today, time: '09:40', net: 'MOOV', type: 'forfait_internet', phone: '01 64 18 33 21', amount: 2000, reliquat: 0 },
+        { date: today, time: '12:05', net: 'CELTIIS', type: 'retrait', phone: '01 40 88 19 55', amount: 20000, reliquat: 0 },
+        { date: yest, time: '15:10', net: 'CELTIIS', type: 'credit', phone: '01 41 12 77 04', amount: 1000, reliquat: 0 },
+        { date: yest, time: '08:30', net: 'MTN', type: 'forfait_appel', phone: '01 96 55 40 12', amount: 1000, reliquat: 0 }
+      ];
+      opsSamples.forEach((s, i) => {
+        const { fee, comm } = calcFeeAndComm(s.net, s.type, s.amount);
+        state.ops.push({ id: 'demo_op_' + Date.now() + '_' + i, ...s, fee, comm, reliquatRemis: false, isDemo: true });
+      });
+
+      const expSamples = [
+        { date: today, time: '13:05', source: 'CASH', nature: 'Repas', amount: 1500 },
+        { date: today, time: '08:45', source: 'MTN', nature: 'Carburant', amount: 3000 },
+        { date: yest, time: '17:20', source: 'MOOV', nature: 'Famille', amount: 5000 }
+      ];
+      expSamples.forEach((e, i) => {
+        state.expenses.push({ id: 'demo_ex_' + Date.now() + '_' + i, ...e, isDemo: true });
+      });
+
+      saveState();
+      renderTopBanners();
+      renderSaisie();
+      if (currentTab === 'cahier') renderCahier();
+      showToast('8 opérations + 3 dépenses d\'exemple ajoutées !');
+    }
+
+    function clearDemoData() {
+      const before = state.ops.length + state.expenses.length;
+      state.ops = state.ops.filter(o => !o.isDemo);
+      state.expenses = state.expenses.filter(e => !e.isDemo);
+      const removed = before - (state.ops.length + state.expenses.length);
+      saveState();
+      renderTopBanners();
+      renderSaisie();
+      if (currentTab === 'cahier') renderCahier();
+      showToast(removed > 0 ? `${removed} élément(s) d'exemple effacé(s).` : 'Aucun exemple à effacer.');
+    }
+
+    // ==================== EXPORTS ====================
+    function copyWhatsApp() {
+      const ops = getFilteredOps();
+      const vol = ops.reduce((s, o) => s + Number(o.amount || 0), 0);
+      const comm = ops.reduce((s, o) => s + Number(o.comm || 0), 0);
+      const bals = computeBalances();
+      const totalExp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const text = [
+        `📊 *BILAN CAHIER DE POINT (${formatDateFR(todayISO())})*`,
+        `• Opérations : ${ops.length} | Vol: ${fmt(vol)} F`,
+        `• Commissions PDV : +${fmt(comm)} FCFA`,
+        `💰 *SOLDES DISPONIBLES*`,
+        `• Espèces Dispo : ${fmt(bals.CASH)} F`,
+        `• MTN : ${fmt(bals.MTN)} F | Moov : ${fmt(bals.MOOV)} F | Celtiis : ${fmt(bals.CELTIIS)} F`,
+        `• TOTAL GÉNÉRAL : ${fmt(bals.CASH + bals.MTN + bals.MOOV + bals.CELTIIS)} FCFA`,
+        `💸 *DÉPENSES PERSONNELLES* : -${fmt(totalExp)} FCFA (${state.expenses.length})`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Bilan WhatsApp copié !'); } catch (e) { showToast('Copie impossible.'); }
+      document.body.removeChild(ta);
+    }
+
+    function exportCSV() {
+      const ops = getFilteredOps();
+      const rows = [
+        ['Type_Ligne', 'Date', 'Heure', 'Source_Reseau', 'Operation_Nature', 'Numero', 'Montant', 'Frais', 'Commission', 'Reliquat']
+      ];
+      ops.forEach(o => rows.push(['OPERATION', o.date, o.time || '', o.net, getOpLabel(o.type), formatPhoneDisplay(o.phone), o.amount, o.fee, o.comm, o.reliquat || 0]));
+      state.expenses.forEach(e => rows.push(['DEPENSE', e.date, e.time || '', getSourceLabel(e.source), e.nature.replace(/;/g, ','), '', -e.amount, 0, 0, 0]));
+      const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `cahier_point_${todayISO()}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Export CSV téléchargé !');
+    }
+
+    // ==================== INIT & EVENTS ====================
+    function init() {
+      const t = todayISO(), tm = nowTimeStr();
+      document.getElementById('opDate').value = t;
+      document.getElementById('opTime').value = tm;
+      document.getElementById('expDate').value = t;
+      document.getElementById('expTime').value = tm;
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('modeKioskBtn').addEventListener('click', () => setSaisieMode('kiosk'));
+      document.getElementById('modeExpBtn').addEventListener('click', () => setSaisieMode('exp'));
+
+      // Expenses Banner interactions
+      document.getElementById('toggleExpBannerBtn').addEventListener('click', () => {
+        expDetailsOpen = !expDetailsOpen;
+        renderTopBanners();
+      });
+      document.querySelectorAll('.exp-mini-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const f = card.dataset.expFilter;
+          if (expDetailsOpen && expDetailsFilter === f) expDetailsOpen = false;
+          else { expDetailsOpen = true; expDetailsFilter = f; }
+          renderTopBanners();
+        });
+      });
+      document.querySelectorAll('#expPanelFilterChips .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          expDetailsFilter = btn.dataset.ef;
+          renderTopBanners();
+        });
+      });
+      document.getElementById('quickAddExpBtn').addEventListener('click', () => {
+        switchTab('saisie');
+        setSaisieMode('exp');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Delegated delete expense (works in top banner & in Cahier)
+      document.body.addEventListener('click', (e) => {
+        const delExp = e.target.closest('[data-del-exp]');
+        if (delExp) {
+          if (delExp.dataset.confirm === '1') {
+            state.expenses = state.expenses.filter(x => x.id !== delExp.dataset.delExp);
+            saveState();
+            renderTopBanners();
+            if (currentTab === 'cahier') renderCahier();
+            if (currentTab === 'saisie') updateExpLive();
+            showToast('Dépense supprimée et solde recrédité ✓');
+          } else {
+            delExp.dataset.confirm = '1';
+            delExp.textContent = 'Confirmer ?';
+            delExp.classList.add('btn-danger');
+            setTimeout(() => { if (delExp && delExp.parentNode) { delExp.dataset.confirm = '0'; delExp.textContent = 'Supprimer'; delExp.classList.remove('btn-danger'); } }, 3000);
+          }
+        }
+      });
+
+      // Kiosk Form selectors
+      document.querySelectorAll('#netSelector .net-pill').forEach(b => b.addEventListener('click', () => {
+        selectedNet = b.dataset.net;
+        document.querySelectorAll('#netSelector .net-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        updateKioskLive();
+      }));
+      document.querySelectorAll('#typeSelector .op-pill').forEach(b => b.addEventListener('click', () => {
+        selectedType = b.dataset.type;
+        document.querySelectorAll('#typeSelector .op-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        updateKioskLive();
+      }));
+      document.querySelectorAll('#quickAmounts .chip-btn').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('opAmount').value = b.dataset.amt;
+        updateKioskLive();
+      }));
+      document.getElementById('opAmount').addEventListener('input', updateKioskLive);
+      document.getElementById('hasReliquat').addEventListener('change', e => {
+        document.getElementById('reliquatFields').classList.toggle('hidden', !e.target.checked);
+      });
+      document.getElementById('clientGiven').addEventListener('input', () => {
+        const amt = Number(document.getElementById('opAmount').value) || 0;
+        const given = Number(document.getElementById('clientGiven').value) || 0;
+        if (given > 0 && amt > 0) document.getElementById('reliquatAmount').value = Math.max(0, given - amt);
+      });
+
+      document.getElementById('opForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const phone = document.getElementById('opPhone').value.trim();
+        const amount = Number(document.getElementById('opAmount').value) || 0;
+        if (!phone || amount <= 0) { showToast('Vérifiez le numéro et le montant.'); return; }
+        const { fee, comm } = calcFeeAndComm(selectedNet, selectedType, amount);
+        const reliquat = document.getElementById('hasReliquat').checked ? (Number(document.getElementById('reliquatAmount').value) || 0) : 0;
+
+        state.ops.push({
+          id: 'op_' + Date.now() + '_' + Math.floor(Math.random()*999),
+          date: document.getElementById('opDate').value || todayISO(),
+          time: document.getElementById('opTime').value || nowTimeStr(),
+          net: selectedNet, type: selectedType, phone, amount, fee, comm,
+          reliquat, reliquatRemis: false, isDemo: false
+        });
+        saveState();
+        renderTopBanners();
+        document.getElementById('opPhone').value = '';
+        document.getElementById('opAmount').value = '';
+        document.getElementById('hasReliquat').checked = false;
+        document.getElementById('reliquatFields').classList.add('hidden');
+        document.getElementById('reliquatAmount').value = '';
+        document.getElementById('clientGiven').value = '';
+        document.getElementById('opTime').value = nowTimeStr();
+        renderSaisie();
+        showToast(`Opération enregistrée (+${fmt(comm)} F comm.)`);
+      });
+
+      // Expense Form selectors
+      document.getElementById('expCatCashBtn').addEventListener('click', () => {
+        expCategory = 'CASH';
+        document.getElementById('expCatCashBtn').classList.add('active');
+        document.getElementById('expCatNetBtn').classList.remove('active');
+        document.getElementById('expNetWrap').classList.add('hidden');
+        updateExpLive();
+      });
+      document.getElementById('expCatNetBtn').addEventListener('click', () => {
+        expCategory = 'NET';
+        document.getElementById('expCatNetBtn').classList.add('active');
+        document.getElementById('expCatCashBtn').classList.remove('active');
+        document.getElementById('expNetWrap').classList.remove('hidden');
+        updateExpLive();
+      });
+      document.querySelectorAll('#expNetSelector .net-pill').forEach(b => b.addEventListener('click', () => {
+        expSelectedNet = b.dataset.enet;
+        document.querySelectorAll('#expNetSelector .net-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        updateExpLive();
+      }));
+      document.querySelectorAll('#expNatureChips .chip-btn').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('expNature').value = b.dataset.nat;
+      }));
+      document.querySelectorAll('#expQuickAmounts .chip-btn').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('expAmount').value = b.dataset.eamt;
+        updateExpLive();
+      }));
+      document.getElementById('expAmount').addEventListener('input', updateExpLive);
+
+      document.getElementById('expForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const nature = document.getElementById('expNature').value.trim();
+        const amount = Number(document.getElementById('expAmount').value) || 0;
+        if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return; }
+        const source = expCategory === 'CASH' ? 'CASH' : expSelectedNet;
+        state.expenses.push({
+          id: 'ex_' + Date.now() + '_' + Math.floor(Math.random()*999),
+          date: document.getElementById('expDate').value || todayISO(),
+          time: document.getElementById('expTime').value || nowTimeStr(),
+          source, nature, amount, isDemo: false
+        });
+        saveState();
+        renderTopBanners();
+        document.getElementById('expNature').value = '';
+        document.getElementById('expAmount').value = '';
+        document.getElementById('expTime').value = nowTimeStr();
+        updateExpLive();
+        showToast(`Dépense enregistrée (-${fmt(amount)} F sur ${getSourceLabel(source)})`);
+      });
+
+      // Balance Modal
+      document.getElementById('openBalanceModalBtn').addEventListener('click', () => {
+        document.getElementById('balModalAmount').value = '';
+        document.getElementById('balanceModal').classList.remove('hidden');
+      });
+      document.getElementById('closeBalanceModalBtn').addEventListener('click', () => {
+        document.getElementById('balanceModal').classList.add('hidden');
+      });
+      document.getElementById('confirmBalanceBtn').addEventListener('click', () => {
+        const src = document.getElementById('balModalSource').value;
+        const act = document.getElementById('balModalAction').value;
+        const amt = Number(document.getElementById('balModalAmount').value);
+        if (isNaN(amt) || amt < 0) { showToast('Montant invalide.'); return; }
+        if (act === 'add') state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) + amt;
+        else if (act === 'sub') state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) - amt;
+        else if (act === 'set') {
+          const curr = computeBalances()[src];
+          state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) + (amt - curr);
+        }
+        saveState();
+        renderTopBanners();
+        if (currentTab === 'saisie') { updateKioskLive(); updateExpLive(); }
+        document.getElementById('balanceModal').classList.add('hidden');
+        showToast(`Solde ${getSourceLabel(src)} mis à jour !`);
+      });
+
+      // Cahier interactions
+      document.getElementById('phoneSearchInput').addEventListener('input', renderCahier);
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        document.getElementById('phoneSearchInput').value = '';
+        phoneDetailsOpen = false;
+        renderCahier();
+      });
+      const togglePhoneDet = () => { phoneDetailsOpen = !phoneDetailsOpen; renderCahier(); };
+      document.getElementById('synthOpsTile').addEventListener('click', togglePhoneDet);
+      document.getElementById('synthCountBadge').addEventListener('click', togglePhoneDet);
+      document.getElementById('cahierViewOpsBtn').addEventListener('click', () => { cahierView = 'ops'; renderCahier(); });
+      document.getElementById('cahierViewExpBtn').addEventListener('click', () => { cahierView = 'exp'; renderCahier(); });
+      document.getElementById('filterPeriod').addEventListener('change', renderCahier);
+      document.getElementById('filterSource').addEventListener('change', renderCahier);
+      document.getElementById('filterReliquatBtn').addEventListener('click', () => {
+        onlyReliquatFilter = !onlyReliquatFilter;
+        cahierView = 'ops';
+        renderCahier();
+      });
+
+      document.getElementById('quickLoadDemoBtn').addEventListener('click', addDemoData);
+      document.getElementById('addDemoBtn').addEventListener('click', addDemoData);
+      document.getElementById('clearDemoBtn').addEventListener('click', clearDemoData);
+      document.getElementById('whatsappBtn').addEventListener('click', copyWhatsApp);
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+
+      document.getElementById('tab-cahier').addEventListener('click', e => {
+        const pBtn = e.target.closest('[data-search-phone]');
+        if (pBtn) {
+          document.getElementById('phoneSearchInput').value = pBtn.dataset.searchPhone;
+          phoneDetailsOpen = true;
+          renderCahier();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const remBtn = e.target.closest('[data-remis]');
+        if (remBtn) {
+          const op = state.ops.find(o => o.id === remBtn.dataset.remis);
+          if (op) { op.reliquatRemis = true; saveState(); renderCahier(); showToast('Reliquat marqué remis ✓'); }
+          return;
+        }
+        const delOp = e.target.closest('[data-del-op]');
+        if (delOp) {
+          if (delOp.dataset.confirm === '1') {
+            state.ops = state.ops.filter(o => o.id !== delOp.dataset.delOp);
+            saveState();
+            renderTopBanners();
+            renderCahier();
+            showToast('Opération supprimée (soldes recalculés).');
+          } else {
+            delOp.dataset.confirm = '1';
+            delOp.textContent = 'Confirmer ?';
+            delOp.classList.add('btn-danger');
+            setTimeout(() => { if (delOp && delOp.parentNode) { delOp.dataset.confirm = '0'; delOp.textContent = 'Suppr.'; delOp.classList.remove('btn-danger'); } }, 3000);
+          }
+        }
+      });
+
+      // Calculatrice
+      document.getElementById('statsPeriod').addEventListener('change', renderCalcTab);
+      document.getElementById('simNet').addEventListener('change', updateSimLive);
+      document.getElementById('simType').addEventListener('change', updateSimLive);
+      document.getElementById('simAmount').addEventListener('input', updateSimLive);
+      document.getElementById('addToLotBtn').addEventListener('click', () => {
+        const net = document.getElementById('simNet').value;
+        const type = document.getElementById('simType').value;
+        const amount = Number(document.getElementById('simAmount').value) || 0;
+        if (amount <= 0) { showToast('Saisissez un montant.'); return; }
+        const { fee, comm } = calcFeeAndComm(net, type, amount);
+        simLot.push({ net, type, amount, fee, comm });
+        renderLot();
+      });
+      document.getElementById('clearLotBtn').addEventListener('click', () => { simLot = []; renderLot(); });
+      document.getElementById('lotList').addEventListener('click', e => {
+        const b = e.target.closest('[data-lot-del]');
+        if (b) { simLot.splice(Number(b.dataset.lotDel), 1); renderLot(); }
+      });
+
+      document.getElementById('calcPad').addEventListener('click', e => {
+        const key = e.target.closest('.calc-key');
+        if (!key) return;
+        const k = key.dataset.k;
+        if (k === 'C') { calcExprStr = ''; calcValStr = '0'; }
+        else if (k === 'BS') { calcExprStr = calcExprStr.slice(0, -1); calcValStr = calcExprStr || '0'; }
+        else if (k === '=') {
+          try {
+            const safe = calcExprStr.replace(/[^0-9+\-*/.]/g, '');
+            if (safe) {
+              const res = Function('"use strict";return (' + safe + ')')();
+              calcValStr = Number.isFinite(res) ? String(Math.round(res * 100) / 100) : 'Erreur';
+              calcExprStr = calcValStr === 'Erreur' ? '' : calcValStr;
+            }
+          } catch (err) { calcValStr = 'Erreur'; calcExprStr = ''; }
+        } else { calcExprStr += k; calcValStr = calcExprStr; }
+        document.getElementById('calcExpr').textContent = calcExprStr;
+        document.getElementById('calcDisplay').textContent = calcValStr;
+      });
+
+      // Grilles
+      document.querySelectorAll('#gridNetTabs .net-pill').forEach(b => b.addEventListener('click', () => {
+        selectedGridNet = b.dataset.gnet;
+        document.querySelectorAll('#gridNetTabs .net-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderGridEditor();
+      }));
+      document.getElementById('saveGridsBtn').addEventListener('click', () => {
+        const g = state.grids[selectedGridNet];
+        document.querySelectorAll('#gridEditorContainer [data-gkind]').forEach(inp => {
+          g[inp.dataset.gkind][Number(inp.dataset.idx)][inp.dataset.field] = Number(inp.value) || 0;
+        });
+        document.querySelectorAll('#gridEditorContainer [data-grate]').forEach(inp => {
+          g.rates[inp.dataset.grate] = Number(inp.value) || 0;
+        });
+        saveState();
+        showToast(`Grille ${selectedGridNet} enregistrée !`);
+      });
+      document.getElementById('resetGridsBtn').addEventListener('click', () => {
+        state.grids = getDefaultGrids();
+        saveState();
+        renderGridEditor();
+        showToast('Tarifs officiels Bénin 2026 réinitialisés.');
+      });
+
+      switchTab('saisie');
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
