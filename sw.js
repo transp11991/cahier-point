@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cahier-point-v12';
+const CACHE_NAME = 'cahier-point-v14';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
