@@ -2013,6 +2013,143 @@
   </div>
 
   <!-- MODALE 4 : AJUSTER LA DATE ET L'HEURE APRÈS COUP -->
+  <!-- MODALE 5 : MODIFIER UN ENREGISTREMENT (OPÉRATION / DÉPENSE / TRANSFERT) -->
+  <div id="editRecordModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:var(--accent-blue);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div id="editRecTitle" style="font-size:16px; font-weight:800; color:#93c5fd;">✏️ Modifier</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="window.CPApp && window.CPApp.closeEditRecordModal()">&times;</button>
+      </div>
+
+      <div id="editRecOriginBox" class="hidden" style="background:rgba(14,22,40,0.85); border:1px dashed var(--border-strong); border-radius:10px; padding:9px 11px; margin-bottom:12px; font-size:11.5px; color:var(--text-muted);"></div>
+
+      <!-- CHAMPS OPÉRATION CLIENT -->
+      <div id="editRecOpFields" class="hidden">
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecOpNet">Réseau / Compte</label>
+            <select id="editRecOpNet" class="input-ctrl" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()"></select>
+          </div>
+          <div>
+            <label class="label-xs" for="editRecOpType">Type d'opération</label>
+            <select id="editRecOpType" class="input-ctrl" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()"></select>
+          </div>
+        </div>
+
+        <label id="editRecOpViaMomoWrap" class="check-row hidden">
+          <input type="checkbox" id="editRecOpViaMomo" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          <span><strong>Retrait via SIM MoMo Pay</strong></span>
+        </label>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecOpAmount">Montant (FCFA)</label>
+            <input type="number" id="editRecOpAmount" class="input-ctrl" min="1" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+          <div>
+            <label class="label-xs" for="editRecOpPhone">Téléphone / Client</label>
+            <input type="tel" id="editRecOpPhone" class="input-ctrl" placeholder="01 97 00 00 00" />
+          </div>
+        </div>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecOpFee">Frais client (TTC)</label>
+            <input type="number" id="editRecOpFee" class="input-ctrl" min="0" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+          <div>
+            <div class="flex-between" style="margin-bottom:4px;">
+              <label class="label-xs" for="editRecOpComm" style="margin:0;">Commission PDV</label>
+              <button type="button" class="btn-sm" style="padding:2px 7px; min-height:22px; font-size:10px;" onclick="window.CPApp && window.CPApp.recalcEditRecAuto()">↺ Recalculer Auto</button>
+            </div>
+            <input type="number" id="editRecOpComm" class="input-ctrl" min="0" step="0.001" inputmode="decimal" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="label-xs" for="editRecOpReliquat">Reliquat à rendre au client (FCFA)</label>
+          <input type="number" id="editRecOpReliquat" class="input-ctrl" min="0" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          <div id="editRecOpRelWarn" class="hidden" style="font-size:11px; color:#fdba74; margin-top:4px;">⚠️ Reliquat lié déjà payé : champ verrouillé pour préserver la comptabilité.</div>
+        </div>
+      </div>
+
+      <!-- CHAMPS DÉPENSE PERSONNELLE -->
+      <div id="editRecExpFields" class="hidden">
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecExpSource">Compte débité</label>
+            <select id="editRecExpSource" class="input-ctrl" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()"></select>
+          </div>
+          <div>
+            <label class="label-xs" for="editRecExpAmount">Montant (FCFA)</label>
+            <input type="number" id="editRecExpAmount" class="input-ctrl" min="1" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="label-xs" for="editRecExpNature">Motif / Nature</label>
+          <input type="text" id="editRecExpNature" class="input-ctrl" placeholder="Ex: Repas, Transport, Loyer..." />
+        </div>
+
+        <div id="editRecExpCommWrap" class="form-group hidden">
+          <label class="label-xs" for="editRecExpComm">Commission dépôt PDV (FCFA)</label>
+          <input type="number" id="editRecExpComm" class="input-ctrl" min="0" step="0.001" inputmode="decimal" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+        </div>
+      </div>
+
+      <!-- CHAMPS TRANSFERT INTERNE -->
+      <div id="editRecTrFields" class="hidden">
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecTrSrc">Compte source (débité)</label>
+            <select id="editRecTrSrc" class="input-ctrl" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()"></select>
+          </div>
+          <div>
+            <label class="label-xs" for="editRecTrDst">Compte destination (crédité)</label>
+            <select id="editRecTrDst" class="input-ctrl" onchange="window.CPApp && window.CPApp.onEditRecFieldChange()"></select>
+          </div>
+        </div>
+
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="editRecTrAmount">Montant brut (FCFA)</label>
+            <input type="number" id="editRecTrAmount" class="input-ctrl" min="1" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+          <div>
+            <label class="label-xs" for="editRecTrFee">Frais marchand (FCFA)</label>
+            <input type="number" id="editRecTrFee" class="input-ctrl" min="0" inputmode="numeric" oninput="window.CPApp && window.CPApp.onEditRecFieldChange()" />
+          </div>
+        </div>
+
+        <div id="editRecTrNetPreview" style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:10px;"></div>
+      </div>
+
+      <!-- CHAMPS COMMUNS -->
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="editRecDate">Date</label>
+          <input type="date" id="editRecDate" class="input-ctrl" required />
+        </div>
+        <div>
+          <label class="label-xs" for="editRecTime">Heure</label>
+          <input type="time" id="editRecTime" class="input-ctrl" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label-xs" for="editRecNote">Note (optionnelle)</label>
+        <input type="text" id="editRecNote" class="input-ctrl" placeholder="Note ou référence..." />
+      </div>
+
+      <div id="editRecLivePreview" class="live-box" style="text-align:left; margin-bottom:12px;"></div>
+
+      <div class="flex-wrap" style="gap:8px;">
+        <button type="button" class="btn-primary" style="flex:1;" onclick="window.CPApp && window.CPApp.saveEditedRecord()">💾 Enregistrer les modifications</button>
+        <button type="button" class="btn-sm" onclick="window.CPApp && window.CPApp.closeEditRecordModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
   <div id="editDateTimeModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card" style="border-color:var(--accent-blue);">
       <div class="flex-between" style="margin-bottom:10px;">
@@ -2942,6 +3079,7 @@
     let cahierLimit = 50;
     let cahierSearchTimer = null;
     let editingDateTimeTarget = null;
+    let editingRecordTarget = null;
     let calcOpType = 'retrait';
     let calcMode = 'std';
     let activeGridSubTab = 'params';
@@ -3543,6 +3681,7 @@
           <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
             <span>${formatDateFR(ex.date)} · ${ex.time || '—'}</span>
             <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm btn-blue" style="padding:5px 8px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditRecordModal('expenses', '${ex.id}')">✏️ Modifier</button>
               <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('expenses', '${ex.id}')">🕒 Date/H</button>
               <button type="button" class="btn-sm" style="padding:5px 10px; min-height:36px; color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.deleteExpense('${ex.id}', this)">Supprimer</button>
             </div>
@@ -4523,6 +4662,7 @@
           <div class="op-actions">
             <span class="text-muted" style="font-size:11px;">Frais client: ${fmt(op.fee)} F</span>
             <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm btn-blue" style="padding:5px 8px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditRecordModal('ops', '${op.id}')">✏️ Modifier</button>
               <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('ops', '${op.id}')">🕒 Date/H</button>
               <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteOperation('${op.id}', this)">Supprimer</button>
             </div>
@@ -4554,6 +4694,7 @@
           <div class="op-actions">
             <span class="text-muted" style="font-size:11.5px;">${formatDateFR(tr.date)} · ${tr.time || '—'}</span>
             <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm btn-blue" style="padding:5px 8px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditRecordModal('transfers', '${tr.id}')">✏️ Modifier</button>
               <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('transfers', '${tr.id}')">🕒 Date/H</button>
               <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteTransfer('${tr.id}', this)">Supprimer</button>
             </div>
@@ -6926,6 +7067,393 @@
       },
 
       /* Ajustement manuel Date / Heure après coup */
+      /* Modification complète d'un enregistrement (Opération / Dépense / Transfert) */
+      openEditRecordModal: (storeName, id) => {
+        let item = null;
+        let titleText = '✏️ Modifier';
+        let createdIso = '';
+        let currentDate = todayISO();
+        let currentTime = '00:00';
+        let currentNote = '';
+
+        const opFields = document.getElementById('editRecOpFields');
+        const expFields = document.getElementById('editRecExpFields');
+        const trFields = document.getElementById('editRecTrFields');
+        opFields.classList.add('hidden');
+        expFields.classList.add('hidden');
+        trFields.classList.add('hidden');
+
+        const accountKeys = Object.keys(ACCOUNT_META || {});
+        const opTypeKeys = Object.keys(OP_TYPES || {});
+
+        if (storeName === 'ops') {
+          item = state.ops.find(o => o.id === id);
+          if (!item) return;
+          titleText = "✏️ Modifier l'opération";
+          createdIso = item.createdAt || '';
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          currentNote = item.note || '';
+
+          const netSel = document.getElementById('editRecOpNet');
+          netSel.innerHTML = accountKeys
+            .filter(k => k !== 'cash')
+            .map(k => `<option value="${k}">${escapeHtml(ACCOUNT_META[k].label || ACCOUNT_META[k].short || k)}</option>`)
+            .join('');
+          netSel.value = item.net || 'mtn';
+
+          const typeSel = document.getElementById('editRecOpType');
+          typeSel.innerHTML = opTypeKeys
+            .map(k => `<option value="${k}">${escapeHtml(OP_TYPES[k] || k)}</option>`)
+            .join('');
+          typeSel.value = item.type || opTypeKeys[0] || 'retrait';
+
+          document.getElementById('editRecOpViaMomo').checked = Boolean(item.viaMomoPay);
+          document.getElementById('editRecOpAmount').value = Number(item.amount) || 0;
+          document.getElementById('editRecOpPhone').value = item.phone || '';
+          document.getElementById('editRecOpFee').value = Number(item.fee) || 0;
+          document.getElementById('editRecOpComm').value = round3(Number(item.comm) || 0);
+
+          const relInp = document.getElementById('editRecOpReliquat');
+          const relWarn = document.getElementById('editRecOpRelWarn');
+          const linkedPaidRel = Boolean(item.reliquatPaid) || (state.reliquats || []).some(r => r.opId === item.id && r.status === 'paid');
+          relInp.value = Number(item.reliquatAmount) || 0;
+          relInp.disabled = linkedPaidRel;
+          relWarn.classList.toggle('hidden', !linkedPaidRel);
+
+          opFields.classList.remove('hidden');
+        } else if (storeName === 'expenses') {
+          item = state.expenses.find(e => e.id === id);
+          if (!item) return;
+          titleText = '✏️ Modifier la dépense';
+          createdIso = item.createdAt || '';
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          currentNote = item.note || '';
+
+          const srcSel = document.getElementById('editRecExpSource');
+          srcSel.innerHTML = accountKeys
+            .map(k => `<option value="${k}">${escapeHtml(ACCOUNT_META[k].label || ACCOUNT_META[k].short || k)}</option>`)
+            .join('');
+          srcSel.value = item.source || 'cash';
+
+          document.getElementById('editRecExpAmount').value = Number(item.amount) || 0;
+          document.getElementById('editRecExpNature').value = item.nature || '';
+          document.getElementById('editRecExpComm').value = round3(Number(item.depositComm) || 0);
+
+          expFields.classList.remove('hidden');
+        } else if (storeName === 'transfers') {
+          item = (state.transfers || []).find(t => t.id === id);
+          if (!item) return;
+          titleText = '✏️ Modifier le transfert';
+          createdIso = item.createdAt || '';
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          currentNote = item.note || '';
+
+          const optsHtml = accountKeys
+            .map(k => `<option value="${k}">${escapeHtml(ACCOUNT_META[k].label || ACCOUNT_META[k].short || k)}</option>`)
+            .join('');
+          const srcSel = document.getElementById('editRecTrSrc');
+          const dstSel = document.getElementById('editRecTrDst');
+          srcSel.innerHTML = optsHtml;
+          dstSel.innerHTML = optsHtml;
+          srcSel.value = item.src || 'cash';
+          dstSel.value = item.dst || 'mtn';
+
+          document.getElementById('editRecTrAmount').value = Number(item.amount) || 0;
+          document.getElementById('editRecTrFee').value = Number(item.fee) || 0;
+
+          trFields.classList.remove('hidden');
+        } else {
+          return;
+        }
+
+        editingRecordTarget = { storeName, id };
+        document.getElementById('editRecTitle').textContent = titleText;
+        document.getElementById('editRecDate').value = currentDate;
+        document.getElementById('editRecTime').value = currentTime;
+        document.getElementById('editRecNote').value = currentNote;
+
+        const originBox = document.getElementById('editRecOriginBox');
+        if (createdIso) {
+          const d = new Date(createdIso);
+          if (!isNaN(d.getTime())) {
+            const cDateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+            const cTimeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+            originBox.textContent = `Créé automatiquement le ${cDateStr} à ${cTimeStr} — non modifiable`;
+            originBox.classList.remove('hidden');
+          } else {
+            originBox.classList.add('hidden');
+          }
+        } else {
+          originBox.classList.add('hidden');
+        }
+
+        window.CPApp.onEditRecFieldChange();
+        document.getElementById('editRecordModal').classList.remove('hidden');
+      },
+      closeEditRecordModal: () => {
+        editingRecordTarget = null;
+        document.getElementById('editRecordModal').classList.add('hidden');
+      },
+      recalcEditRecAuto: () => {
+        if (!editingRecordTarget || editingRecordTarget.storeName !== 'ops') return;
+        const net = document.getElementById('editRecOpNet').value;
+        const type = document.getElementById('editRecOpType').value;
+        const amt = Math.max(0, Number(document.getElementById('editRecOpAmount').value) || 0);
+        const viaMomo = (net === 'momo_pay' && type === 'retrait') || (net === 'mtn' && type === 'retrait' && document.getElementById('editRecOpViaMomo').checked);
+
+        let fee = 0;
+        if (type === 'retrait' && typeof getWithdrawalFee === 'function') {
+          fee = getWithdrawalFee(net, amt);
+        }
+        document.getElementById('editRecOpFee').value = fee;
+
+        let comm = 0;
+        if (typeof resolveAutoCommissionWithPriority === 'function') {
+          const opKey = viaMomo ? 'retrait_momopay' : type;
+          const res = resolveAutoCommissionWithPriority(net, opKey, amt, fee);
+          comm = res && res.comm !== undefined ? round3(res.comm) : 0;
+        }
+        document.getElementById('editRecOpComm').value = comm;
+        window.CPApp.onEditRecFieldChange();
+        showToast('Frais & commission recalculés ✓');
+      },
+      onEditRecFieldChange: () => {
+        if (!editingRecordTarget) return;
+        const { storeName } = editingRecordTarget;
+        const preview = document.getElementById('editRecLivePreview');
+
+        if (storeName === 'ops') {
+          const net = document.getElementById('editRecOpNet').value;
+          const type = document.getElementById('editRecOpType').value;
+          const showMomo = (net === 'mtn' && type === 'retrait');
+          document.getElementById('editRecOpViaMomoWrap').classList.toggle('hidden', !showMomo);
+          if (!showMomo) document.getElementById('editRecOpViaMomo').checked = false;
+
+          const viaMomo = (net === 'momo_pay' && type === 'retrait') || (showMomo && document.getElementById('editRecOpViaMomo').checked);
+          const amt = Math.max(0, Number(document.getElementById('editRecOpAmount').value) || 0);
+          const fee = Math.max(0, Number(document.getElementById('editRecOpFee').value) || 0);
+          const comm = round3(Math.max(0, Number(document.getElementById('editRecOpComm').value) || 0));
+          const rel = Math.max(0, Number(document.getElementById('editRecOpReliquat').value) || 0);
+
+          let deltas;
+          if (typeof computeOpDeltas === 'function') {
+            deltas = computeOpDeltas(net, type, amt, fee, viaMomo, rel);
+          } else {
+            let netDelta = 0, momoPayDelta = 0, cashDelta = 0;
+            if (type === 'retrait') {
+              if (viaMomo || net === 'momo_pay') { momoPayDelta = amt + fee; cashDelta = -amt + rel; }
+              else { netDelta = amt; cashDelta = -amt + rel; }
+            } else if (type === 'encaissement_pay') {
+              netDelta = amt; cashDelta = rel;
+            } else {
+              netDelta = -amt; cashDelta = amt + rel;
+            }
+            deltas = { netDelta, momoPayDelta, cashDelta };
+          }
+
+          const netLbl = viaMomo ? 'MoMo Pay' : (ACCOUNT_META[net]?.short || net);
+          const netVal = viaMomo ? (deltas.momoPayDelta || (amt + fee)) : deltas.netDelta;
+          preview.innerHTML = `<div class="flex-wrap" style="justify-content:space-between;">
+            <span>${escapeHtml(netLbl)}: <strong class="${netVal >= 0 ? 'text-green' : 'text-red'}">${netVal >= 0 ? '+' : ''}${fmt(netVal)} F</strong></span>
+            <span>Espèces: <strong class="${deltas.cashDelta >= 0 ? 'text-green' : 'text-red'}">${deltas.cashDelta >= 0 ? '+' : ''}${fmt(deltas.cashDelta)} F</strong></span>
+            <span>Comm PDV: <strong class="text-purple">+${fmtDec(comm, 3)} F</strong></span>
+          </div>`;
+        } else if (storeName === 'expenses') {
+          const src = document.getElementById('editRecExpSource').value;
+          const amt = Math.max(0, Number(document.getElementById('editRecExpAmount').value) || 0);
+          const isCash = src === 'cash';
+          document.getElementById('editRecExpCommWrap').classList.toggle('hidden', isCash);
+          const comm = isCash ? 0 : round3(Math.max(0, Number(document.getElementById('editRecExpComm').value) || 0));
+          const m = ACCOUNT_META[src] || ACCOUNT_META.cash;
+          preview.innerHTML = `<div class="flex-wrap" style="justify-content:space-between;">
+            <span>${escapeHtml(m.short)}: <strong class="text-red">-${fmt(amt)} F</strong></span>
+            ${comm > 0 ? `<span>Comm PDV: <strong class="text-green">+${fmtDec(comm, 3)} F</strong></span>` : ''}
+          </div>`;
+        } else if (storeName === 'transfers') {
+          const src = document.getElementById('editRecTrSrc').value;
+          const dst = document.getElementById('editRecTrDst').value;
+          const amt = Math.max(0, Number(document.getElementById('editRecTrAmount').value) || 0);
+          const fee = Math.max(0, Number(document.getElementById('editRecTrFee').value) || 0);
+          const netCredit = Math.max(0, amt - fee);
+          document.getElementById('editRecTrNetPreview').textContent = `Crédit net sur ${ACCOUNT_META[dst]?.short || dst} : +${fmt(netCredit)} FCFA`;
+          preview.innerHTML = `<div class="flex-wrap" style="justify-content:space-between;">
+            <span>${escapeHtml(ACCOUNT_META[src]?.short || src)}: <strong class="text-red">-${fmt(amt)} F</strong></span>
+            ${fee > 0 ? `<span>Frais: <strong class="text-amber">-${fmt(fee)} F</strong></span>` : ''}
+            <span>${escapeHtml(ACCOUNT_META[dst]?.short || dst)}: <strong class="text-green">+${fmt(netCredit)} F</strong></span>
+          </div>`;
+        }
+      },
+      saveEditedRecord: async () => {
+        if (!editingRecordTarget || !ensureDBReady()) return;
+        const { storeName, id } = editingRecordTarget;
+        const newDate = document.getElementById('editRecDate').value;
+        const newTime = document.getElementById('editRecTime').value;
+        const newNote = document.getElementById('editRecNote').value.trim();
+
+        if (!newDate || !newTime) {
+          showToast('Veuillez renseigner une date et une heure valides.');
+          return;
+        }
+
+        let ok = true;
+        if (storeName === 'ops') {
+          const item = state.ops.find(o => o.id === id);
+          if (!item) return;
+          const net = document.getElementById('editRecOpNet').value;
+          const type = document.getElementById('editRecOpType').value;
+          const viaMomoPay = (net === 'momo_pay' && type === 'retrait') || (net === 'mtn' && type === 'retrait' && document.getElementById('editRecOpViaMomo').checked);
+          const amount = Math.max(0, Number(document.getElementById('editRecOpAmount').value) || 0);
+          const phone = document.getElementById('editRecOpPhone').value.trim();
+          const fee = Math.max(0, Number(document.getElementById('editRecOpFee').value) || 0);
+          const comm = round3(Math.max(0, Number(document.getElementById('editRecOpComm').value) || 0));
+          const linkedPaidRel = Boolean(item.reliquatPaid) || (state.reliquats || []).some(r => r.opId === item.id && r.status === 'paid');
+          const reliquatAmount = linkedPaidRel ? (Number(item.reliquatAmount) || 0) : Math.max(0, Number(document.getElementById('editRecOpReliquat').value) || 0);
+
+          if (amount <= 0) { showToast('Le montant doit être supérieur à 0.'); return; }
+
+          let deltas;
+          if (typeof computeOpDeltas === 'function') {
+            deltas = computeOpDeltas(net, type, amount, fee, viaMomoPay, reliquatAmount);
+          } else {
+            let netDelta = 0, momoPayDelta = 0, cashDelta = 0;
+            if (type === 'retrait') {
+              if (viaMomoPay || net === 'momo_pay') { momoPayDelta = amount + fee; cashDelta = -amount + reliquatAmount; }
+              else { netDelta = amount; cashDelta = -amount + reliquatAmount; }
+            } else if (type === 'encaissement_pay') {
+              netDelta = amount; cashDelta = reliquatAmount;
+            } else {
+              netDelta = -amount; cashDelta = amount + reliquatAmount;
+            }
+            deltas = { netDelta, momoPayDelta, cashDelta };
+          }
+
+          item.net = net;
+          item.type = type;
+          item.viaMomoPay = viaMomoPay;
+          item.phone = phone;
+          item.amount = amount;
+          item.fee = fee;
+          item.comm = comm;
+          item.reliquatAmount = reliquatAmount;
+          item.netDelta = deltas.netDelta;
+          item.momoPayDelta = deltas.momoPayDelta;
+          item.cashDelta = deltas.cashDelta;
+          item.date = newDate;
+          item.time = newTime;
+          item.note = newNote;
+
+          const writes = [{ store: 'ops', type: 'put', item }];
+
+          if (!linkedPaidRel) {
+            const pendingIdx = (state.reliquats || []).findIndex(r => r.opId === item.id && r.status === 'pending');
+            if (reliquatAmount > 0) {
+              if (pendingIdx >= 0) {
+                const relObj = state.reliquats[pendingIdx];
+                relObj.amount = reliquatAmount;
+                relObj.client = phone ? formatPhoneDisplay(phone) : '';
+                relObj.originNet = net;
+                relObj.originType = type;
+                relObj.originAmount = amount;
+                relObj.createdDate = newDate;
+                relObj.createdTime = newTime;
+                relObj.note = newNote;
+                writes.push({ store: 'reliquats', type: 'put', item: relObj });
+              } else {
+                const newRel = {
+                  id: 'rel_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+                  opId: item.id,
+                  client: phone ? formatPhoneDisplay(phone) : '',
+                  originNet: net,
+                  originType: type,
+                  originAmount: amount,
+                  amount: reliquatAmount,
+                  createdDate: newDate,
+                  createdTime: newTime,
+                  createdAt: new Date().toISOString(),
+                  note: newNote,
+                  status: 'pending',
+                  paidDate: '',
+                  paidTime: '',
+                  paidMode: '',
+                  paidNetwork: '',
+                  paidComm: 0
+                };
+                state.reliquats.push(newRel);
+                writes.push({ store: 'reliquats', type: 'put', item: newRel });
+              }
+            } else if (pendingIdx >= 0) {
+              const removed = state.reliquats.splice(pendingIdx, 1)[0];
+              writes.push({ store: 'reliquats', type: 'delete', key: removed.id });
+            }
+          }
+
+          try {
+            await dbBatchOps(writes);
+          } catch (err) {
+            ok = false;
+          }
+        } else if (storeName === 'expenses') {
+          const item = state.expenses.find(e => e.id === id);
+          if (!item) return;
+          const source = document.getElementById('editRecExpSource').value;
+          const amount = Math.max(0, Number(document.getElementById('editRecExpAmount').value) || 0);
+          const nature = document.getElementById('editRecExpNature').value.trim();
+          const depositComm = source === 'cash' ? 0 : round3(Math.max(0, Number(document.getElementById('editRecExpComm').value) || 0));
+
+          if (amount <= 0 || !nature) { showToast('Montant valide et motif requis.'); return; }
+
+          item.source = source;
+          item.amount = amount;
+          item.nature = nature;
+          item.depositComm = depositComm;
+          item.date = newDate;
+          item.time = newTime;
+          item.note = newNote;
+
+          try {
+            await dbPut('expenses', item);
+          } catch (err) {
+            ok = false;
+          }
+        } else if (storeName === 'transfers') {
+          const item = (state.transfers || []).find(t => t.id === id);
+          if (!item) return;
+          const src = document.getElementById('editRecTrSrc').value;
+          const dst = document.getElementById('editRecTrDst').value;
+          const amount = Math.max(0, Number(document.getElementById('editRecTrAmount').value) || 0);
+          const fee = Math.max(0, Number(document.getElementById('editRecTrFee').value) || 0);
+
+          if (src === dst) { showToast('Le compte source et destination doivent différer.'); return; }
+          if (amount <= 0) { showToast('Le montant doit être supérieur à 0.'); return; }
+
+          item.src = src;
+          item.dst = dst;
+          item.amount = amount;
+          item.fee = fee;
+          item.netCredit = Math.max(0, amount - fee);
+          item.date = newDate;
+          item.time = newTime;
+          item.note = newNote;
+
+          try {
+            await dbPut('transfers', item);
+          } catch (err) {
+            ok = false;
+          }
+        }
+
+        if (typeof invalidateBalanceCache === 'function') invalidateBalanceCache();
+        editingRecordTarget = null;
+        document.getElementById('editRecordModal').classList.add('hidden');
+        renderTopBanners();
+        renderCahier();
+        if (currentTab === 'releve') renderReleve();
+        if (ok) showToast('Modification enregistrée ✓');
+      },
+
       openEditDateTimeModal: (storeName, id) => {
         let item = null;
         let summaryHtml = '';
