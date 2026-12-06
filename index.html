@@ -821,9 +821,9 @@
   </style>
 </head>
 <body>
-  <!-- BANNIÈRE ALERTE QUOTA LOCALSTORAGE SATURÉ -->
+  <!-- BANNIÈRE ALERTE QUOTA / ERREUR STOCKAGE INDEXEDDB -->
   <div id="storageQuotaBanner" class="storage-quota-banner hidden" role="alert">
-    <span>⚠️ Stockage saturé : impossible de sauvegarder. Exportez une sauvegarde .json immédiatement !</span>
+    <span id="storageQuotaBannerMsg">⚠️ Erreur de stockage IndexedDB : impossible d'enregistrer. Exportez une sauvegarde .json immédiatement !</span>
     <button type="button" class="btn-sm btn-green" style="padding:4px 10px; min-height:30px; font-size:11px;" onclick="window.CPApp && window.CPApp.exportFullBackupJSON()">📤 Exporter .json</button>
   </div>
 
@@ -1033,7 +1033,7 @@
 
       <!-- MODE OPÉRATION CLIENT -->
       <div id="saisieKioskWrap">
-        <form id="opForm" class="card" onsubmit="return window.CPApp ? window.CPApp.submitOpForm(event) : false;">
+        <form id="opForm" class="card" onsubmit="event.preventDefault(); window.CPApp && window.CPApp.submitOpForm(event); return false;">
           <div class="grid-2 form-group">
             <div>
               <label class="label-xs" for="opDate">Date</label>
@@ -1174,7 +1174,7 @@
 
       <!-- MODE DÉPENSE PERSONNELLE -->
       <div id="saisieExpWrap" class="hidden">
-        <form id="expForm" class="card" style="border-color:var(--exp-bd);" onsubmit="return window.CPApp ? window.CPApp.submitExpForm(event) : false;">
+        <form id="expForm" class="card" style="border-color:var(--exp-bd);" onsubmit="event.preventDefault(); window.CPApp && window.CPApp.submitExpForm(event); return false;">
           <div class="grid-2 form-group">
             <div>
               <label class="label-xs" for="expDate">Date</label>
@@ -1991,7 +1991,23 @@
     /* ============================================================
        CONSTANTES, GRILLES OFFICIELLES & MOTEUR COMMISSIONS v15
        ============================================================ */
-    const STORAGE_V15 = 'cahier_point_v15';
+    const DB_NAME = 'CahierPointDB';
+    const DB_VERSION = 1;
+    const LEGACY_STORAGE_KEYS = [
+      'cahier_point_v15', 'cahier_point_benin_v15',
+      'cahier_point_v14', 'cahier_point_benin_v14',
+      'cahier_point_v13', 'cahier_point_benin_v13',
+      'cahier_point_v12', 'cahier_point_benin_v12',
+      'cahier_point_v11', 'cahier_point_benin_v11',
+      'cahier_point_v10', 'cahier_point_benin_v10',
+      'cahier_point_benin_v9', 'cahier_point_v9',
+      'cahier_point_benin_v8', 'cahier_point_v8',
+      'cahier_point_benin_v7', 'cahier_point_v7',
+      'cahier_point_benin_v6', 'cahier_point_v6',
+      'cahier_point_benin_v5', 'cahier_point_v5',
+      'cahier_point_benin_v4', 'cahier_point_v4',
+      'cahier_point_data', 'cahierPointData'
+    ];
     const ALL_ACCOUNTS = ['cash', 'mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const NETWORK_ACCOUNTS = ['mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const OPERATORS_3 = ['mtn', 'moov', 'celtiis'];
@@ -2191,16 +2207,216 @@
       };
     }
 
-    let memoryFallback = null;
+    let dbInstance = null;
+    let dbReady = false;
     let cachedBalances = null;
 
     function invalidateBalanceCache() {
       cachedBalances = null;
     }
 
-    function setStorageQuotaWarning(isFull) {
+    function setStorageQuotaWarning(isError, customMsg) {
       const el = document.getElementById('storageQuotaBanner');
-      if (el) el.classList.toggle('hidden', !isFull);
+      const msgEl = document.getElementById('storageQuotaBannerMsg');
+      if (msgEl && customMsg) msgEl.textContent = customMsg;
+      if (el) el.classList.toggle('hidden', !isError);
+    }
+
+    function handleDBWriteError(err, contextLabel) {
+      const isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22);
+      const msg = isQuota
+        ? '⚠️ Espace disque saturé (QuotaExceededError) : exportez une sauvegarde .json immédiatement !'
+        : `⚠️ Erreur d'écriture IndexedDB${contextLabel ? ' (' + contextLabel + ')' : ''} : exportez une sauvegarde .json par sécurité.`;
+      setStorageQuotaWarning(true, msg);
+      showToast(msg);
+    }
+
+    function ensureDBReady() {
+      if (!dbReady) {
+        showToast('Chargement de la base de données en cours, veuillez patienter...');
+        return false;
+      }
+      return true;
+    }
+
+    /* ============================================================
+       COUCHE DE PERSISTANCE INDEXEDDB NATIF (6 OBJECT STORES)
+       ============================================================ */
+    function openDB() {
+      if (dbInstance) return Promise.resolve(dbInstance);
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB indisponible sur ce navigateur.'));
+          return;
+        }
+        const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = function(event) {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains('meta')) {
+            db.createObjectStore('meta', { keyPath: 'key' });
+          }
+          if (!db.objectStoreNames.contains('ops')) {
+            const opsStore = db.createObjectStore('ops', { keyPath: 'id' });
+            opsStore.createIndex('date', 'date', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('expenses')) {
+            const expStore = db.createObjectStore('expenses', { keyPath: 'id' });
+            expStore.createIndex('date', 'date', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('reliquats')) {
+            const relStore = db.createObjectStore('reliquats', { keyPath: 'id' });
+            relStore.createIndex('status', 'status', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('transfers')) {
+            const trStore = db.createObjectStore('transfers', { keyPath: 'id' });
+            trStore.createIndex('date', 'date', { unique: false });
+          }
+          if (!db.objectStoreNames.contains('closures')) {
+            const clsStore = db.createObjectStore('closures', { keyPath: 'id' });
+            clsStore.createIndex('isoDate', 'isoDate', { unique: false });
+          }
+        };
+        req.onsuccess = function(event) {
+          dbInstance = event.target.result;
+          dbInstance.onversionchange = function() {
+            dbInstance.close();
+            dbInstance = null;
+          };
+          resolve(dbInstance);
+        };
+        req.onerror = function() {
+          reject(req.error || new Error('Ouverture CahierPointDB impossible.'));
+        };
+        req.onblocked = function() {
+          reject(new Error('Ouverture CahierPointDB bloquée par un autre onglet.'));
+        };
+      });
+    }
+
+    async function dbGetAll(storeName) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGetMeta(key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('meta', 'readonly');
+        const store = tx.objectStore('meta');
+        const req = store.get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : undefined);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(storeName, item) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Erreur transaction dbPut'));
+          tx.onabort = () => reject(tx.error || new Error('Transaction dbPut annulée'));
+        });
+        setStorageQuotaWarning(false);
+      } catch (err) {
+        handleDBWriteError(err, storeName);
+        throw err;
+      }
+    }
+
+    async function dbDelete(storeName, id) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Erreur transaction dbDelete'));
+          tx.onabort = () => reject(tx.error || new Error('Transaction dbDelete annulée'));
+        });
+        setStorageQuotaWarning(false);
+      } catch (err) {
+        handleDBWriteError(err, storeName);
+        throw err;
+      }
+    }
+
+    async function dbPutMeta(key, value) {
+      return dbPut('meta', { key, value });
+    }
+
+    async function dbBatchOps(operations) {
+      if (!Array.isArray(operations) || !operations.length) return;
+      const storeNames = [...new Set(operations.map(op => op.store))];
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeNames, 'readwrite');
+          operations.forEach(op => {
+            const st = tx.objectStore(op.store);
+            if (op.type === 'put') st.put(op.item);
+            else if (op.type === 'delete') st.delete(op.id);
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Erreur transaction batch'));
+          tx.onabort = () => reject(tx.error || new Error('Transaction batch annulée'));
+        });
+        setStorageQuotaWarning(false);
+      } catch (err) {
+        handleDBWriteError(err, 'batch');
+        throw err;
+      }
+    }
+
+    async function dbReplaceAllState(normalizedState, migrationMeta) {
+      const storeNames = ['meta', 'ops', 'expenses', 'reliquats', 'transfers', 'closures'];
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeNames, 'readwrite');
+          storeNames.forEach(name => tx.objectStore(name).clear());
+
+          const metaStore = tx.objectStore('meta');
+          metaStore.put({ key: 'baseBalances', value: normalizedState.baseBalances });
+          metaStore.put({ key: 'tariffs', value: normalizedState.tariffs });
+          metaStore.put({ key: 'commissionParams', value: normalizedState.commissionParams });
+          metaStore.put({ key: 'learnedCommissions', value: normalizedState.learnedCommissions });
+          if (migrationMeta) {
+            metaStore.put({ key: 'migrationInfo', value: migrationMeta });
+          }
+
+          const opsStore = tx.objectStore('ops');
+          (normalizedState.ops || []).forEach(item => opsStore.put(item));
+
+          const expStore = tx.objectStore('expenses');
+          (normalizedState.expenses || []).forEach(item => expStore.put(item));
+
+          const relStore = tx.objectStore('reliquats');
+          (normalizedState.reliquats || []).forEach(item => relStore.put(item));
+
+          const trStore = tx.objectStore('transfers');
+          (normalizedState.transfers || []).forEach(item => trStore.put(item));
+
+          const clsStore = tx.objectStore('closures');
+          (normalizedState.closures || []).forEach(item => clsStore.put(item));
+
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Erreur transaction atomique'));
+          tx.onabort = () => reject(tx.error || new Error('Transaction atomique annulée'));
+        });
+        setStorageQuotaWarning(false);
+      } catch (err) {
+        handleDBWriteError(err, 'replaceAll');
+        throw err;
+      }
     }
 
     function mapAccountKey(k) {
@@ -2482,43 +2698,8 @@
       return { baseBalances, ops, expenses, reliquats, transfers, tariffs, commissionParams, learnedCommissions, closures };
     }
 
-    function loadState() {
-      invalidateBalanceCache();
-      try {
-        const raw15 = window.localStorage.getItem(STORAGE_V15);
-        if (raw15) return normalizeState(JSON.parse(raw15));
-
-        const legacyKeys = [
-          'cahier_point_v14', 'cahier_point_benin_v14',
-          'cahier_point_v13', 'cahier_point_benin_v13',
-          'cahier_point_v12', 'cahier_point_benin_v12',
-          'cahier_point_v11', 'cahier_point_benin_v11',
-          'cahier_point_v10', 'cahier_point_benin_v10',
-          'cahier_point_benin_v9', 'cahier_point_v9',
-          'cahier_point_benin_v8', 'cahier_point_v8',
-          'cahier_point_benin_v7', 'cahier_point_v7',
-          'cahier_point_benin_v6', 'cahier_point_v6',
-          'cahier_point_benin_v5', 'cahier_point_v5',
-          'cahier_point_benin_v4', 'cahier_point_v4',
-          'cahier_point_data', 'cahierPointData'
-        ];
-        for (const k of legacyKeys) {
-          const old = window.localStorage.getItem(k);
-          if (old) {
-            const migrated = normalizeState(JSON.parse(old));
-            window.localStorage.setItem(STORAGE_V15, JSON.stringify(migrated));
-            /* Suppression des anciennes clés legacy après migration réussie pour libérer l'espace iOS */
-            try {
-              legacyKeys.forEach(lk => window.localStorage.removeItem(lk));
-            } catch (cleanErr) { /* Ignorer si nettoyage partiel */ }
-            return migrated;
-          }
-        }
-      } catch (e) {
-        if (memoryFallback) return memoryFallback;
-      }
-
-      const fresh = normalizeState({
+    function createEmptyDefaultState() {
+      return normalizeState({
         baseBalances: { cash: 0, mtn: 0, moov: 0, celtiis: 0, momo_pay: 0, moov_pay: 0 },
         ops: [],
         expenses: [],
@@ -2529,24 +2710,103 @@
         learnedCommissions: { exact: [], tiers: [] },
         closures: []
       });
-      memoryFallback = fresh;
-      return fresh;
     }
 
-    function saveState() {
-      invalidateBalanceCache();
-      memoryFallback = state;
+    function readLegacyLocalStorageState() {
       try {
-        window.localStorage.setItem(STORAGE_V15, JSON.stringify(state));
-        setStorageQuotaWarning(false);
+        for (const k of LEGACY_STORAGE_KEYS) {
+          const raw = window.localStorage.getItem(k);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return { fromKey: k, state: normalizeState(parsed) };
+            }
+          }
+        }
       } catch (e) {
-        setStorageQuotaWarning(true);
-        showToast('⚠️ Stockage saturé : exportez une sauvegarde .json immédiatement !');
+        /* Ignorer si localStorage inaccessible */
+      }
+      return null;
+    }
+
+    function cleanupLegacyLocalStorageKeys() {
+      try {
+        LEGACY_STORAGE_KEYS.forEach(k => window.localStorage.removeItem(k));
+      } catch (e) {
+        /* Ignorer si nettoyage partiel */
+      }
+    }
+
+    async function loadStateFromIndexedDB() {
+      invalidateBalanceCache();
+      try {
+        await openDB();
+        const [metaRows, opsRows, expRows, relRows, trRows, clsRows] = await Promise.all([
+          dbGetAll('meta'),
+          dbGetAll('ops'),
+          dbGetAll('expenses'),
+          dbGetAll('reliquats'),
+          dbGetAll('transfers'),
+          dbGetAll('closures')
+        ]);
+
+        const metaMap = {};
+        metaRows.forEach(row => {
+          if (row && row.key) metaMap[row.key] = row.value;
+        });
+
+        const hasExistingDBData = Boolean(
+          metaMap.migrationInfo ||
+          metaMap.baseBalances ||
+          opsRows.length > 0 ||
+          expRows.length > 0 ||
+          relRows.length > 0 ||
+          trRows.length > 0 ||
+          clsRows.length > 0
+        );
+
+        if (hasExistingDBData) {
+          return normalizeState({
+            baseBalances: metaMap.baseBalances,
+            tariffs: metaMap.tariffs,
+            commissionParams: metaMap.commissionParams,
+            learnedCommissions: metaMap.learnedCommissions,
+            ops: opsRows,
+            expenses: expRows,
+            reliquats: relRows,
+            transfers: trRows,
+            closures: clsRows
+          });
+        }
+
+        /* Base IndexedDB vide : migration automatique depuis localStorage si présent */
+        const legacy = readLegacyLocalStorageState();
+        if (legacy) {
+          const migMeta = {
+            migratedAt: new Date().toISOString(),
+            fromKey: legacy.fromKey
+          };
+          await dbReplaceAllState(legacy.state, migMeta);
+          cleanupLegacyLocalStorageKeys();
+          return legacy.state;
+        }
+
+        /* Premier démarrage vierge : initialisation dans IndexedDB */
+        const fresh = createEmptyDefaultState();
+        await dbReplaceAllState(fresh, {
+          migratedAt: new Date().toISOString(),
+          fromKey: 'fresh_init'
+        });
+        return fresh;
+      } catch (err) {
+        setStorageQuotaWarning(true, '⚠️ IndexedDB indisponible : mode mémoire temporaire actif. Exportez une sauvegarde .json !');
+        const legacyFallback = readLegacyLocalStorageState();
+        return legacyFallback ? legacyFallback.state : createEmptyDefaultState();
       }
     }
 
     /* ---- État applicatif ---- */
-    let state = loadState();
+    let state = createEmptyDefaultState();
     let draftTariffs = JSON.parse(JSON.stringify(state.tariffs));
     let draftParams = JSON.parse(JSON.stringify(state.commissionParams));
     let currentTab = 'saisie';
@@ -3790,7 +4050,8 @@
       return { status, label, diffs, commSnapshot, hasBalanceDiff };
     }
 
-    function confirmClosure() {
+    async function confirmClosure() {
+      if (!ensureDBReady()) return;
       const evalRes = evaluateClosureDiagnostics(false);
       const realign = Boolean(document.getElementById('clRealignCheck').checked);
       const note = document.getElementById('clNoteInput').value.trim();
@@ -3820,14 +4081,25 @@
 
       if (!Array.isArray(state.closures)) state.closures = [];
       state.closures.unshift(record);
-      saveState();
+      invalidateBalanceCache();
+
+      const writes = [{ store: 'closures', type: 'put', item: record }];
+      if (realign) {
+        writes.push({ store: 'meta', type: 'put', item: { key: 'baseBalances', value: state.baseBalances } });
+      }
+      let ok = true;
+      try {
+        await dbBatchOps(writes);
+      } catch (err) {
+        ok = false;
+      }
 
       document.getElementById('closureModal').classList.add('hidden');
       renderTopBanners();
       if (currentTab === 'releve') renderReleve();
       updateKioskLive(false);
       updateExpLive(false);
-      showToast(`Clôture du soir enregistrée (${evalRes.label})${realign ? ' • Soldes réalignés' : ''} ✓`);
+      if (ok) showToast(`Clôture du soir enregistrée (${evalRes.label})${realign ? ' • Soldes réalignés' : ''} ✓`);
     }
 
     /* ============================================================
@@ -4342,17 +4614,27 @@
       }
     }
 
-    function saveDraftTariffs() {
+    async function saveDraftTariffs() {
+      if (!ensureDBReady()) return;
       readDraftFromDOM();
       state.tariffs = normalizeTariffs(draftTariffs);
       state.commissionParams = normalizeCommissionParams(draftParams);
       draftTariffs = JSON.parse(JSON.stringify(state.tariffs));
       draftParams = JSON.parse(JSON.stringify(state.commissionParams));
-      saveState();
+      invalidateBalanceCache();
+      let ok = true;
+      try {
+        await dbBatchOps([
+          { store: 'meta', type: 'put', item: { key: 'tariffs', value: state.tariffs } },
+          { store: 'meta', type: 'put', item: { key: 'commissionParams', value: state.commissionParams } }
+        ]);
+      } catch (err) {
+        ok = false;
+      }
       renderGrillesTab();
       updateKioskLive(true);
       updateExpLive(true);
-      showToast('Grilles & paramètres des commissions enregistrés ✓');
+      if (ok) showToast('Grilles & paramètres des commissions enregistrés ✓');
     }
 
     function refreshDraftTariffs() {
@@ -4362,18 +4644,28 @@
       showToast('Valeurs enregistrées actualisées 🔄');
     }
 
-    function resetDefaultTariffs() {
+    async function resetDefaultTariffs() {
+      if (!ensureDBReady()) return;
       const defT = createDefaultTariffs();
       const defP = createDefaultCommissionParams();
       state.tariffs = defT;
       state.commissionParams = defP;
       draftTariffs = JSON.parse(JSON.stringify(defT));
       draftParams = JSON.parse(JSON.stringify(defP));
-      saveState();
+      invalidateBalanceCache();
+      let ok = true;
+      try {
+        await dbBatchOps([
+          { store: 'meta', type: 'put', item: { key: 'tariffs', value: state.tariffs } },
+          { store: 'meta', type: 'put', item: { key: 'commissionParams', value: state.commissionParams } }
+        ]);
+      } catch (err) {
+        ok = false;
+      }
       renderGrillesTab();
       updateKioskLive(true);
       updateExpLive(true);
-      showToast('Barèmes officiels et paramètres par défaut rétablis ✓');
+      if (ok) showToast('Barèmes officiels et paramètres par défaut rétablis ✓');
     }
 
     function buildTestCasesHTML() {
@@ -4649,20 +4941,15 @@
           <div class="table-scroll">
             <table class="edit-table">
               <thead>
-                <tr>
-                  <th>Min (F)</th>
-                  <th>Max (F)</th>
-                  <th style="color:#fde047;">Frais Client TTC</th>
-                  <th></th>
-                </tr>
+                <tr><th>Min (F)</th><th>Max (F)</th><th>Frais Client TTC (F)</th><th>Suppr.</th></tr>
               </thead>
               <tbody id="retEditBody">
-                ${retList.map((r, idx) => `
+                ${retList.map((r, i) => `
                   <tr>
                     <td><input type="number" class="tbl-inp r-min" value="${r.min}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp r-max" value="${r.max}" inputmode="numeric" /></td>
                     <td><input type="number" class="tbl-inp fee-inp r-fee" value="${r.fee}" inputmode="numeric" /></td>
-                    <td><button type="button" class="del-row-btn" onclick="window.CPApp && window.CPApp.delGridRow('retrait', ${idx})">&times;</button></td>
+                    <td><button type="button" class="del-row-btn" onclick="window.CPApp && window.CPApp.delGridRow('retrait', ${i})">&times;</button></td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -4672,33 +4959,33 @@
         <div class="official-grid-wrap">
           <div class="official-grid-head ${op}-head">
             <div>
-              <div style="font-weight:900; color:${opColors[op]};">2. CRÉDITS &amp; FORFAITS — TAUX COMMISSION PDV (%)</div>
-              <div style="font-size:11px; color:#cbd5e1;">${opLabels[op]} (modifiable au dixième près)</div>
+              <div style="font-weight:900; color:${opColors[op]};">2. CRÉDITS &amp; FORFAITS — COMMISSION PDV (%)</div>
+              <div style="font-size:11px; color:#cbd5e1;">Pourcentage de gain PDV sur chaque vente</div>
             </div>
           </div>
           <div class="rate-card-grid">
             <div class="rate-box">
-              <label class="label-xs" for="rateCreditInput" style="color:#93c5fd;">CRÉDIT SIMPLE (%)</label>
+              <label class="label-xs" for="rateCreditInput" style="color:${opColors[op]};">CRÉDIT SIMPLE (%)</label>
               <input type="number" id="rateCreditInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.credit}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitInput" style="color:#93c5fd;">FORFAIT APPEL (%)</label>
+              <label class="label-xs" for="rateForfaitInput" style="color:${opColors[op]};">FORFAIT APPEL (%)</label>
               <input type="number" id="rateForfaitInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitAppelInternetInput" style="color:#93c5fd;">FORFAIT APPEL + INTERNET (%)</label>
-              <input type="number" id="rateForfaitAppelInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_appel_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
+              <label class="label-xs" for="rateForfaitAppelInternetInput" style="color:${opColors[op]};">FORFAIT APPEL + INTERNET (%)</label>
+              <input type="number" id="rateForfaitAppelInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_appel_internet !== undefined ? rates.forfait_appel_internet : rates.forfait}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitInternetInput" style="color:#93c5fd;">FORFAIT INTERNET (%)</label>
-              <input type="number" id="rateForfaitInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
+              <label class="label-xs" for="rateForfaitInternetInput" style="color:${opColors[op]};">FORFAIT INTERNET (%)</label>
+              <input type="number" id="rateForfaitInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_internet !== undefined ? rates.forfait_internet : rates.forfait}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
           </div>
         </div>`;
     }
 
     /* ============================================================
-       ONGLET 5 : RELEVÉ DE SITUATION, CLÔTURES & PDF 1.4 NATIF
+       ONGLET 5 : RELEVÉ DE SITUATION, CLÔTURES & PDF NATIF
        ============================================================ */
     function initReleveDefaults() {
       const now = new Date();
@@ -5288,7 +5575,8 @@
     /* ============================================================
        MODE EXEMPLE / DÉMO (100 % MANUEL & STRICTEMENT ISOLÉ)
        ============================================================ */
-    function addDemoData() {
+    async function addDemoData() {
+      if (!ensureDBReady()) return;
       const today = todayISO();
       const samples = [
         { date: today, time: '09:15', net: 'mtn', type: 'retrait', phone: '01 97 45 12 80', amount: 41000, reliquatAmount: 0, viaMomoPay: false },
@@ -5297,10 +5585,11 @@
         { date: today, time: '13:10', net: 'momo_pay', type: 'encaissement_pay', phone: '01 97 45 12 80', amount: 12000, reliquatAmount: 0, viaMomoPay: false },
         { date: today, time: '14:20', net: 'moov_pay', type: 'encaissement_pay', phone: '01 64 18 33 21', amount: 18000, reliquatAmount: 0, viaMomoPay: false }
       ];
+      const batchWrites = [];
       samples.forEach((s, i) => {
         const calcRes = calcFeeAndComm(s.net, s.type, s.amount, { viaMomoPay: s.viaMomoPay });
         const deltas = computeOperationDeltas(s.type, s.amount, 0, { viaMomoPay: s.viaMomoPay, fee: calcRes.fee });
-        state.ops.push({
+        const newDemoOp = {
           id: 'ex_op_' + Date.now() + '_' + i,
           ...s,
           fee: calcRes.fee,
@@ -5310,23 +5599,48 @@
           cashDelta: deltas.cashDelta,
           note: 'Exemple',
           isExample: true
-        });
+        };
+        state.ops.push(newDemoOp);
+        batchWrites.push({ store: 'ops', type: 'put', item: newDemoOp });
       });
-      state.expenses.push(
-        { id: 'ex_dep_' + Date.now() + '_1', date: today, time: '12:30', source: 'cash', nature: 'Repas', note: '', amount: 1500, depositComm: 0, isExample: true },
-        { id: 'ex_dep_' + Date.now() + '_2', date: today, time: '15:00', source: 'momo_pay', nature: 'Carburant', note: '', amount: 2000, depositComm: 0, isExample: true }
-      );
-      saveState(); renderTopBanners(); renderCahier();
-      showToast('Exemples ajoutés (soldes & commissions réels intacts) ✓');
+      const demoExp1 = { id: 'ex_dep_' + Date.now() + '_1', date: today, time: '12:30', source: 'cash', nature: 'Repas', note: '', amount: 1500, depositComm: 0, isExample: true };
+      const demoExp2 = { id: 'ex_dep_' + Date.now() + '_2', date: today, time: '15:00', source: 'momo_pay', nature: 'Carburant', note: '', amount: 2000, depositComm: 0, isExample: true };
+      state.expenses.push(demoExp1, demoExp2);
+      batchWrites.push({ store: 'expenses', type: 'put', item: demoExp1 });
+      batchWrites.push({ store: 'expenses', type: 'put', item: demoExp2 });
+
+      invalidateBalanceCache();
+      let ok = true;
+      try {
+        await dbBatchOps(batchWrites);
+      } catch (err) {
+        ok = false;
+      }
+      renderTopBanners(); renderCahier();
+      if (ok) showToast('Exemples ajoutés (soldes & commissions réels intacts) ✓');
     }
 
-    function clearDemoData() {
-      const before = state.ops.length + state.expenses.length;
+    async function clearDemoData() {
+      if (!ensureDBReady()) return;
+      const demoOpsIds = state.ops.filter(o => o.isExample).map(o => o.id);
+      const demoExpIds = state.expenses.filter(e => e.isExample).map(e => e.id);
+      const removed = demoOpsIds.length + demoExpIds.length;
       state.ops = state.ops.filter(o => !o.isExample);
       state.expenses = state.expenses.filter(e => !e.isExample);
-      const removed = before - (state.ops.length + state.expenses.length);
-      saveState(); renderTopBanners(); renderCahier();
-      showToast(removed > 0 ? `${removed} exemple(s) effacé(s) — vrais soldes intacts ✓` : 'Aucun exemple à effacer.');
+      invalidateBalanceCache();
+
+      const batchDeletes = [
+        ...demoOpsIds.map(id => ({ store: 'ops', type: 'delete', id })),
+        ...demoExpIds.map(id => ({ store: 'expenses', type: 'delete', id }))
+      ];
+      let ok = true;
+      try {
+        await dbBatchOps(batchDeletes);
+      } catch (err) {
+        ok = false;
+      }
+      renderTopBanners(); renderCahier();
+      if (ok) showToast(removed > 0 ? `${removed} exemple(s) effacé(s) — vrais soldes intacts ✓` : 'Aucun exemple à effacer.');
     }
 
     function exportCSV() {
@@ -5407,8 +5721,9 @@
         updateKioskLive(true);
       },
       updateKioskLive,
-      submitOpForm: e => {
+      submitOpForm: async e => {
         if (e && e.preventDefault) e.preventDefault();
+        if (!ensureDBReady()) return false;
         const amount = Number(document.getElementById('opAmount').value) || 0;
         if (amount <= 0) { showToast('Saisissez un montant valide.'); return false; }
 
@@ -5427,6 +5742,7 @@
 
         const wasManuallyEdited = manualCommOverride && Math.abs(commVal - lastAutoCommValue) >= 0.0005;
         let learnedSavedMsg = '';
+        let learnedUpdated = false;
         if (wasManuallyEdited || applyToTier) {
           const baseOp = getBaseOperator(selectedNet);
           const opKey = getCanonicalOpKey(selectedNet, selectedType, isMomoRetrait);
@@ -5439,6 +5755,7 @@
             applyToTier,
             tier: matchedTier
           });
+          learnedUpdated = true;
           learnedSavedMsg = applyToTier && matchedTier
             ? ` · 🧠 Mémorisée pour tranche ${fmt(matchedTier.min)}–${fmt(matchedTier.max)} F`
             : ` · 🧠 Mémorisée pour ${fmt(amount)} F`;
@@ -5455,7 +5772,7 @@
         const note = document.getElementById('opNote').value.trim();
         const opId = 'op_' + Date.now() + '_' + Math.floor(Math.random() * 999);
 
-        state.ops.push({
+        const newOp = {
           id: opId,
           date: opDate,
           time: opTime,
@@ -5473,10 +5790,12 @@
           cashDelta: deltas.cashDelta,
           note,
           isExample: false
-        });
+        };
+        state.ops.push(newOp);
 
+        const writes = [{ store: 'ops', type: 'put', item: newOp }];
         if (reliquatAmount > 0) {
-          state.reliquats.push({
+          const newRel = {
             id: 'rel_' + Date.now() + '_' + Math.floor(Math.random() * 999),
             opId,
             client: phone ? formatPhoneDisplay(phone) : '',
@@ -5493,12 +5812,24 @@
             paidMode: '',
             paidNetwork: '',
             paidComm: 0
-          });
+          };
+          state.reliquats.push(newRel);
+          writes.push({ store: 'reliquats', type: 'put', item: newRel });
           relPanelOpen = true;
           relPanelTab = 'pending';
         }
+        if (learnedUpdated) {
+          writes.push({ store: 'meta', type: 'put', item: { key: 'learnedCommissions', value: state.learnedCommissions } });
+        }
 
-        saveState();
+        invalidateBalanceCache();
+        let ok = true;
+        try {
+          await dbBatchOps(writes);
+        } catch (err) {
+          ok = false;
+        }
+
         renderTopBanners();
         document.getElementById('opPhone').value = '';
         document.getElementById('opAmount').value = '';
@@ -5512,9 +5843,11 @@
         manualCommOverride = false;
         forceFormulaMode = false;
         updateKioskLive(false);
-        showToast(reliquatAmount > 0
-          ? `Opération + Reliquat (${fmt(reliquatAmount)} F) enregistrés${learnedSavedMsg} ✓`
-          : `Opération enregistrée (+${fmtDec(commVal, 3)} F comm.)${learnedSavedMsg} ✓`);
+        if (ok) {
+          showToast(reliquatAmount > 0
+            ? `Opération + Reliquat (${fmt(reliquatAmount)} F) enregistrés${learnedSavedMsg} ✓`
+            : `Opération enregistrée (+${fmtDec(commVal, 3)} F comm.)${learnedSavedMsg} ✓`);
+        }
         return false;
       },
 
@@ -5555,8 +5888,9 @@
         showToast('Commission dépôt recalculée selon la formule par défaut ✓');
       },
       updateExpLive,
-      submitExpForm: e => {
+      submitExpForm: async e => {
         if (e && e.preventDefault) e.preventDefault();
+        if (!ensureDBReady()) return false;
         const nature = document.getElementById('expNature').value.trim();
         const amount = Number(document.getElementById('expAmount').value) || 0;
         if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return false; }
@@ -5569,6 +5903,7 @@
           : 0;
 
         let learnedSavedMsg = '';
+        let learnedUpdated = false;
         if (isCommApplied) {
           const baseOp = getBaseOperator(expSource);
           const defaultFormulaComm = calcFeeAndComm(baseOp, 'depot', amount).comm;
@@ -5581,11 +5916,12 @@
               comm: depositComm,
               applyToTier: false
             });
+            learnedUpdated = true;
             learnedSavedMsg = ` · 🧠 Mémorisée (${ACCOUNT_META[baseOp].short} · ${fmt(amount)} F)`;
           }
         }
 
-        state.expenses.push({
+        const newExp = {
           id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           date: document.getElementById('expDate').value || todayISO(),
           time: document.getElementById('expTime').value || nowTimeStr(),
@@ -5595,8 +5931,21 @@
           amount,
           depositComm,
           isExample: false
-        });
-        saveState();
+        };
+        state.expenses.push(newExp);
+        invalidateBalanceCache();
+
+        const writes = [{ store: 'expenses', type: 'put', item: newExp }];
+        if (learnedUpdated) {
+          writes.push({ store: 'meta', type: 'put', item: { key: 'learnedCommissions', value: state.learnedCommissions } });
+        }
+        let ok = true;
+        try {
+          await dbBatchOps(writes);
+        } catch (err) {
+          ok = false;
+        }
+
         renderTopBanners();
         document.getElementById('expNature').value = '';
         document.getElementById('expAmount').value = '';
@@ -5607,9 +5956,11 @@
         expForceFormulaMode = false;
         document.getElementById('expTime').value = nowTimeStr();
         updateExpLive(false);
-        showToast(depositComm > 0
-          ? `Dépense (-${fmt(amount)} F) + Comm. Dépôt (+${fmtDec(depositComm, 3)} F)${learnedSavedMsg} ✓`
-          : `Dépense enregistrée (-${fmt(amount)} F sur ${ACCOUNT_META[expSource].short}) ✓`);
+        if (ok) {
+          showToast(depositComm > 0
+            ? `Dépense (-${fmt(amount)} F) + Comm. Dépôt (+${fmtDec(depositComm, 3)} F)${learnedSavedMsg} ✓`
+            : `Dépense enregistrée (-${fmt(amount)} F sur ${ACCOUNT_META[expSource].short}) ✓`);
+        }
         return false;
       },
 
@@ -5650,12 +6001,18 @@
       },
       onClosureInputChange: () => evaluateClosureDiagnostics(false),
       confirmClosure,
-      deleteClosure: (id, btn) => {
+      deleteClosure: async (id, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
           state.closures = (state.closures || []).filter(c => c.id !== id);
-          saveState();
+          let ok = true;
+          try {
+            await dbDelete('closures', id);
+          } catch (err) {
+            ok = false;
+          }
           renderReleveClosures();
-          showToast('Clôture supprimée ✓');
+          if (ok) showToast('Clôture supprimée ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -5678,7 +6035,8 @@
       selectRelPayMode: m => { relPayMode = m; updateRelPayModalLive(); },
       selectRelPayNet: n => { relPayNet = n; updateRelPayModalLive(); },
       updateRelPayModalLive,
-      confirmRelPay: () => {
+      confirmRelPay: async () => {
+        if (!ensureDBReady()) return;
         const amt = Math.max(0, Number(document.getElementById('relPayAmountInput').value) || 0);
         if (amt <= 0) { showToast('Saisissez un montant de reliquat valide.'); return; }
 
@@ -5691,6 +6049,7 @@
             ? resolveAutoCommissionWithPriority(relPayNet, 'depot', amt).comm
             : 0;
 
+        const writes = [];
         if (activeRelPayId) {
           const item = state.reliquats.find(r => r.id === activeRelPayId);
           if (item) {
@@ -5700,13 +6059,17 @@
             item.paidMode = relPayMode;
             item.paidNetwork = paidNet;
             item.paidComm = paidComm;
+            writes.push({ store: 'reliquats', type: 'put', item });
             if (item.opId) {
               const linkedOp = state.ops.find(o => o.id === item.opId);
-              if (linkedOp) linkedOp.reliquatPaid = true;
+              if (linkedOp) {
+                linkedOp.reliquatPaid = true;
+                writes.push({ store: 'ops', type: 'put', item: linkedOp });
+              }
             }
           }
         } else {
-          state.reliquats.push({
+          const newManualRel = {
             id: 'rel_' + Date.now() + '_' + Math.floor(Math.random() * 999),
             opId: '',
             client: document.getElementById('relManualClientInput').value.trim(),
@@ -5723,10 +6086,19 @@
             paidMode: relPayMode,
             paidNetwork: paidNet,
             paidComm
-          });
+          };
+          state.reliquats.push(newManualRel);
+          writes.push({ store: 'reliquats', type: 'put', item: newManualRel });
         }
 
-        saveState();
+        invalidateBalanceCache();
+        let ok = true;
+        try {
+          await dbBatchOps(writes);
+        } catch (err) {
+          ok = false;
+        }
+
         document.getElementById('reliquatPayModal').classList.add('hidden');
         relPanelOpen = true;
         relPanelTab = 'paid';
@@ -5734,14 +6106,21 @@
         if (currentTab === 'cahier') renderCahier();
         updateKioskLive(false);
         updateExpLive(false);
-        showToast(`Reliquat payé (${fmt(amt)} F)${paidComm > 0 ? ` • +${fmtDec(paidComm, 3)} F comm.` : ''} ✓`);
+        if (ok) showToast(`Reliquat payé (${fmt(amt)} F)${paidComm > 0 ? ` • +${fmtDec(paidComm, 3)} F comm.` : ''} ✓`);
       },
-      cancelPendingRel: (relId, btn) => {
+      cancelPendingRel: async (relId, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
           state.reliquats = state.reliquats.filter(r => r.id !== relId);
-          saveState();
+          invalidateBalanceCache();
+          let ok = true;
+          try {
+            await dbDelete('reliquats', relId);
+          } catch (err) {
+            ok = false;
+          }
           renderTopBanners();
-          showToast('Reliquat annulé ✓');
+          if (ok) showToast('Reliquat annulé ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -5759,14 +6138,21 @@
       },
       setExpChip: f => { expDetailsFilter = f; renderTopBanners(); },
       goAddExpense: () => { switchTab('saisie'); setSaisieMode('exp'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
-      deleteExpense: (id, btn) => {
+      deleteExpense: async (id, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
           state.expenses = state.expenses.filter(x => x.id !== id);
-          saveState();
+          invalidateBalanceCache();
+          let ok = true;
+          try {
+            await dbDelete('expenses', id);
+          } catch (err) {
+            ok = false;
+          }
           renderTopBanners();
           if (currentTab === 'cahier') renderCahier();
           if (currentTab === 'saisie') updateExpLive(false);
-          showToast('Dépense supprimée — source recréditée ✓');
+          if (ok) showToast('Dépense supprimée — source recréditée ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -5804,34 +6190,49 @@
         const cur = Number(document.getElementById('approvAmountInput').value) || 0;
         document.getElementById('approvAmountInput').value = cur + amt;
       },
-      confirmApprovAdd: () => {
+      confirmApprovAdd: async () => {
+        if (!ensureDBReady()) return;
         const acc = document.getElementById('approvTargetAccount').value;
         const amt = Number(document.getElementById('approvAmountInput').value) || 0;
         if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
         state.baseBalances[acc] = (Number(state.baseBalances[acc]) || 0) + amt;
-        saveState();
+        invalidateBalanceCache();
+        let ok = true;
+        try {
+          await dbPutMeta('baseBalances', state.baseBalances);
+        } catch (err) {
+          ok = false;
+        }
         renderTopBanners();
         updateKioskLive(false);
         updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast(`+${fmt(amt)} F ajoutés sur ${ACCOUNT_META[acc].short} ✓`);
+        if (ok) showToast(`+${fmt(amt)} F ajoutés sur ${ACCOUNT_META[acc].short} ✓`);
       },
       zeroAllExact: () => { ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = 0; }); },
-      confirmExactBalances: () => {
+      confirmExactBalances: async () => {
+        if (!ensureDBReady()) return;
         const curr = computeBalances();
         for (const a of ALL_ACCOUNTS) {
           const val = Number(document.getElementById('exact_' + a).value);
           if (isNaN(val)) { showToast('Montant invalide.'); return; }
           state.baseBalances[a] = (Number(state.baseBalances[a]) || 0) + (val - curr[a]);
         }
-        saveState();
+        invalidateBalanceCache();
+        let ok = true;
+        try {
+          await dbPutMeta('baseBalances', state.baseBalances);
+        } catch (err) {
+          ok = false;
+        }
         renderTopBanners();
         updateKioskLive(false);
         updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast('Les 6 soldes exacts sont enregistrés ✓');
+        if (ok) showToast('Les 6 soldes exacts sont enregistrés ✓');
       },
-      confirmTransfer: () => {
+      confirmTransfer: async () => {
+        if (!ensureDBReady()) return;
         const src = document.getElementById('transferSourceAccount').value;
         const dst = document.getElementById('transferDestAccount').value;
         const amt = Number(document.getElementById('transferAmountInput').value) || 0;
@@ -5848,7 +6249,7 @@
         const note = noteInp ? noteInp.value.trim() : '';
 
         if (!Array.isArray(state.transfers)) state.transfers = [];
-        state.transfers.push({
+        const newTr = {
           id: 'tr_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           date: todayISO(),
           time: nowTimeStr(),
@@ -5858,18 +6259,27 @@
           fee: feeAmt,
           netCredit,
           note
-        });
+        };
+        state.transfers.push(newTr);
+        invalidateBalanceCache();
+        let ok = true;
+        try {
+          await dbPut('transfers', newTr);
+        } catch (err) {
+          ok = false;
+        }
 
-        saveState();
         renderTopBanners();
         if (currentTab === 'cahier') renderCahier();
         if (currentTab === 'releve') renderReleve();
         updateKioskLive(false);
         updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast(feeAmt > 0
-          ? `Transfert ${ACCOUNT_META[src].short} (-${fmt(amt)} F) → ${ACCOUNT_META[dst].short} (+${fmt(netCredit)} F net, frais ${fmt(feeAmt)} F) ✓`
-          : `Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
+        if (ok) {
+          showToast(feeAmt > 0
+            ? `Transfert ${ACCOUNT_META[src].short} (-${fmt(amt)} F) → ${ACCOUNT_META[dst].short} (+${fmt(netCredit)} F net, frais ${fmt(feeAmt)} F) ✓`
+            : `Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
+        }
       },
 
       /* Cahier (avec Debounce 150ms, Pagination 50 et suppression de transferts) */
@@ -5914,14 +6324,30 @@
         renderCahier();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       },
-      deleteOperation: (opId, btn) => {
+      deleteOperation: async (opId, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
+          const pendingRelIdsToRemove = state.reliquats
+            .filter(r => r.opId === opId && r.status !== 'paid')
+            .map(r => r.id);
           state.ops = state.ops.filter(o => o.id !== opId);
           state.reliquats = state.reliquats.filter(r => r.opId !== opId || r.status === 'paid');
-          saveState();
+          invalidateBalanceCache();
+
+          const writes = [
+            { store: 'ops', type: 'delete', id: opId },
+            ...pendingRelIdsToRemove.map(id => ({ store: 'reliquats', type: 'delete', id }))
+          ];
+          let ok = true;
+          try {
+            await dbBatchOps(writes);
+          } catch (err) {
+            ok = false;
+          }
+
           renderTopBanners();
           renderCahier();
-          showToast('Opération supprimée — soldes recalculés ✓');
+          if (ok) showToast('Opération supprimée — soldes recalculés ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -5929,16 +6355,23 @@
           setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Supprimer'; btn.classList.remove('btn-danger'); } }, 3000);
         }
       },
-      deleteTransfer: (trId, btn) => {
+      deleteTransfer: async (trId, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
           state.transfers = (state.transfers || []).filter(t => t.id !== trId);
-          saveState();
+          invalidateBalanceCache();
+          let ok = true;
+          try {
+            await dbDelete('transfers', trId);
+          } catch (err) {
+            ok = false;
+          }
           renderTopBanners();
           renderCahier();
           if (currentTab === 'releve') renderReleve();
           updateKioskLive(false);
           updateExpLive(false);
-          showToast('Transfert supprimé — soldes source et destination réajustés ✓');
+          if (ok) showToast('Transfert supprimé — soldes source et destination réajustés ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -5996,7 +6429,8 @@
       },
 
       /* Gestion des commissions mémorisées */
-      updateLearnedRule: (kind, id) => {
+      updateLearnedRule: async (kind, id) => {
+        if (!ensureDBReady()) return;
         const inp = document.getElementById(`editLearnedInp_${kind}_${id}`);
         if (!inp) return;
         const newComm = round3(Math.max(0, Number(inp.value) || 0));
@@ -6006,21 +6440,32 @@
         if (!rule) return;
         rule.comm = newComm;
         rule.updatedAt = `${formatDateFR(todayISO())} ${nowTimeStr()}`;
-        saveState();
+        let ok = true;
+        try {
+          await dbPutMeta('learnedCommissions', state.learnedCommissions);
+        } catch (err) {
+          ok = false;
+        }
         renderGrillesTab();
         updateKioskLive(true);
         updateExpLive(true);
-        showToast(`Commission mémorisée mise à jour (${fmtDec(newComm, 3)} F) — historique intact ✓`);
+        if (ok) showToast(`Commission mémorisée mise à jour (${fmtDec(newComm, 3)} F) — historique intact ✓`);
       },
-      deleteLearnedRule: (kind, id, btn) => {
+      deleteLearnedRule: async (kind, id, btn) => {
         if (btn.dataset.confirm === '1') {
+          if (!ensureDBReady()) return;
           if (state.learnedCommissions && Array.isArray(state.learnedCommissions[kind])) {
             state.learnedCommissions[kind] = state.learnedCommissions[kind].filter(r => r.id !== id);
-            saveState();
+            let ok = true;
+            try {
+              await dbPutMeta('learnedCommissions', state.learnedCommissions);
+            } catch (err) {
+              ok = false;
+            }
             renderGrillesTab();
             updateKioskLive(true);
             updateExpLive(true);
-            showToast('Règle de commission mémorisée supprimée ✓');
+            if (ok) showToast('Règle de commission mémorisée supprimée ✓');
           }
         } else {
           btn.dataset.confirm = '1';
@@ -6083,18 +6528,24 @@
           </div>`;
         wrap.insertAdjacentHTML('afterbegin', formHtml);
       },
-      saveNewLearnedRule: () => {
+      saveNewLearnedRule: async () => {
+        if (!ensureDBReady()) return;
         const operator = document.getElementById('newLrOp').value;
         const opKey = document.getElementById('newLrType').value;
         const amount = Math.round(Number(document.getElementById('newLrAmt').value) || 0);
         const comm = round3(Math.max(0, Number(document.getElementById('newLrComm').value) || 0));
         if (amount <= 0) { showToast('Saisissez un montant exact valide.'); return; }
         upsertLearnedCommission({ operator, opKey, amount, comm, applyToTier: false });
-        saveState();
+        let ok = true;
+        try {
+          await dbPutMeta('learnedCommissions', state.learnedCommissions);
+        } catch (err) {
+          ok = false;
+        }
         renderGrillesTab();
         updateKioskLive(true);
         updateExpLive(true);
-        showToast(`Règle mémorisée (${ACCOUNT_META[operator].short} · ${fmt(amount)} F → ${fmtDec(comm, 3)} F) ✓`);
+        if (ok) showToast(`Règle mémorisée (${ACCOUNT_META[operator].short} · ${fmt(amount)} F → ${fmtDec(comm, 3)} F) ✓`);
       },
 
       /* Grilles */
@@ -6150,13 +6601,24 @@
         if (inp) { inp.value = ''; inp.click(); }
       },
       handleBackupFile,
-      confirmBackupRestore: () => {
-        if (!pendingBackupRestore) return;
+      confirmBackupRestore: async () => {
+        if (!pendingBackupRestore || !ensureDBReady()) return;
         state = pendingBackupRestore.normalizedState;
         draftTariffs = JSON.parse(JSON.stringify(state.tariffs));
         draftParams = JSON.parse(JSON.stringify(state.commissionParams));
         pendingBackupRestore = null;
-        saveState();
+        invalidateBalanceCache();
+
+        let ok = true;
+        try {
+          await dbReplaceAllState(state, {
+            migratedAt: new Date().toISOString(),
+            fromKey: 'json_backup_restore'
+          });
+        } catch (err) {
+          ok = false;
+        }
+
         renderBackupPreviewBoxes();
         renderTopBanners();
         if (currentTab === 'cahier') renderCahier();
@@ -6165,7 +6627,7 @@
         updateKioskLive(false);
         updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast('Toutes vos données ont été restaurées avec succès ✓');
+        if (ok) showToast('Toutes vos données ont été restaurées dans IndexedDB ✓');
       },
       cancelBackupRestore: () => {
         pendingBackupRestore = null;
@@ -6181,8 +6643,12 @@
       });
     }
 
-    /* ---- Initialisation au chargement ---- */
-    function initApp() {
+    /* ---- Initialisation asynchrone au chargement ---- */
+    async function initApp() {
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().catch(() => {});
+      }
+
       const t = todayISO();
       const nowT = nowTimeStr();
       document.getElementById('opDate').value = t;
@@ -6191,6 +6657,12 @@
       document.getElementById('expTime').value = nowT;
       initReleveDefaults();
       syncOpTypePillsForNetwork();
+
+      state = await loadStateFromIndexedDB();
+      draftTariffs = JSON.parse(JSON.stringify(state.tariffs));
+      draftParams = JSON.parse(JSON.stringify(state.commissionParams));
+      dbReady = true;
+
       renderTopBanners();
       updateKioskLive(false);
       updateExpLive(false);
