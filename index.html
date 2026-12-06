@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cahier Point" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Cahier de Point — Mobile Money &amp; Crédits (Bénin) v14</title>
+  <title>Cahier de Point — Mobile Money &amp; Crédits (Bénin) v15</title>
   <style>
     /* ============================================================
-       DESIGN SYSTEM — NÉO-BANQUE SOMBRE (100 % AUTONOME HORS-LIGNE)
+       DESIGN SYSTEM — NÉO-BANQUE SOMBRE (100 % AUTONOME HORS-LIGNE v15)
        ============================================================ */
     :root {
       --bg-main: #0b1120;
@@ -27,13 +27,13 @@
       --cash-bg: rgba(16, 185, 129, 0.14);
       --cash-bd: rgba(16, 185, 129, 0.48);
 
-      --mtn: #facc15;
-      --mtn-bg: rgba(250, 204, 21, 0.13);
-      --mtn-bd: rgba(250, 204, 21, 0.45);
+      --mtn: #fbbf24;
+      --mtn-bg: rgba(251, 191, 36, 0.13);
+      --mtn-bd: rgba(251, 191, 36, 0.45);
 
-      --moov: #38bdf8;
-      --moov-bg: rgba(56, 189, 248, 0.14);
-      --moov-bd: rgba(56, 189, 248, 0.45);
+      --moov: #0ea5e9;
+      --moov-bg: rgba(14, 165, 233, 0.14);
+      --moov-bd: rgba(14, 165, 233, 0.45);
 
       --celtiis: #22c55e;
       --celtiis-bg: rgba(34, 197, 94, 0.14);
@@ -47,9 +47,9 @@
       --moov-pay-bg: rgba(99, 102, 241, 0.16);
       --moov-pay-bd: rgba(99, 102, 241, 0.50);
 
-      --exp: #f43f5e;
-      --exp-bg: rgba(244, 63, 94, 0.13);
-      --exp-bd: rgba(244, 63, 94, 0.45);
+      --exp: #ef4444;
+      --exp-bg: rgba(239, 68, 68, 0.13);
+      --exp-bd: rgba(239, 68, 68, 0.45);
 
       --rel: #fb923c;
       --rel-bg: rgba(251, 146, 60, 0.14);
@@ -59,6 +59,7 @@
       --comm-bg: rgba(168, 85, 247, 0.14);
       --comm-bd: rgba(168, 85, 247, 0.46);
 
+      --accent-blue: #3b82f6;
       --radius: 16px;
       --radius-sm: 11px;
     }
@@ -73,7 +74,7 @@
       padding: 0;
       background: var(--bg-main);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
       line-height: 1.45;
       overflow-x: hidden;
@@ -94,6 +95,25 @@
     }
 
     .hidden { display: none !important; }
+
+    /* ---- Bannière alerte stockage saturé ---- */
+    .storage-quota-banner {
+      background: #991b1b;
+      color: #fff;
+      border-bottom: 2px solid #f87171;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* ---- En-tête fixe ---- */
     .app-header {
@@ -117,10 +137,10 @@
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, #38bdf8, #10b981);
+      background: linear-gradient(135deg, #3b82f6, #10b981);
       display: flex; align-items: center; justify-content: center;
       color: #0b1120; font-weight: 900; font-size: 15px; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28);
     }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -166,15 +186,24 @@
     }
     .bal-top {
       display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 10px; margin-bottom: 11px;
+      gap: 8px; margin-bottom: 11px; flex-wrap: wrap;
     }
     .bal-total-val {
-      font-size: 24px; font-weight: 900; letter-spacing: -0.02em;
+      font-size: 23px; font-weight: 900; letter-spacing: -0.02em;
       color: #fff; line-height: 1.1;
     }
+    .bal-actions-row {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center;
+    }
+    .btn-closure {
+      background: rgba(168, 85, 247, 0.16); border: 1px solid var(--comm-bd); color: #e9d5ff;
+      border-radius: 10px; padding: 8px 10px; min-height: 40px; font-size: 11.5px; font-weight: 800;
+      white-space: nowrap;
+    }
+    .btn-closure:active { transform: scale(0.96); }
     .btn-adjust {
       background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
-      border-radius: 10px; padding: 10px 12px; min-height: 44px; font-size: 12px; font-weight: 800;
+      border-radius: 10px; padding: 8px 10px; min-height: 40px; font-size: 11.5px; font-weight: 800;
       white-space: nowrap;
     }
     .btn-adjust:active { transform: scale(0.96); }
@@ -221,6 +250,30 @@
     .comm-total-val {
       font-size: 21px; font-weight: 900; color: #e9d5ff; line-height: 1.15;
     }
+    .comm-period-seg {
+      display: inline-flex;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--comm-bd);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .comm-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      min-height: 28px;
+      white-space: nowrap;
+    }
+    .comm-seg-btn.active {
+      background: #7c3aed;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+    }
     .comm-sub-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px;
     }
@@ -260,7 +313,7 @@
 
     /* ---- Bandeau 4 : Dépenses Personnelles (6 sources) ---- */
     .exp-banner {
-      background: linear-gradient(160deg, rgba(244, 63, 94, 0.11), #131c31 75%);
+      background: linear-gradient(160deg, rgba(239, 68, 68, 0.11), #131c31 75%);
       border: 1px solid var(--exp-bd);
       border-radius: var(--radius);
       padding: 13px;
@@ -318,9 +371,10 @@
       border: none; background: transparent; color: var(--text-muted);
       border-radius: 10px; padding: 11px 6px; min-height: 44px; font-size: 12px; font-weight: 800;
     }
-    .mode-btn.active-kiosk { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
-    .mode-btn.active-exp { background: linear-gradient(135deg, #e11d48, #f43f5e); color: #fff; }
+    .mode-btn.active-kiosk { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+    .mode-btn.active-exp { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
     .mode-btn.active-rel { background: linear-gradient(135deg, #ea580c, #f97316); color: #fff; }
+    .mode-btn.active-tr { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; }
 
     .form-group { margin-bottom: 12px; }
     .input-ctrl, .select-ctrl {
@@ -330,8 +384,8 @@
       appearance: none; -webkit-appearance: none;
     }
     .input-ctrl:focus, .select-ctrl:focus {
-      border-color: var(--moov);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -349,7 +403,7 @@
     .net-pill.active.momo_pay { background: var(--momo-pay-bg); border-color: var(--momo-pay); color: var(--momo-pay); box-shadow: 0 0 0 1px var(--momo-pay); }
     .net-pill.active.moov_pay { background: var(--moov-pay-bg); border-color: var(--moov-pay); color: #a5b4fc; box-shadow: 0 0 0 1px var(--moov-pay); }
     .net-pill.active.cash { background: var(--cash-bg); border-color: var(--cash); color: #34d399; box-shadow: 0 0 0 1px var(--cash); }
-    .net-pill.active.comp { background: rgba(139, 92, 246, 0.2); border-color: #a78bfa; color: #ddd6fe; box-shadow: 0 0 0 1px #a78bfa; }
+    .net-pill.active.comp { background: rgba(168, 85, 247, 0.2); border-color: #a855f7; color: #e9d5ff; box-shadow: 0 0 0 1px #a855f7; }
 
     .op-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .op-pill {
@@ -357,7 +411,7 @@
       border-radius: 11px; padding: 11px 7px; min-height: 44px; font-size: 12px; font-weight: 700;
       text-align: center;
     }
-    .op-pill.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; box-shadow: 0 0 0 1px var(--moov); }
+    .op-pill.active { background: rgba(59, 130, 246, 0.18); border-color: var(--accent-blue); color: #dbeafe; box-shadow: 0 0 0 1px var(--accent-blue); }
     .op-pill.full-span { grid-column: 1 / -1; }
 
     /* ---- Option SIM MoMo Pay ---- */
@@ -388,7 +442,7 @@
       background: var(--bg-elevated); border: 1px solid var(--border-strong); color: var(--text-main);
       border-radius: 999px; padding: 8px 12px; min-height: 36px; font-size: 11.5px; font-weight: 700;
     }
-    .chip-btn.active-chip { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; }
+    .chip-btn.active-chip { background: rgba(59, 130, 246, 0.2); border-color: var(--accent-blue); color: #dbeafe; }
     .chip-btn.active-exp-chip { background: var(--exp-bg); border-color: var(--exp); color: #fda4af; }
     .chip-btn:active { transform: scale(0.95); }
 
@@ -414,7 +468,7 @@
       font-weight: 700; margin-bottom: 12px;
     }
     .err-bounds-box {
-      background: rgba(244, 63, 94, 0.16); border: 1px solid var(--exp);
+      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--exp);
       color: #fecdd3; border-radius: 10px; padding: 9px 11px; font-size: 12px;
       font-weight: 800; margin-bottom: 12px;
     }
@@ -424,14 +478,14 @@
       background: rgba(14, 22, 40, 0.7); border: 1px solid var(--border-strong);
       border-radius: 11px; padding: 11px 12px; min-height: 46px; margin-bottom: 10px; cursor: pointer;
     }
-    .check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--moov); cursor: pointer; flex-shrink: 0; }
+    .check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent-blue); cursor: pointer; flex-shrink: 0; }
 
     /* ---- Boutons ---- */
     .btn-primary {
-      width: 100%; background: linear-gradient(135deg, #0284c7, #0ea5e9); border: none; color: #fff;
+      width: 100%; background: linear-gradient(135deg, #2563eb, #3b82f6); border: none; color: #fff;
       border-radius: 13px; padding: 14px; min-height: 48px; font-size: 15px; font-weight: 800;
     }
-    .btn-primary.exp-submit { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .btn-primary.exp-submit { background: linear-gradient(135deg, #dc2626, #ef4444); }
     .btn-primary.rel-submit { background: linear-gradient(135deg, #ea580c, #f97316); }
     .btn-primary.pdf-share { background: linear-gradient(135deg, #059669, #10b981); }
     .btn-primary:active { transform: scale(0.98); }
@@ -442,17 +496,17 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-sm:active { transform: scale(0.96); }
-    .btn-purple { background: #7c3aed; border-color: #8b5cf6; color: #fff; }
+    .btn-purple { background: #7c3aed; border-color: #a855f7; color: #fff; }
     .btn-danger { background: #dc2626; border-color: #ef4444; color: #fff; }
     .btn-green { background: #059669; border-color: #10b981; color: #fff; }
-    .btn-blue { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-blue { background: #2563eb; border-color: #3b82f6; color: #fff; }
     .btn-exp { background: var(--exp-bg); border-color: var(--exp-bd); color: #fda4af; }
     .btn-rel { background: var(--rel-bg); border-color: var(--rel-bd); color: #fdba74; }
 
     .recalc-mini-btn {
-      background: var(--moov-bg);
-      border: 1px solid var(--moov-bd);
-      color: #7dd3fc;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.48);
+      color: #93c5fd;
       border-radius: 7px;
       padding: 2px 7px;
       font-size: 10px;
@@ -466,7 +520,7 @@
       width: 100%; background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: 12px; color: #fff; padding: 11px 42px; min-height: 46px; font-size: 16px; font-weight: 700; outline: none;
     }
-    .search-input:focus { border-color: var(--moov); }
+    .search-input:focus { border-color: var(--accent-blue); }
     .search-clear {
       position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 50%;
       border: none; background: var(--bg-elevated); color: var(--text-muted); font-size: 18px;
@@ -482,12 +536,13 @@
     .badge-cash { background: var(--cash-bg); color: #34d399; border: 1px solid var(--cash-bd); }
     .badge-rel { background: var(--rel-bg); color: #fdba74; border: 1px solid var(--rel-bd); }
     .badge-comm { background: var(--comm-bg); color: #e9d5ff; border: 1px solid var(--comm-bd); }
-    .badge-mem { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.55); }
-    .badge-demo { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.55); }
+    .badge-mem { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.55); }
+    .badge-demo { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.55); }
+    .badge-red { background: var(--exp-bg); color: #fda4af; border: 1px solid var(--exp-bd); }
 
     .mem-tier-opt {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid var(--moov-bd);
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.45);
       border-radius: 11px;
       padding: 9px 11px;
       margin-bottom: 12px;
@@ -508,10 +563,46 @@
       margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.9); flex-wrap: wrap;
     }
 
+    /* ---- Clôture & Rapprochement du soir ---- */
+    .closure-diag-banner {
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      border: 1px solid var(--border-strong);
+    }
+    .closure-diag-banner.ok { background: var(--cash-bg); border-color: var(--cash-bd); color: #6ee7b7; }
+    .closure-diag-banner.warn { background: var(--momo-pay-bg); border-color: var(--momo-pay-bd); color: #fde68a; }
+    .closure-diag-banner.err { background: var(--exp-bg); border-color: var(--exp-bd); color: #fecdd3; }
+
+    .closure-row-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .closure-input-row {
+      display: flex; align-items: center; gap: 6px; margin-top: 6px;
+    }
+    .btn-eq-quick {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: #93c5fd;
+      border-radius: 10px;
+      min-width: 44px;
+      height: 44px;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .btn-eq-quick:active { transform: scale(0.95); background: #263759; }
+
     /* ---- Calculatrice Intelligente Tactile ---- */
     .calc-display-box {
       background: linear-gradient(155deg, #090e1a 0%, #111b30 100%);
-      border: 1px solid var(--moov-bd);
+      border: 1px solid rgba(59, 130, 246, 0.45);
       border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 10px;
@@ -544,9 +635,9 @@
     }
     .key-btn:active { transform: scale(0.94); background: #263759; }
     .key-btn.key-plus {
-      background: rgba(56, 189, 248, 0.13);
-      border-color: var(--moov-bd);
-      color: #7dd3fc;
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
       font-size: 12.5px;
       font-weight: 800;
     }
@@ -567,8 +658,8 @@
       border-radius: 13px; padding: 11px 12px; background: var(--bg-input);
       border: 1px solid var(--border-strong); margin-bottom: 8px;
     }
-    .calc-op-card.mtn { border-color: var(--mtn-bd); background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), var(--bg-input) 70%); }
-    .calc-op-card.moov { border-color: var(--moov-bd); background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), var(--bg-input) 70%); }
+    .calc-op-card.mtn { border-color: var(--mtn-bd); background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), var(--bg-input) 70%); }
+    .calc-op-card.moov { border-color: var(--moov-bd); background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), var(--bg-input) 70%); }
     .calc-op-card.celtiis { border-color: var(--celtiis-bd); background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), var(--bg-input) 70%); }
 
     /* ---- Grilles Tarifaires & Paramètres des Commissions ---- */
@@ -580,7 +671,7 @@
     .official-grid-head.mtn-head { background: linear-gradient(135deg, #0b3b5c 0%, #0f172a 100%); border-bottom: 2px solid var(--mtn); }
     .official-grid-head.celtiis-head { background: linear-gradient(135deg, #0b3d2c 0%, #0f172a 100%); border-bottom: 2px solid var(--celtiis); }
     .official-grid-head.moov-head { background: linear-gradient(135deg, #0c3559 0%, #0f172a 100%); border-bottom: 2px solid var(--moov); }
-    .official-grid-head.comp-head { background: linear-gradient(135deg, #2e1065 0%, #0f172a 100%); border-bottom: 2px solid #a78bfa; }
+    .official-grid-head.comp-head { background: linear-gradient(135deg, #2e1065 0%, #0f172a 100%); border-bottom: 2px solid var(--comm); }
     .official-grid-head.params-head { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-bottom: 2px solid var(--cash); }
 
     .edit-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -596,11 +687,11 @@
       border-radius: 7px; color: #fff; padding: 7px 4px; min-height: 40px; font-size: 15px; font-weight: 800;
       text-align: right; outline: none;
     }
-    .tbl-inp:focus { border-color: var(--moov); }
+    .tbl-inp:focus { border-color: var(--accent-blue); }
     .tbl-inp.fee-inp { color: #fde047; }
     .tbl-inp.comm-inp { color: #34d399; }
     .del-row-btn {
-      background: rgba(244, 63, 94, 0.16); border: 1px solid var(--exp-bd); color: #fda4af;
+      background: rgba(239, 68, 68, 0.16); border: 1px solid var(--exp-bd); color: #fda4af;
       border-radius: 7px; width: 34px; height: 38px; font-weight: 900;
     }
 
@@ -625,16 +716,16 @@
       border-radius: 10px; padding: 10px 4px; min-height: 44px; font-size: 11.5px; font-weight: 800;
       text-align: center;
     }
-    .preset-btn.active { background: var(--moov-bg); border-color: var(--moov); color: #e0f2fe; }
+    .preset-btn.active { background: rgba(59, 130, 246, 0.2); border-color: var(--accent-blue); color: #dbeafe; }
 
     .rel-header-box {
       background: linear-gradient(155deg, #162442 0%, #0f172a 100%);
-      border: 1px solid var(--moov-bd); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.45); border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
     }
     .rel-title { font-size: 17px; font-weight: 900; letter-spacing: 0.02em; color: #fff; }
     .rel-period-pill {
       display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
-      background: var(--moov-bg); border: 1px solid var(--moov-bd); color: #7dd3fc;
+      background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.45); color: #93c5fd;
       font-size: 11.5px; font-weight: 800;
     }
 
@@ -648,7 +739,7 @@
     .data-table th, .data-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
     .data-table th { color: var(--text-muted); font-size: 10px; font-weight: 800; text-transform: uppercase; background: rgba(11, 17, 32, 0.55); }
     .data-table td.num, .data-table th.num { text-align: right; white-space: nowrap; }
-    .data-table tr.total-row td { font-weight: 900; background: rgba(56, 189, 248, 0.1); border-top: 1px solid var(--border-strong); color: #fff; }
+    .data-table tr.total-row td { font-weight: 900; background: rgba(59, 130, 246, 0.1); border-top: 1px solid var(--border-strong); color: #fff; }
 
     .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 
@@ -663,7 +754,7 @@
     .backup-preview-box {
       margin-top: 10px;
       background: rgba(11, 17, 32, 0.85);
-      border: 1px solid var(--moov-bd);
+      border: 1px solid rgba(59, 130, 246, 0.45);
       border-radius: 12px;
       padding: 11px;
     }
@@ -682,22 +773,22 @@
       padding: 7px 2px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
       font-size: 10.5px; font-weight: 700;
     }
-    .nav-btn.active { background: var(--moov-bg); color: var(--moov); }
+    .nav-btn.active { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
 
     /* ---- Modales & Toast ---- */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.86);
-      display: flex; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 23, 0.88);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-card {
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
       background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: 18px; padding: 16px;
+      border-radius: 18px; padding: 15px;
     }
     .toast {
       position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%;
       transform: translateX(-50%); z-index: 95;
-      background: #0f172a; color: #fff; border: 1px solid var(--moov);
+      background: #0f172a; color: #fff; border: 1px solid var(--accent-blue);
       border-radius: 999px; padding: 10px 18px; font-size: 12.5px; font-weight: 700;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); white-space: nowrap;
       max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
@@ -715,7 +806,7 @@
 
     @media print {
       body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
-      .app-header, .bottom-nav, #topBannersWrap, #tab-saisie, #tab-cahier, #tab-calc, #tab-grilles,
+      .storage-quota-banner, .app-header, .bottom-nav, #topBannersWrap, #tab-saisie, #tab-cahier, #tab-calc, #tab-grilles,
       #releveControlsCard, #releveExportCard, .modal-overlay, .toast, .no-print { display: none !important; }
       #tab-releve { display: block !important; }
       .app-main { max-width: 100% !important; padding: 0 !important; }
@@ -730,6 +821,12 @@
   </style>
 </head>
 <body>
+  <!-- BANNIÈRE ALERTE QUOTA LOCALSTORAGE SATURÉ -->
+  <div id="storageQuotaBanner" class="storage-quota-banner hidden" role="alert">
+    <span>⚠️ Stockage saturé : impossible de sauvegarder. Exportez une sauvegarde .json immédiatement !</span>
+    <button type="button" class="btn-sm btn-green" style="padding:4px 10px; min-height:30px; font-size:11px;" onclick="window.CPApp && window.CPApp.exportFullBackupJSON()">📤 Exporter .json</button>
+  </div>
+
   <!-- EN-TÊTE FIXE -->
   <header class="app-header">
     <div class="header-inner">
@@ -740,7 +837,7 @@
           <div class="brand-sub">MTN • Moov • Celtiis • MoMo Pay • Moov Pay • Espèces</div>
         </div>
       </div>
-      <span class="offline-pill">Hors-ligne v14</span>
+      <span class="offline-pill">● Hors-ligne v15</span>
     </div>
   </header>
 
@@ -754,7 +851,10 @@
             <span class="label-xs" style="margin-bottom:3px;">Total Général Disponible</span>
             <div id="heroGrandTotal" class="bal-total-val">0 FCFA</div>
           </div>
-          <button type="button" class="btn-adjust" onclick="window.CPApp && window.CPApp.openBalanceModal()">⚙️ Ajuster / Approv.</button>
+          <div class="bal-actions-row">
+            <button type="button" class="btn-closure" onclick="window.CPApp && window.CPApp.openClosureModal()">🌙 Clôture du soir</button>
+            <button type="button" class="btn-adjust" onclick="window.CPApp && window.CPApp.openBalanceModal()">⚙️ Ajuster / Approv.</button>
+          </div>
         </div>
 
         <div class="sub-bal-grid">
@@ -795,14 +895,18 @@
         </div>
       </section>
 
-      <!-- 2. COMPTE COMMISSIONS PDV & COMMISSIONS PAR RÉSEAU -->
+      <!-- 2. COMPTE COMMISSIONS PDV & FILTRE PÉRIODE RAPIDE -->
       <section class="comm-banner" aria-label="Compte Commissions PDV">
-        <div class="flex-between">
+        <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
           <div>
             <span class="label-xs" style="color:#e9d5ff; margin-bottom:2px;">🏆 COMPTE COMMISSIONS PDV</span>
             <div id="heroCommGrandTotal" class="comm-total-val">0 FCFA</div>
           </div>
-          <span class="badge badge-comm">Total Cumulé</span>
+          <div class="comm-period-seg" role="group" aria-label="Période commissions">
+            <button type="button" class="comm-seg-btn active" data-cperiod="today" onclick="window.CPApp && window.CPApp.setCommBannerPeriod('today')">Aujourd'hui</button>
+            <button type="button" class="comm-seg-btn" data-cperiod="month" onclick="window.CPApp && window.CPApp.setCommBannerPeriod('month')">Ce mois</button>
+            <button type="button" class="comm-seg-btn" data-cperiod="all" onclick="window.CPApp && window.CPApp.setCommBannerPeriod('all')">Cumul</button>
+          </div>
         </div>
 
         <div class="comm-sub-grid">
@@ -1029,12 +1133,13 @@
             </div>
           </div>
 
+          <!-- CASE TRANCHE RETRAIT : AFFICHÉE UNIQUEMENT LORSQUE manualCommOverride === true -->
           <div id="opTierApplyWrap" class="mem-tier-opt hidden">
             <label style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;">
-              <span id="opTierApplyLabel" style="font-size:12px; font-weight:700; color:#e0f2fe;">
+              <span id="opTierApplyLabel" style="font-size:12px; font-weight:700; color:#dbeafe;">
                 Appliquer aussi à toute cette tranche de retrait
               </span>
-              <input type="checkbox" id="opTierApplyCheck" style="width:20px; height:20px; accent-color:var(--moov); flex-shrink:0;" />
+              <input type="checkbox" id="opTierApplyCheck" style="width:20px; height:20px; accent-color:var(--accent-blue); flex-shrink:0;" />
             </label>
           </div>
 
@@ -1070,6 +1175,17 @@
       <!-- MODE DÉPENSE PERSONNELLE -->
       <div id="saisieExpWrap" class="hidden">
         <form id="expForm" class="card" style="border-color:var(--exp-bd);" onsubmit="return window.CPApp ? window.CPApp.submitExpForm(event) : false;">
+          <div class="grid-2 form-group">
+            <div>
+              <label class="label-xs" for="expDate">Date</label>
+              <input type="date" id="expDate" class="input-ctrl" required />
+            </div>
+            <div>
+              <label class="label-xs" for="expTime">Heure</label>
+              <input type="time" id="expTime" class="input-ctrl" required />
+            </div>
+          </div>
+
           <div class="form-group">
             <span class="label-xs" style="color:#fda4af;">Réseau / Catégorie de sortie</span>
             <div class="grid-3" style="margin-bottom:6px;" id="expSourceTop">
@@ -1099,7 +1215,7 @@
 
           <div class="form-group">
             <label class="label-xs" for="expAmount">Montant (FCFA)</label>
-            <input type="number" id="expAmount" class="input-ctrl" placeholder="Ex: 5000" min="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.updateExpLive()" />
+            <input type="number" id="expAmount" class="input-ctrl" placeholder="Ex: 5000" min="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.onExpAmountChange()" />
             <div class="quick-chips">
               <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(500)">500</button>
               <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(1000)">1 000</button>
@@ -1107,42 +1223,51 @@
               <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(5000)">5 000</button>
               <button type="button" class="chip-btn" onclick="window.CPApp && window.CPApp.setQuickExpAmt(10000)">10 000</button>
             </div>
-            <div id="expDepositCommPreview" class="comm-preview-pill hidden">
-              <span id="expDepositCommLabel">Commission Dépôt PDV générée : +0 FCFA (MTN)</span>
-              <span class="badge badge-comm">Auto</span>
-            </div>
-          </div>
 
-          <div class="grid-2 form-group">
-            <div>
-              <label class="label-xs" for="expDate">Date</label>
-              <input type="date" id="expDate" class="input-ctrl" required />
-            </div>
-            <div>
-              <label class="label-xs" for="expTime">Heure</label>
-              <input type="time" id="expTime" class="input-ctrl" required />
-            </div>
-          </div>
+            <!-- CASE À COCHER & CHAMP ÉDITABLE COMMISSION DÉPÔT PDV SUR SORTIE RÉSEAU -->
+            <div id="expDepositCommOptWrap" class="hidden" style="margin-top:10px; background:rgba(168, 85, 247, 0.08); border:1px solid var(--comm-bd); border-radius:12px; padding:10px;">
+              <label for="expGenCommCheck" style="display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; min-height:36px;">
+                <span style="font-size:12.5px; font-weight:800; color:#e9d5ff;">
+                  Appliquer une commission dépôt PDV sur cette sortie
+                </span>
+                <input type="checkbox" id="expGenCommCheck" style="width:22px; height:22px; accent-color:#a855f7; flex-shrink:0; cursor:pointer;" onchange="window.CPApp && window.CPApp.onExpGenCommToggle()" />
+              </label>
 
-          <div class="form-group">
-            <label class="label-xs" for="expNote">Note complémentaire (Optionnel)</label>
-            <input type="text" id="expNote" class="input-ctrl" placeholder="Ex: précision, bénéficiaire..." />
+              <div id="expCommInputWrap" class="hidden" style="margin-top:9px; padding-top:9px; border-top:1px dashed var(--comm-bd);">
+                <div class="flex-between" style="margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+                  <label class="label-xs" for="expCommInput" style="margin:0; color:#e9d5ff;">Montant de la commission reçue (FCFA)</label>
+                  <div style="display:flex; align-items:center; gap:5px;">
+                    <span id="expCommSourceBadge" class="badge badge-cash" style="font-size:9.5px; padding:2px 7px;">Auto</span>
+                    <button type="button" id="expRecalcCommBtn" class="recalc-mini-btn hidden" onclick="window.CPApp && window.CPApp.recalcExpComm()">↺ Auto</button>
+                  </div>
+                </div>
+                <input type="number" id="expCommInput" class="input-ctrl" step="0.001" min="0" value="0" inputmode="decimal" placeholder="Ex: 123.105" oninput="window.CPApp && window.CPApp.onExpManualCommEdit()" />
+                <div id="expCommFormulaHint" style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+                  Saisissez le montant exact reçu par SMS pour le mémoriser automatiquement.
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="live-box" style="border-color:var(--exp-bd);">
             <div class="live-grid-2">
               <div>
-                <div class="live-lbl" id="expSourceCurrLbl">Disponible (Espèces Disponible)</div>
+                <div class="live-lbl" id="expSourceCurrLbl">Disponible (Espèces)</div>
                 <div id="expSourceCurrVal" class="live-val">0 F</div>
               </div>
               <div>
-                <div class="live-lbl">Après sortie</div>
-                <div id="expSourceNewVal" class="live-val text-red">0 F</div>
+                <div class="live-lbl">Solde après dépense</div>
+                <div id="expSourceNewVal" class="live-val text-green">0 F</div>
               </div>
             </div>
           </div>
 
           <div id="expWarnBox" class="warn-box hidden"></div>
+
+          <div class="form-group">
+            <label class="label-xs" for="expNote">Commentaire (Optionnel)</label>
+            <input type="text" id="expNote" class="input-ctrl" placeholder="Ex: ticket carburant, reçu..." />
+          </div>
 
           <button type="submit" class="btn-primary exp-submit">Enregistrer la dépense personnelle</button>
         </form>
@@ -1155,7 +1280,7 @@
         <span class="label-xs" style="color:var(--moov);">Recherche rapide par numéro ou référence</span>
         <div class="search-wrap">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="phoneSearchInput" class="search-input" placeholder="Ex: 01 97 45 12 80 ou note..." autocomplete="off" oninput="window.CPApp && window.CPApp.renderCahier()" />
+          <input type="text" id="phoneSearchInput" class="search-input" placeholder="Ex: 01 97 45 12 80 ou note..." autocomplete="off" oninput="window.CPApp && window.CPApp.onCahierSearchInput()" />
           <button type="button" id="clearSearchBtn" class="search-clear hidden" onclick="window.CPApp && window.CPApp.clearSearch()">&times;</button>
         </div>
         <div id="searchStatusMsg" style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">
@@ -1163,18 +1288,19 @@
         </div>
       </div>
 
-      <div class="mode-switch">
-        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setCahierView('ops')">Journal Opérations</button>
-        <button type="button" id="cahierViewExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('exp')">Journal Dépenses</button>
+      <div class="mode-switch-3">
+        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setCahierView('ops')">Opérations</button>
+        <button type="button" id="cahierViewExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('exp')">Dépenses</button>
+        <button type="button" id="cahierViewTrBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('transfers')">Transferts (⇄)</button>
       </div>
 
       <div class="card">
         <div class="form-group" style="margin-bottom:8px;">
-          <select id="filterPeriod" class="select-ctrl" style="padding:8px 10px; font-size:14px;" onchange="window.CPApp && window.CPApp.renderCahier()">
+          <select id="filterPeriod" class="select-ctrl" style="padding:8px 10px; font-size:14px;" onchange="window.CPApp && window.CPApp.onCahierFilterChange()">
             <option value="today">Aujourd'hui</option>
-            <option value="7days">7 derniers jours</option>
+            <option value="7days" selected>7 derniers jours</option>
             <option value="month">Ce mois</option>
-            <option value="all" selected>Toutes dates</option>
+            <option value="all">Toutes dates</option>
           </select>
         </div>
 
@@ -1187,10 +1313,10 @@
 
       <div id="cahierListContainer"></div>
 
-      <div class="card" style="background:rgba(139,92,246,0.09); border-color:rgba(139,92,246,0.38);">
-        <div style="font-weight:800; color:#ddd6fe; margin-bottom:3px;">Mode Exemple / Démo (100 % manuel)</div>
+      <div class="card" style="background:rgba(168,85,247,0.09); border-color:rgba(168,85,247,0.38);">
+        <div style="font-weight:800; color:#e9d5ff; margin-bottom:3px;">Mode Exemple / Démo (100 % manuel)</div>
         <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          Ajoute quelques opérations et dépenses marquées <strong>EXEMPLE</strong> sans modifier vos vrais soldes. « Effacer les exemples » supprime uniquement les lignes EXEMPLE.
+          Ajoute quelques opérations et dépenses marquées <strong>EXEMPLE</strong> sans modifier vos vrais soldes ni vos commissions réelles. « Effacer les exemples » supprime uniquement les lignes EXEMPLE.
         </div>
         <div class="flex-wrap">
           <button type="button" class="btn-sm btn-purple" onclick="window.CPApp && window.CPApp.addDemoData()">+ Ajouter exemples</button>
@@ -1264,7 +1390,7 @@
 
     <!-- ==================== ONGLET 4 : GRILLES & PARAMÈTRES ==================== -->
     <section id="tab-grilles" class="tab-panel hidden">
-      <div class="card" style="border-color:var(--moov-bd);">
+      <div class="card" style="border-color:rgba(59,130,246,0.45);">
         <span class="label-xs" style="color:var(--moov);">Grilles Tarifaires &amp; Paramètres des Commissions Agent</span>
         <div class="grid-action-bar">
           <button type="button" class="btn-sm btn-green" onclick="window.CPApp && window.CPApp.saveDraftTariffs()">💾 Enregistrer les paramètres</button>
@@ -1290,7 +1416,7 @@
       </div>
     </section>
 
-    <!-- ==================== ONGLET 5 : RELEVÉ DE SITUATION & SAUVEGARDE ==================== -->
+    <!-- ==================== ONGLET 5 : RELEVÉ DE SITUATION, CLÔTURES & SAUVEGARDE ==================== -->
     <section id="tab-releve" class="tab-panel hidden">
       <div id="releveControlsCard" class="card">
         <span class="label-xs" style="color:var(--moov);">Paramètres du Relevé de Situation</span>
@@ -1368,9 +1494,9 @@
 
         <!-- Bloc Sauvegarde & Restauration Complète (Anti-perte) -->
         <div class="backup-box">
-          <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte)</span>
+          <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte v15)</span>
           <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:9px;">
-            Sauvegardez l'intégralité de votre cahier (6 soldes, opérations, reliquats, dépenses, commissions, règles apprises, grilles &amp; paramètres fiscaux) sur Google Drive, Fichiers ou WhatsApp.
+            Sauvegardez l'intégralité de votre cahier (6 soldes, opérations, transferts internes, reliquats, dépenses, commissions, règles apprises, clôtures du soir &amp; paramètres fiscaux) sur Google Drive, Fichiers ou WhatsApp.
           </div>
           <div class="flex-wrap" style="gap:8px;">
             <button type="button" class="btn-sm btn-green" style="flex:1;" onclick="window.CPApp && window.CPApp.exportFullBackupJSON()">📤 Exporter Sauvegarde Complète (.json)</button>
@@ -1385,7 +1511,7 @@
           <div class="flex-between" style="align-items:flex-start;">
             <div>
               <div class="rel-title">RELEVÉ DE SITUATION</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Cahier de Point — Bénin (v14)</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Cahier de Point — Bénin (v15)</div>
             </div>
             <span id="relScopeBadge" class="badge badge-moov">Tous comptes</span>
           </div>
@@ -1489,6 +1615,34 @@
               <tbody id="relExpTableBody"></tbody>
             </table>
           </div>
+        </div>
+
+        <!-- SECTION MOUVEMENTS INTERNES (TRANSFERTS ENTRE COMPTES) -->
+        <div class="card" style="border-color:var(--moov-bd);">
+          <span class="label-xs" style="color:#7dd3fc;" id="relTransfersSectionTitle">⇄ Mouvements Internes / Transferts de la Période (0)</span>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date/H</th>
+                  <th>Mouvement</th>
+                  <th class="num">Brut</th>
+                  <th class="num">Frais</th>
+                  <th class="num">Net reçu</th>
+                </tr>
+              </thead>
+              <tbody id="relTransfersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION HISTORIQUE DES CLÔTURES DU SOIR -->
+        <div class="card" style="border-color:var(--comm-bd);">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <span class="label-xs" style="margin:0; color:#e9d5ff;" id="relClosuresSectionTitle">🌙 Historique des Clôtures du Soir (0)</span>
+            <button type="button" class="btn-sm btn-purple no-print" style="padding:5px 10px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openClosureModal()">+ Nouvelle clôture</button>
+          </div>
+          <div id="relClosuresList"></div>
         </div>
 
         <div class="card">
@@ -1612,11 +1766,11 @@
         <button type="button" class="btn-primary" onclick="window.CPApp && window.CPApp.confirmExactBalances()">Enregistrer les 6 soldes exacts</button>
       </div>
 
-      <!-- MODE 3 : TRANSFERT ENTRE COMPTES -->
+      <!-- MODE 3 : TRANSFERT ENTRE COMPTES (ISOLÉ DANS state.transfers) -->
       <div id="balModalTransferWrap" class="hidden">
         <div class="form-group">
           <label class="label-xs" for="transferSourceAccount">Compte source (débité)</label>
-          <select id="transferSourceAccount" class="select-ctrl">
+          <select id="transferSourceAccount" class="select-ctrl" onchange="window.CPApp && window.CPApp.updateTransferModalLive()">
             <option value="cash">💵 Espèces Disponible</option>
             <option value="momo_pay">MoMo Pay</option>
             <option value="moov_pay">Moov Pay</option>
@@ -1627,7 +1781,7 @@
         </div>
         <div class="form-group">
           <label class="label-xs" for="transferDestAccount">Compte destination (crédité)</label>
-          <select id="transferDestAccount" class="select-ctrl">
+          <select id="transferDestAccount" class="select-ctrl" onchange="window.CPApp && window.CPApp.updateTransferModalLive()">
             <option value="mtn">MTN (UV)</option>
             <option value="moov">Moov (UV)</option>
             <option value="celtiis">Celtiis (UV)</option>
@@ -1637,15 +1791,52 @@
           </select>
         </div>
         <div class="form-group">
-          <label class="label-xs" for="transferAmountInput">Montant à transférer (FCFA)</label>
-          <input type="number" id="transferAmountInput" class="input-ctrl" placeholder="Ex: 50000" min="1" inputmode="numeric" />
+          <label class="label-xs" for="transferAmountInput">Montant brut à transférer (FCFA)</label>
+          <input type="number" id="transferAmountInput" class="input-ctrl" placeholder="Ex: 50000" min="1" inputmode="numeric" oninput="window.CPApp && window.CPApp.updateTransferModalLive()" />
         </div>
+
+        <div class="form-group">
+          <label class="label-xs" for="transferNoteInput">Note / Référence (Optionnel)</label>
+          <input type="text" id="transferNoteInput" class="input-ctrl" placeholder="Ex: Approvisionnement UV MTN depuis caisse..." />
+        </div>
+
+        <!-- OPTION FRAIS MARCHAND SI SOURCE = MOMO_PAY OU MOOV_PAY -->
+        <div id="transferMerchantFeeWrap" class="momopay-opt-box hidden">
+          <label class="momopay-opt-label" for="transferDeductMerchantFeeCheck">
+            <div>
+              <div id="transferMerchantFeeLabel" style="font-size:12px; font-weight:800; color:#fde68a;">
+                Déduire les frais de retrait marchand (0,5 %)
+              </div>
+              <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">
+                Le réseau prélève les frais marchand avant le crédit sur le compte destination.
+              </div>
+            </div>
+            <input type="checkbox" id="transferDeductMerchantFeeCheck" checked onchange="window.CPApp && window.CPApp.updateTransferModalLive()" />
+          </label>
+        </div>
+
+        <!-- SYNTHÈSE EN TEMPS RÉEL DU TRANSFERT -->
+        <div id="transferPreviewBox" class="live-box hidden" style="border-color:rgba(59,130,246,0.45); text-align:left;">
+          <div class="flex-between" style="font-size:12px; margin-bottom:4px;">
+            <span class="text-muted" id="trPrevSourceLbl">Montant brut débité sur source :</span>
+            <strong class="text-red" id="trPrevSourceVal">-0 FCFA</strong>
+          </div>
+          <div class="flex-between" id="trPrevFeeRow" style="font-size:12px; margin-bottom:4px;">
+            <span class="text-muted" id="trPrevFeeLbl">Frais prélevés par le réseau (0,5 %) :</span>
+            <strong class="text-amber" id="trPrevFeeVal">-0 FCFA</strong>
+          </div>
+          <div class="flex-between" style="font-size:12.5px; padding-top:5px; border-top:1px dashed var(--border-strong);">
+            <span style="color:#fff; font-weight:700;" id="trPrevDestLbl">Montant net crédité sur destination :</span>
+            <strong class="text-green" id="trPrevDestVal">+0 FCFA</strong>
+          </div>
+        </div>
+
         <button type="button" class="btn-primary" onclick="window.CPApp && window.CPApp.confirmTransfer()">Valider le transfert ⇄</button>
       </div>
 
       <!-- BLOC SAUVEGARDE & RESTAURATION COMPLÈTE -->
       <div class="backup-box">
-        <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte)</span>
+        <span class="label-xs" style="color:#6ee7b7; margin-bottom:4px;">💾 Sauvegarde &amp; Restauration Complète (Anti-Perte v15)</span>
         <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:9px;">
           Exportez un fichier .json complet vers Google Drive, Fichiers ou WhatsApp, ou restaurez vos données en un clic.
         </div>
@@ -1721,6 +1912,76 @@
     </div>
   </div>
 
+  <!-- MODALE 3 : CLÔTURE & RAPPROCHEMENT DU SOIR -->
+  <div id="closureModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:var(--comm-bd);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div style="font-size:16px; font-weight:900; color:#e9d5ff;">🌙 Clôture &amp; Rapprochement du soir</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="window.CPApp && window.CPApp.closeClosureModal()">&times;</button>
+      </div>
+
+      <!-- DIAGNOSTIC GLOBAL COULEUR -->
+      <div id="closureDiagBanner" class="closure-diag-banner ok">
+        ✅ Conforme — Tous les soldes et commissions correspondent.
+      </div>
+
+      <!-- BOUTON RAPIDE TOUT RECOPIER (=) -->
+      <div class="flex-between" style="margin-bottom:10px; gap:6px; flex-wrap:wrap;">
+        <span class="label-xs" style="color:var(--moov); margin:0;">1. Contrôle des 5 compteurs Réseaux &amp; Pay</span>
+        <button type="button" class="btn-sm btn-blue" style="padding:5px 10px; min-height:34px; font-size:11px;" onclick="window.CPApp && window.CPApp.fillAllClosureEqual()">= Tout recopier au théorique</button>
+      </div>
+
+      <div id="closureNetsList"></div>
+
+      <!-- 2. CONTRÔLE DE LA CAISSE ESPÈCES -->
+      <span class="label-xs" style="color:#6ee7b7; margin-top:12px;">2. Contrôle de la Caisse Espèces</span>
+      <div class="closure-row-card" style="border-color:var(--cash-bd);">
+        <div class="flex-between">
+          <strong style="color:#6ee7b7; font-size:13px;">💵 Espèces Disponible</strong>
+          <span id="clDiff_cash" class="badge badge-cash">Écart : 0 F</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+          Théorique : <strong style="color:#fff;" id="clTheo_cash">0 FCFA</strong>
+        </div>
+        <div class="closure-input-row">
+          <input type="number" id="clReal_cash" class="input-ctrl" placeholder="Espèces réelles comptées en main" inputmode="numeric" oninput="window.CPApp && window.CPApp.onClosureInputChange()" />
+          <button type="button" class="btn-eq-quick" title="Recopier le théorique" onclick="window.CPApp && window.CPApp.setClosureEqual('cash')">=</button>
+        </div>
+      </div>
+
+      <!-- BANNIÈRE DÉTECTION CROISÉE AUTOMATIQUE -->
+      <div id="closureCrossAlertBox" class="warn-box hidden" style="border-color:#3b82f6; background:rgba(59,130,246,0.16); color:#dbeafe;"></div>
+
+      <!-- 3. RAPPROCHEMENT DES COMMISSIONS PDV DU JOUR (SOLDE CUMULÉ SIM) -->
+      <div class="flex-between" style="margin-top:12px; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+        <span class="label-xs" style="color:#e9d5ff; margin:0;">3. Commissions PDV SIM (Tolérance ±<span id="clToleranceHint">5</span> F)</span>
+        <div class="comm-period-seg" id="clCommScopeWrap">
+          <button type="button" class="comm-seg-btn active" data-clscope="day" onclick="window.CPApp && window.CPApp.setClosureCommScope('day')">Journée entière</button>
+          <button type="button" class="comm-seg-btn" data-clscope="since_last" onclick="window.CPApp && window.CPApp.setClosureCommScope('since_last')">Depuis dernière clôture</button>
+        </div>
+      </div>
+
+      <div id="closureCommsList"></div>
+
+      <!-- 4. VALIDATION & RÉALIGNEMENT -->
+      <div class="form-group" style="margin-top:10px;">
+        <label class="check-row" style="border-color:var(--comm-bd);">
+          <span style="font-size:12px; font-weight:700; color:#e9d5ff;">
+            Réaligner les soldes de l'application sur les soldes réels saisis (ajuste le capital de base sans modifier l'historique)
+          </span>
+          <input type="checkbox" id="clRealignCheck" style="accent-color:#a855f7;" />
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="label-xs" for="clNoteInput">Note d'observation du soir (Optionnel)</label>
+        <input type="text" id="clNoteInput" class="input-ctrl" placeholder="Ex: RAS, caisse vérifiée à 21h..." />
+      </div>
+
+      <button type="button" class="btn-primary" style="background:linear-gradient(135deg, #7c3aed, #a855f7);" onclick="window.CPApp && window.CPApp.confirmClosure()">🌙 Valider la clôture du jour</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1728,9 +1989,9 @@
     'use strict';
 
     /* ============================================================
-       CONSTANTES, GRILLES OFFICIELLES & MOTEUR COMMISSIONS v14
+       CONSTANTES, GRILLES OFFICIELLES & MOTEUR COMMISSIONS v15
        ============================================================ */
-    const STORAGE_V14 = 'cahier_point_v14';
+    const STORAGE_V15 = 'cahier_point_v15';
     const ALL_ACCOUNTS = ['cash', 'mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const NETWORK_ACCOUNTS = ['mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
     const OPERATORS_3 = ['mtn', 'moov', 'celtiis'];
@@ -1853,6 +2114,7 @@
     function createDefaultCommissionParams() {
       return {
         tvaPct: 18,
+        closureTolerance: 5,
         aib: { mtn: 0, moov: 0, celtiis: 0 },
         celtiis: {
           depotRatePct: 0.297,
@@ -1930,6 +2192,16 @@
     }
 
     let memoryFallback = null;
+    let cachedBalances = null;
+
+    function invalidateBalanceCache() {
+      cachedBalances = null;
+    }
+
+    function setStorageQuotaWarning(isFull) {
+      const el = document.getElementById('storageQuotaBanner');
+      if (el) el.classList.toggle('hidden', !isFull);
+    }
 
     function mapAccountKey(k) {
       const s = String(k || '').toLowerCase().trim();
@@ -1953,19 +2225,16 @@
 
       if (type === 'retrait') {
         if (opt.viaMomoPay) {
-          /* Retrait via SIM MoMo Pay : Caisse espèces -M | Solde SIM MoMo Pay +(M + F) */
           return {
             netDelta: 0,
             momoPayDelta: amt + fee,
             cashDelta: -amt + rel
           };
         }
-        /* Retrait classique : Caisse espèces -M | Solde UV opérateur +M */
         return { netDelta: amt, momoPayDelta: 0, cashDelta: -amt + rel };
       }
       if (type === 'encaissement_pay') return { netDelta: amt, momoPayDelta: 0, cashDelta: rel };
       if (type === 'decaissement_pay') return { netDelta: -amt, momoPayDelta: 0, cashDelta: rel };
-      /* Dépôt client / Crédits / Forfaits : Caisse espèces +M (+ rel) | Solde UV opérateur -M */
       return { netDelta: -amt, momoPayDelta: 0, cashDelta: amt + rel };
     }
 
@@ -1974,6 +2243,9 @@
       if (!rawP || typeof rawP !== 'object') return def;
       if (rawP.tvaPct !== undefined && !isNaN(Number(rawP.tvaPct))) {
         def.tvaPct = Math.max(0, Number(rawP.tvaPct));
+      }
+      if (rawP.closureTolerance !== undefined && !isNaN(Number(rawP.closureTolerance))) {
+        def.closureTolerance = Math.max(0, Number(rawP.closureTolerance));
       }
       if (rawP.aib && typeof rawP.aib === 'object') {
         OPERATORS_3.forEach(op => {
@@ -2070,6 +2342,42 @@
       return def;
     }
 
+    function normalizeClosures(rawC) {
+      if (!Array.isArray(rawC)) return [];
+      return rawC.filter(c => c && typeof c === 'object').map(c => ({
+        id: c.id || ('cls_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        isoDate: c.isoDate || todayISO(),
+        dateStr: c.dateStr || formatDateFR(c.isoDate || todayISO()),
+        timeStr: c.timeStr || '00:00:00',
+        status: ['ok', 'warn', 'err'].includes(c.status) ? c.status : 'ok',
+        diagnosticLabel: c.diagnosticLabel || '✅ Conforme',
+        balancesSnapshot: c.balancesSnapshot || {},
+        commissionsSnapshot: c.commissionsSnapshot || {},
+        realigned: Boolean(c.realigned),
+        note: c.note || ''
+      }));
+    }
+
+    function normalizeTransfers(rawT) {
+      if (!Array.isArray(rawT)) return [];
+      return rawT.filter(t => t && typeof t === 'object').map(t => {
+        const amt = Math.max(0, Number(t.amount) || 0);
+        const fee = Math.max(0, Number(t.fee) || 0);
+        const netCredit = t.netCredit !== undefined ? Math.max(0, Number(t.netCredit) || 0) : Math.max(0, amt - fee);
+        return {
+          id: t.id || ('tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          date: t.date || todayISO(),
+          time: t.time || '00:00',
+          src: mapAccountKey(t.src || 'cash'),
+          dst: mapAccountKey(t.dst || 'mtn'),
+          amount: amt,
+          fee,
+          netCredit,
+          note: t.note || ''
+        };
+      });
+    }
+
     function normalizeState(raw) {
       const s = raw && typeof raw === 'object' ? raw : {};
       const rb = s.baseBalances || s.balances || {};
@@ -2089,7 +2397,8 @@
         moov_pay: pickBal('moov_pay', 'MOOVPAY', 'moovPay')
       };
 
-      const ops = Array.isArray(s.ops) ? s.ops.map(o => {
+      const rawOpsList = Array.isArray(s.ops) ? s.ops : (Array.isArray(s.operations) ? s.operations : []);
+      const ops = rawOpsList.map(o => {
         const net = mapAccountKey(o.net);
         const type = o.type === 'pay_encaissement' ? 'encaissement_pay'
                    : o.type === 'pay_retrait' ? 'decaissement_pay'
@@ -2124,7 +2433,7 @@
           note: o.note || '',
           isExample: Boolean(o.isExample || o.isDemo)
         };
-      }) : [];
+      });
 
       const opsById = {};
       ops.forEach(o => { opsById[o.id] = o; });
@@ -2165,18 +2474,22 @@
         };
       }) : [];
 
-      const tariffs = normalizeTariffs(s.tariffs);
-      const commissionParams = normalizeCommissionParams(s.commissionParams);
+      const transfers = normalizeTransfers(s.transfers);
+      const tariffs = normalizeTariffs(s.tariffs || s.grids);
+      const commissionParams = normalizeCommissionParams(s.commissionParams || s.settings);
       const learnedCommissions = normalizeLearnedCommissions(s.learnedCommissions);
-      return { baseBalances, ops, expenses, reliquats, tariffs, commissionParams, learnedCommissions };
+      const closures = normalizeClosures(s.closures);
+      return { baseBalances, ops, expenses, reliquats, transfers, tariffs, commissionParams, learnedCommissions, closures };
     }
 
     function loadState() {
+      invalidateBalanceCache();
       try {
-        const raw14 = window.localStorage.getItem(STORAGE_V14);
-        if (raw14) return normalizeState(JSON.parse(raw14));
+        const raw15 = window.localStorage.getItem(STORAGE_V15);
+        if (raw15) return normalizeState(JSON.parse(raw15));
 
         const legacyKeys = [
+          'cahier_point_v14', 'cahier_point_benin_v14',
           'cahier_point_v13', 'cahier_point_benin_v13',
           'cahier_point_v12', 'cahier_point_benin_v12',
           'cahier_point_v11', 'cahier_point_benin_v11',
@@ -2193,7 +2506,11 @@
           const old = window.localStorage.getItem(k);
           if (old) {
             const migrated = normalizeState(JSON.parse(old));
-            window.localStorage.setItem(STORAGE_V14, JSON.stringify(migrated));
+            window.localStorage.setItem(STORAGE_V15, JSON.stringify(migrated));
+            /* Suppression des anciennes clés legacy après migration réussie pour libérer l'espace iOS */
+            try {
+              legacyKeys.forEach(lk => window.localStorage.removeItem(lk));
+            } catch (cleanErr) { /* Ignorer si nettoyage partiel */ }
             return migrated;
           }
         }
@@ -2206,19 +2523,26 @@
         ops: [],
         expenses: [],
         reliquats: [],
+        transfers: [],
         tariffs: createDefaultTariffs(),
         commissionParams: createDefaultCommissionParams(),
-        learnedCommissions: { exact: [], tiers: [] }
+        learnedCommissions: { exact: [], tiers: [] },
+        closures: []
       });
       memoryFallback = fresh;
       return fresh;
     }
 
     function saveState() {
+      invalidateBalanceCache();
       memoryFallback = state;
       try {
-        window.localStorage.setItem(STORAGE_V14, JSON.stringify(state));
-      } catch (e) { /* Fallback mémoire */ }
+        window.localStorage.setItem(STORAGE_V15, JSON.stringify(state));
+        setStorageQuotaWarning(false);
+      } catch (e) {
+        setStorageQuotaWarning(true);
+        showToast('⚠️ Stockage saturé : exportez une sauvegarde .json immédiatement !');
+      }
     }
 
     /* ---- État applicatif ---- */
@@ -2235,7 +2559,11 @@
     let forceFormulaMode = false;
     let lastAutoCommSource = 'formula';
     let lastAutoCommValue = 0;
+    let commBannerPeriod = 'today';
     let expSource = 'cash';
+    let expManualCommOverride = false;
+    let expForceFormulaMode = false;
+    let expLastAutoCommValue = 0;
     let expDetailsOpen = false;
     let expDetailsFilter = 'all';
     let relPanelOpen = false;
@@ -2245,12 +2573,16 @@
     let relPayNet = 'mtn';
     let cahierView = 'ops';
     let cahierAccountFilter = 'all';
+    let cahierLimit = 50;
+    let cahierSearchTimer = null;
     let calcOpType = 'retrait';
     let calcMode = 'std';
     let activeGridSubTab = 'params';
     let relPreset = 'mensuel';
     let relOpsOpen = false;
     let pendingBackupRestore = null;
+    let closureCommScope = 'day';
+    let closureTheoSnapshot = null;
 
     /* ============================================================
        MOTEUR DE CALCUL TARIFAIRE, COMMISSIONS & APPRENTISSAGE
@@ -2433,6 +2765,7 @@
         return {
           ...formulaRes,
           sourceType: 'formula',
+          sourceLabel: 'Auto',
           matchedTier: type === 'retrait' ? lookupWithdrawalTier(baseOp, amt, opt.tariffs) : null
         };
       }
@@ -2448,6 +2781,7 @@
           ...formulaRes,
           comm: round3(exactRule.comm),
           sourceType: 'learned_exact',
+          sourceLabel: '🧠 Mémorisé',
           formulaHint: `🧠 Mémorisé (montant exact ${fmt(amt)} F) : ${fmtDec(exactRule.comm, 3)} F`,
           matchedTier: type === 'retrait' ? lookupWithdrawalTier(baseOp, amt, opt.tariffs) : null
         };
@@ -2464,6 +2798,7 @@
             ...formulaRes,
             comm: round3(tierRule.comm),
             sourceType: 'learned_tier',
+            sourceLabel: '🧠 Mémorisé (tranche)',
             formulaHint: `🧠 Mémorisé (tranche ${fmt(tierRule.min)} à ${fmt(tierRule.max)} F) : ${fmtDec(tierRule.comm, 3)} F`,
             matchedTier: activeTier || { min: tierRule.min, max: tierRule.max }
           };
@@ -2474,6 +2809,7 @@
       return {
         ...formulaRes,
         sourceType: 'formula',
+        sourceLabel: 'Auto',
         matchedTier: activeTier
       };
     }
@@ -2532,31 +2868,40 @@
         const t = tiers[i];
         const cand = Math.min(t.max, budget - t.fee);
         if (cand >= t.min) {
-          const res = calcFeeAndComm(op, 'retrait', cand, { ...opt, overrideFee: t.fee });
-          return { netAmt: cand, fee: t.fee, comm: res.comm };
+          const resolved = resolveAutoCommissionWithPriority(op, 'retrait', cand, { ...opt, overrideFee: t.fee });
+          return {
+            netAmt: cand,
+            fee: t.fee,
+            comm: resolved.comm,
+            sourceType: resolved.sourceType,
+            sourceLabel: resolved.sourceLabel
+          };
         }
       }
-      return { netAmt: 0, fee: 0, comm: 0 };
+      return { netAmt: 0, fee: 0, comm: 0, sourceType: 'formula', sourceLabel: 'Auto' };
     }
 
-    function computeBalances() {
+    function computeBalancesForState(targetState) {
+      const s = targetState || state;
       const bals = {
-        cash:     Number(state.baseBalances.cash) || 0,
-        mtn:      Number(state.baseBalances.mtn) || 0,
-        moov:     Number(state.baseBalances.moov) || 0,
-        celtiis:  Number(state.baseBalances.celtiis) || 0,
-        momo_pay: Number(state.baseBalances.momo_pay) || 0,
-        moov_pay: Number(state.baseBalances.moov_pay) || 0
+        cash:     Number(s.baseBalances.cash) || 0,
+        mtn:      Number(s.baseBalances.mtn) || 0,
+        moov:     Number(s.baseBalances.moov) || 0,
+        celtiis:  Number(s.baseBalances.celtiis) || 0,
+        momo_pay: Number(s.baseBalances.momo_pay) || 0,
+        moov_pay: Number(s.baseBalances.moov_pay) || 0
       };
-      state.ops.forEach(op => {
+      (s.ops || []).forEach(op => {
+        if (op.isExample === true) return;
         if (bals[op.net] !== undefined) bals[op.net] += Number(op.netDelta) || 0;
         if (op.momoPayDelta) bals.momo_pay += Number(op.momoPayDelta) || 0;
         bals.cash += Number(op.cashDelta) || 0;
       });
-      state.expenses.forEach(ex => {
+      (s.expenses || []).forEach(ex => {
+        if (ex.isExample === true) return;
         if (bals[ex.source] !== undefined) bals[ex.source] -= Number(ex.amount) || 0;
       });
-      state.reliquats.forEach(rel => {
+      (s.reliquats || []).forEach(rel => {
         if (rel.status === 'paid') {
           if (rel.paidMode === 'cash') {
             bals.cash -= Number(rel.amount) || 0;
@@ -2565,7 +2910,19 @@
           }
         }
       });
+      (s.transfers || []).forEach(tr => {
+        if (bals[tr.src] !== undefined) bals[tr.src] -= Number(tr.amount) || 0;
+        if (bals[tr.dst] !== undefined) bals[tr.dst] += Number(tr.netCredit) || 0;
+      });
       return bals;
+    }
+
+    function computeBalances() {
+      if (cachedBalances !== null) {
+        return { ...cachedBalances };
+      }
+      cachedBalances = computeBalancesForState(state);
+      return { ...cachedBalances };
     }
 
     function computeCommissionBreakdown(filterFn) {
@@ -2576,7 +2933,7 @@
       };
 
       state.ops.forEach(o => {
-        if (filterFn && !filterFn(o.date, o.isExample, o.net)) return;
+        if (filterFn && !filterFn(o.date, o.isExample, o.net, o.time)) return;
         const c = round3(Number(o.comm) || 0);
         if (c === 0) return;
         const baseOp = getBaseOperator(o.net);
@@ -2586,7 +2943,7 @@
       });
 
       state.expenses.forEach(e => {
-        if (filterFn && !filterFn(e.date, e.isExample, e.source)) return;
+        if (filterFn && !filterFn(e.date, e.isExample, e.source, e.time)) return;
         const c = round3(Number(e.depositComm) || 0);
         if (c > 0 && e.source !== 'cash') {
           const baseOp = getBaseOperator(e.source);
@@ -2596,7 +2953,7 @@
 
       state.reliquats.forEach(r => {
         if (r.status !== 'paid') return;
-        if (filterFn && !filterFn(r.paidDate, false, r.paidNetwork)) return;
+        if (filterFn && !filterFn(r.paidDate, false, r.paidNetwork, r.paidTime)) return;
         const c = round3(Number(r.paidComm) || 0);
         if (c > 0 && r.paidNetwork) {
           const baseOp = getBaseOperator(r.paidNetwork);
@@ -2619,7 +2976,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function copyTextFallback(text) {
@@ -2658,8 +3015,18 @@
         }
       });
 
-      /* 2. Compte Commissions PDV & Réseaux */
-      const commData = computeCommissionBreakdown(null);
+      /* 2. Compte Commissions PDV avec filtre rapide [Aujourd'hui | Ce mois | Cumul] — exclut strictement isExample */
+      document.querySelectorAll('.comm-period-seg .comm-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cperiod === commBannerPeriod);
+      });
+      const today = todayISO();
+      const curMonth = today.slice(0, 7);
+      const commData = computeCommissionBreakdown((dStr, isEx) => {
+        if (isEx === true) return false;
+        if (commBannerPeriod === 'today') return dStr === today;
+        if (commBannerPeriod === 'month') return String(dStr || '').slice(0, 7) === curMonth;
+        return true;
+      });
       document.getElementById('heroCommGrandTotal').textContent = `${fmtDec(commData.grandTotal, 3)} FCFA`;
       OPERATORS_3.forEach(op => {
         const sc = commData.subs[op];
@@ -2794,7 +3161,7 @@
     function renderExpenseItemHTML(ex) {
       const m = ACCOUNT_META[ex.source] || ACCOUNT_META.cash;
       return `
-        <div class="op-item" style="border-color:rgba(244,63,94,0.28);">
+        <div class="op-item" style="border-color:rgba(239,68,68,0.28);">
           <div class="op-item-top">
             <div class="flex-wrap" style="gap:5px; align-items:center;">
               <span class="badge ${m.badge}">${ex.source === 'cash' ? '💵 Espèces' : m.short}</span>
@@ -2837,7 +3204,7 @@
       document.getElementById('topBannersWrap').classList.toggle('hidden', !showTop);
 
       if (showTop) renderTopBanners();
-      if (tab === 'saisie') { syncOpTypePillsForNetwork(); updateKioskLive(false); updateExpLive(); }
+      if (tab === 'saisie') { syncOpTypePillsForNetwork(); updateKioskLive(false); updateExpLive(false); }
       if (tab === 'cahier') renderCahier();
       if (tab === 'calc') renderCalcTab();
       if (tab === 'grilles') {
@@ -2855,12 +3222,36 @@
       document.getElementById('saisieKioskWrap').classList.toggle('hidden', mode !== 'kiosk');
       document.getElementById('saisieExpWrap').classList.toggle('hidden', mode !== 'exp');
       if (mode === 'kiosk') updateKioskLive(false);
-      else updateExpLive();
+      else updateExpLive(false);
     }
 
     /* ============================================================
        ONGLET 1 : + SAISIE (FRAIS CLIENT, COMMISSIONS AGENT & MOMO PAY)
        ============================================================ */
+    function selectNet(net) {
+      selectedNet = net;
+      manualFeeOverride = false;
+      manualCommOverride = false;
+      forceFormulaMode = false;
+      document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(x => {
+        x.classList.toggle('active', x.dataset.net === net);
+      });
+      syncOpTypePillsForNetwork();
+      updateKioskLive(true);
+    }
+
+    function selectOpType(t) {
+      selectedType = t;
+      manualFeeOverride = false;
+      manualCommOverride = false;
+      forceFormulaMode = false;
+      document.querySelectorAll('#typeSelector .op-pill').forEach(x => {
+        x.classList.toggle('active', x.dataset.type === t);
+      });
+      syncOpTypePillsForNetwork();
+      updateKioskLive(true);
+    }
+
     function syncOpTypePillsForNetwork() {
       const isMomoPay = (selectedNet === 'momo_pay');
       const isMoovPay = (selectedNet === 'moov_pay');
@@ -2890,7 +3281,6 @@
         x.classList.toggle('active', x.dataset.type === selectedType);
       });
 
-      /* Option Retrait via SIM MoMo Pay */
       const showMomoOpt = ((selectedNet === 'mtn' || selectedNet === 'momo_pay') && selectedType === 'retrait');
       document.getElementById('momoPayOptionWrap').classList.toggle('hidden', !showMomoOpt);
       if (!showMomoOpt) {
@@ -2936,7 +3326,7 @@
           modeBadge.textContent = 'Manuelle';
           modeBadge.className = 'badge badge-rel';
         } else if (resolved.sourceType === 'learned_exact') {
-          modeBadge.textContent = '🧠 Mémorisé (montant)';
+          modeBadge.textContent = '🧠 Mémorisé';
           modeBadge.className = 'badge badge-mem';
         } else if (resolved.sourceType === 'learned_tier') {
           modeBadge.textContent = '🧠 Mémorisé (tranche)';
@@ -2947,12 +3337,12 @@
         }
       }
 
-      /* Option intelligente pour les tranches de retrait uniquement */
+      /* Case tranche de retrait : visible UNIQUEMENT lorsque manualCommOverride === true sur un retrait */
       const tierWrap = document.getElementById('opTierApplyWrap');
       const tierLbl = document.getElementById('opTierApplyLabel');
       const tierChk = document.getElementById('opTierApplyCheck');
       if (tierWrap && tierLbl && tierChk) {
-        const showTierOpt = (selectedType === 'retrait' && amt > 0 && resolved.matchedTier);
+        const showTierOpt = (manualCommOverride === true && selectedType === 'retrait' && amt > 0 && resolved.matchedTier);
         tierWrap.classList.toggle('hidden', !showTierOpt);
         if (showTierOpt) {
           tierLbl.textContent = `Appliquer aussi à toute cette tranche de retrait (${fmt(resolved.matchedTier.min)} à ${fmt(resolved.matchedTier.max)} FCFA)`;
@@ -2964,7 +3354,6 @@
       const feeVal = Math.max(0, Number(document.getElementById('opFeeInput').value) || 0);
       const commVal = round3(Number(document.getElementById('opCommInput').value) || 0);
 
-      /* Alerte hors bornes */
       const boundsBox = document.getElementById('opBoundsAlertBox');
       if (resolved.outOfBounds) {
         boundsBox.textContent = resolved.boundsMsg;
@@ -2973,7 +3362,6 @@
         boundsBox.classList.add('hidden');
       }
 
-      /* Bandeau formule & commission */
       const fBox = document.getElementById('opFormulaBadgeBox');
       if (amt > 0) {
         fBox.classList.remove('hidden');
@@ -3006,50 +3394,25 @@
       cashEl.textContent = `${deltas.cashDelta >= 0 ? '+' : ''}${fmt(deltas.cashDelta)} F`;
       cashEl.className = `live-val ${deltas.cashDelta >= 0 ? 'text-green' : 'text-red'}`;
 
-      document.querySelectorAll('#quickAmounts .chip-btn').forEach(c => {
-        c.classList.toggle('active-chip', Number(c.dataset.amt) === amt);
-      });
-
       const bals = computeBalances();
-      const warns = [];
-      if (isMomoRetrait && (bals.cash + deltas.cashDelta < 0)) {
-        warns.push(`⚠️ Espèces Disponible insuffisante (actuel : ${fmt(bals.cash)} F).`);
-      } else if (!isMomoRetrait && deltas.netDelta < 0 && (bals[selectedNet] + deltas.netDelta < 0)) {
-        warns.push(`⚠️ Solde ${ACCOUNT_META[selectedNet].short} insuffisant (actuel : ${fmt(bals[selectedNet])} F).`);
+      const wb = document.getElementById('opWarnBox');
+      let warn = '';
+      if (amt > 0) {
+        if (!isMomoRetrait && (bals[selectedNet] + deltas.netDelta) < 0) {
+          warn = `⚠️ Solde ${ACCOUNT_META[selectedNet].short} insuffisant (${fmt(bals[selectedNet])} F disponibles).`;
+        } else if ((bals.cash + deltas.cashDelta) < 0) {
+          warn = `⚠️ Espèces Disponible insuffisante (${fmt(bals.cash)} F en main).`;
+        }
       }
-      if (!isMomoRetrait && deltas.cashDelta < 0 && (bals.cash + deltas.cashDelta < 0)) {
-        warns.push(`⚠️ Espèces Disponible insuffisante (actuel : ${fmt(bals.cash)} F).`);
-      }
-      const warnBox = document.getElementById('opWarnBox');
-      if (warns.length) { warnBox.innerHTML = warns.join('<br/>'); warnBox.classList.remove('hidden'); }
-      else warnBox.classList.add('hidden');
-    }
+      if (warn) { wb.textContent = warn; wb.classList.remove('hidden'); }
+      else { wb.classList.add('hidden'); }
 
-    function selectNet(net) {
-      selectedNet = net;
-      manualFeeOverride = false;
-      manualCommOverride = false;
-      forceFormulaMode = false;
-      document.querySelectorAll('#netSelectorTop .net-pill, #netSelectorPay .net-pill').forEach(x => {
-        x.classList.toggle('active', x.dataset.net === net);
+      document.querySelectorAll('#quickAmounts .chip-btn').forEach(b => {
+        b.classList.toggle('active-chip', Number(b.dataset.amt) === amt);
       });
-      syncOpTypePillsForNetwork();
-      updateKioskLive(true);
     }
 
-    function selectOpType(type) {
-      selectedType = type;
-      manualFeeOverride = false;
-      manualCommOverride = false;
-      forceFormulaMode = false;
-      document.querySelectorAll('#typeSelector .op-pill').forEach(x => {
-        x.classList.toggle('active', x.dataset.type === type);
-      });
-      syncOpTypePillsForNetwork();
-      updateKioskLive(true);
-    }
-
-    function updateExpLive() {
+    function updateExpLive(autoFillComm) {
       const amt = Number(document.getElementById('expAmount').value) || 0;
       const bals = computeBalances();
       const curr = bals[expSource] || 0;
@@ -3060,14 +3423,67 @@
       newEl.textContent = `${fmt(after)} F`;
       newEl.className = `live-val ${after < 0 ? 'text-red' : 'text-green'}`;
 
-      const commPrev = document.getElementById('expDepositCommPreview');
-      if (expSource !== 'cash' && amt > 0) {
-        const depComm = calcFeeAndComm(expSource, 'depot', amt).comm;
-        const baseOp = getBaseOperator(expSource);
-        document.getElementById('expDepositCommLabel').textContent = `Commission Dépôt PDV générée : +${fmtDec(depComm, 3)} FCFA (${ACCOUNT_META[baseOp].short})`;
-        commPrev.classList.remove('hidden');
+      const optWrap = document.getElementById('expDepositCommOptWrap');
+      const genChk = document.getElementById('expGenCommCheck');
+      const inpWrap = document.getElementById('expCommInputWrap');
+      const commInp = document.getElementById('expCommInput');
+      const badgeEl = document.getElementById('expCommSourceBadge');
+      const recalcBtn = document.getElementById('expRecalcCommBtn');
+      const hintEl = document.getElementById('expCommFormulaHint');
+
+      if (expSource === 'cash') {
+        optWrap.classList.add('hidden');
+        if (genChk) genChk.checked = false;
+        if (inpWrap) inpWrap.classList.add('hidden');
+        if (commInp) commInp.value = '0';
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
       } else {
-        commPrev.classList.add('hidden');
+        optWrap.classList.remove('hidden');
+        const isChecked = Boolean(genChk && genChk.checked);
+        inpWrap.classList.toggle('hidden', !isChecked);
+
+        if (isChecked) {
+          const baseOp = getBaseOperator(expSource);
+          const resolved = resolveAutoCommissionWithPriority(baseOp, 'depot', amt, {
+            ignoreLearned: expForceFormulaMode
+          });
+
+          if (autoFillComm && !expManualCommOverride) {
+            commInp.value = amt > 0 ? resolved.comm : 0;
+            expLastAutoCommValue = resolved.comm;
+          }
+
+          const showRecalc = expManualCommOverride || (amt > 0 && resolved.sourceType !== 'formula');
+          if (recalcBtn) recalcBtn.classList.toggle('hidden', !showRecalc);
+
+          if (badgeEl) {
+            if (expManualCommOverride) {
+              badgeEl.textContent = '✏️ Manuel (sera mémorisé)';
+              badgeEl.className = 'badge badge-rel';
+            } else if (amt > 0 && resolved.sourceType === 'learned_exact') {
+              badgeEl.textContent = '🧠 Mémorisé';
+              badgeEl.className = 'badge badge-mem';
+            } else {
+              badgeEl.textContent = 'Auto';
+              badgeEl.className = 'badge badge-cash';
+            }
+          }
+
+          if (hintEl) {
+            if (amt <= 0) {
+              hintEl.textContent = 'Saisissez un montant ci-dessus pour calculer ou pré-remplir la commission.';
+            } else if (expManualCommOverride) {
+              hintEl.textContent = `Commission manuelle : sera mémorisée pour ${ACCOUNT_META[baseOp].short} · Dépôt · ${fmt(amt)} F.`;
+            } else {
+              hintEl.textContent = resolved.formulaHint;
+            }
+          }
+        } else {
+          if (commInp) commInp.value = '0';
+          expManualCommOverride = false;
+          expForceFormulaMode = false;
+        }
       }
 
       const wb = document.getElementById('expWarnBox');
@@ -3077,6 +3493,341 @@
       } else {
         wb.classList.add('hidden');
       }
+    }
+
+    /* ============================================================
+       MODALE DE TRANSFERT (AVEC FRAIS MARCHAND MOMO PAY / MOOV PAY)
+       ============================================================ */
+    function updateTransferModalLive() {
+      const src = document.getElementById('transferSourceAccount').value;
+      const dst = document.getElementById('transferDestAccount').value;
+      const amt = Math.max(0, Number(document.getElementById('transferAmountInput').value) || 0);
+      const isMerchantSrc = (src === 'momo_pay' || src === 'moov_pay');
+
+      const feeWrap = document.getElementById('transferMerchantFeeWrap');
+      const feeChk = document.getElementById('transferDeductMerchantFeeCheck');
+      const feeLbl = document.getElementById('transferMerchantFeeLabel');
+      const ratePct = Number(state.commissionParams.mtn.momoPayFeePct) || 0.5;
+
+      feeWrap.classList.toggle('hidden', !isMerchantSrc);
+      if (isMerchantSrc) {
+        feeLbl.textContent = `Déduire les frais de retrait marchand (${fmtDec(ratePct, 2)} %)`;
+      }
+
+      const prevBox = document.getElementById('transferPreviewBox');
+      if (amt <= 0) {
+        prevBox.classList.add('hidden');
+        return;
+      }
+      prevBox.classList.remove('hidden');
+
+      const deductFee = isMerchantSrc && Boolean(feeChk && feeChk.checked);
+      const feeAmt = deductFee ? Math.round(amt * (ratePct / 100)) : 0;
+      const netCredit = Math.max(0, amt - feeAmt);
+
+      document.getElementById('trPrevSourceLbl').textContent = `Montant brut débité sur ${ACCOUNT_META[src].short} :`;
+      document.getElementById('trPrevSourceVal').textContent = `-${fmt(amt)} FCFA`;
+
+      const feeRow = document.getElementById('trPrevFeeRow');
+      feeRow.classList.toggle('hidden', !isMerchantSrc);
+      document.getElementById('trPrevFeeLbl').textContent = deductFee
+        ? `Frais prélevés par le réseau (${fmtDec(ratePct, 2)} %) :`
+        : 'Frais prélevés par le réseau (désactivés) :';
+      document.getElementById('trPrevFeeVal').textContent = `-${fmt(feeAmt)} FCFA`;
+
+      document.getElementById('trPrevDestLbl').textContent = `Montant net crédité sur ${ACCOUNT_META[dst].short} :`;
+      document.getElementById('trPrevDestVal').textContent = `+${fmt(netCredit)} FCFA`;
+    }
+
+    /* ============================================================
+       MODALE DE CLÔTURE & RAPPROCHEMENT DU SOIR (SOLDE CUMULÉ SIM)
+       ============================================================ */
+    function getLastClosedCommReal(op) {
+      const sorted = (state.closures || [])
+        .slice()
+        .sort((a, b) => `${b.isoDate}T${b.timeStr || '00:00:00'}`.localeCompare(`${a.isoDate}T${a.timeStr || '00:00:00'}`));
+      for (const c of sorted) {
+        if (c && c.commissionsSnapshot && c.commissionsSnapshot[op] && c.commissionsSnapshot[op].real !== undefined) {
+          return round3(Number(c.commissionsSnapshot[op].real) || 0);
+        }
+      }
+      return 0;
+    }
+
+    function getTodayClosureCommissions() {
+      const today = todayISO();
+      let cutoffTime = '00:00:00';
+      if (closureCommScope === 'since_last') {
+        const todayClosures = (state.closures || [])
+          .filter(c => c.isoDate === today)
+          .sort((a, b) => String(b.timeStr || '').localeCompare(String(a.timeStr || '')));
+        if (todayClosures.length > 0) {
+          cutoffTime = todayClosures[0].timeStr || '00:00:00';
+        }
+      }
+
+      const data = computeCommissionBreakdown((dStr, isEx, acc, tStr) => {
+        if (isEx === true) return false;
+        if (dStr !== today) return false;
+        if (closureCommScope === 'since_last' && cutoffTime !== '00:00:00') {
+          const opT = String(tStr || '00:00').length === 5 ? `${tStr}:59` : String(tStr || '00:00:00');
+          return opT > cutoffTime;
+        }
+        return true;
+      });
+      return { subs: data.subs, grandTotal: data.grandTotal, cutoffTime };
+    }
+
+    function openClosureModal() {
+      closureCommScope = 'day';
+      closureTheoSnapshot = computeBalances();
+      const tol = Number(state.commissionParams.closureTolerance) || 5;
+      document.getElementById('clToleranceHint').textContent = fmtDec(tol, 2);
+
+      /* 1. Rendu des 5 compteurs Réseaux & Pay */
+      const netsWrap = document.getElementById('closureNetsList');
+      netsWrap.innerHTML = NETWORK_ACCOUNTS.map(acc => {
+        const meta = ACCOUNT_META[acc];
+        const theo = closureTheoSnapshot[acc] || 0;
+        return `
+          <div class="closure-row-card">
+            <div class="flex-between">
+              <span class="badge ${meta.badge}">${meta.label}</span>
+              <span id="clDiff_${acc}" class="badge badge-cash">Écart : 0 F</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">
+              Théorique : <strong style="color:#fff;" id="clTheo_${acc}">${fmt(theo)} FCFA</strong>
+            </div>
+            <div class="closure-input-row">
+              <input type="number" id="clReal_${acc}" class="input-ctrl" value="${theo}" placeholder="Solde réel sur la SIM" inputmode="numeric" oninput="window.CPApp && window.CPApp.onClosureInputChange()" />
+              <button type="button" class="btn-eq-quick" title="Recopier le théorique" onclick="window.CPApp && window.CPApp.setClosureEqual('${acc}')">=</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      /* 2. Espèces */
+      const cashTheo = closureTheoSnapshot.cash || 0;
+      document.getElementById('clTheo_cash').textContent = `${fmt(cashTheo)} FCFA`;
+      document.getElementById('clReal_cash').value = cashTheo;
+
+      /* 3. Commissions PDV du jour (avec solde commission départ de la clôture précédente) */
+      renderClosureCommRows(true);
+
+      document.getElementById('clNoteInput').value = '';
+      evaluateClosureDiagnostics(true);
+      document.getElementById('closureModal').classList.remove('hidden');
+    }
+
+    function renderClosureCommRows(prefillReal) {
+      document.querySelectorAll('#clCommScopeWrap .comm-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.clscope === closureCommScope);
+      });
+      const commInfo = getTodayClosureCommissions();
+      const commsWrap = document.getElementById('closureCommsList');
+
+      commsWrap.innerHTML = OPERATORS_3.map(op => {
+        const meta = ACCOUNT_META[op];
+        const theoC = round3(commInfo.subs[op].total || 0);
+        const defaultPrev = getLastClosedCommReal(op);
+        const prevCommReal = !prefillReal && document.getElementById(`clCommPrev_${op}`)
+          ? round3(Number(document.getElementById(`clCommPrev_${op}`).value) || 0)
+          : defaultPrev;
+        const prevWithdrawn = !prefillReal && document.getElementById(`clCommWithdrawn_${op}`)
+          ? round3(Number(document.getElementById(`clCommWithdrawn_${op}`).value) || 0)
+          : 0;
+        const attenduSIM = round3(prevCommReal + theoC - prevWithdrawn);
+        const realVal = prefillReal ? attenduSIM : (
+          document.getElementById(`clCommReal_${op}`)
+            ? round3(Number(document.getElementById(`clCommReal_${op}`).value) || 0)
+            : attenduSIM
+        );
+
+        return `
+          <div class="closure-row-card">
+            <div class="flex-between">
+              <span class="badge ${meta.badge}">COMMISSION ${meta.short.toUpperCase()}</span>
+              <span id="clCommDiff_${op}" class="badge badge-cash">Écart : 0 F</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px; line-height:1.45;">
+              <div>Gain théorique période : <strong class="text-green">+${fmtDec(theoC, 3)} F</strong></div>
+              <div>Attendu sur SIM : <strong style="color:#93c5fd;" id="clCommExpectedSim_${op}">${fmtDec(attenduSIM, 3)} F</strong> · Gain réel : <strong style="color:#fff;" id="clCommGainReel_${op}">${fmtDec(theoC, 3)} F</strong></div>
+            </div>
+            <div class="grid-3" style="margin-top:7px;">
+              <div>
+                <label class="label-xs" for="clCommPrev_${op}" style="font-size:9px;">Solde comm. départ</label>
+                <input type="number" id="clCommPrev_${op}" class="input-ctrl" step="0.001" value="${prevCommReal}" inputmode="decimal" style="min-height:42px; font-size:13.5px;" oninput="window.CPApp && window.CPApp.onClosureInputChange()" />
+              </div>
+              <div>
+                <label class="label-xs" for="clCommWithdrawn_${op}" style="font-size:9px;">Retirées auj. (F)</label>
+                <input type="number" id="clCommWithdrawn_${op}" class="input-ctrl" step="0.001" min="0" value="${prevWithdrawn}" inputmode="decimal" style="min-height:42px; font-size:13.5px;" oninput="window.CPApp && window.CPApp.onClosureInputChange()" />
+              </div>
+              <div>
+                <label class="label-xs" for="clCommReal_${op}" style="font-size:9px;">Réel sur SIM (F)</label>
+                <div style="display:flex; gap:3px;">
+                  <input type="number" id="clCommReal_${op}" class="input-ctrl" step="0.001" value="${realVal}" inputmode="decimal" style="min-height:42px; font-size:13.5px; padding:8px 6px;" oninput="window.CPApp && window.CPApp.onClosureInputChange()" />
+                  <button type="button" class="btn-eq-quick" style="min-width:34px; height:42px; font-size:14px;" title="Aligner sur attendu SIM" onclick="window.CPApp && window.CPApp.setClosureCommEqual('${op}')">=</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function evaluateClosureDiagnostics(autoSetRealign) {
+      if (!closureTheoSnapshot) closureTheoSnapshot = computeBalances();
+      const tol = Number(state.commissionParams.closureTolerance) || 5;
+      const commInfo = getTodayClosureCommissions();
+
+      let hasBalanceDiff = false;
+      const diffs = {};
+
+      ALL_ACCOUNTS.forEach(acc => {
+        const theo = closureTheoSnapshot[acc] || 0;
+        const realInp = document.getElementById(`clReal_${acc}`);
+        const real = realInp ? (Number(realInp.value) || 0) : theo;
+        const d = Math.round(real - theo);
+        diffs[acc] = { theo, real, diff: d };
+        if (d !== 0) hasBalanceDiff = true;
+
+        const badge = document.getElementById(`clDiff_${acc}`);
+        if (badge) {
+          badge.textContent = `Écart : ${d > 0 ? '+' : ''}${fmt(d)} F`;
+          badge.className = 'badge ' + (d === 0 ? 'badge-cash' : 'badge-red');
+        }
+      });
+
+      /* Détection croisée automatique Espèces <-> Réseau/Pay */
+      const crossBox = document.getElementById('closureCrossAlertBox');
+      const diffCash = diffs.cash.diff;
+      const crossMessages = [];
+      if (diffCash !== 0) {
+        NETWORK_ACCOUNTS.forEach(acc => {
+          const dNet = diffs[acc].diff;
+          if (dNet !== 0 && Math.round(diffCash + dNet) === 0) {
+            const absAmt = Math.abs(diffCash);
+            if (diffCash > 0 && dNet < 0) {
+              crossMessages.push(`💡 Probable dépôt de <strong>${fmt(absAmt)} FCFA</strong> oublié sur <strong>${ACCOUNT_META[acc].short}</strong>.`);
+            } else if (diffCash < 0 && dNet > 0) {
+              crossMessages.push(`💡 Probable retrait de <strong>${fmt(absAmt)} FCFA</strong> oublié sur <strong>${ACCOUNT_META[acc].short}</strong>.`);
+            }
+          }
+        });
+      }
+      if (crossMessages.length > 0) {
+        crossBox.innerHTML = crossMessages.join('<br/>');
+        crossBox.classList.remove('hidden');
+      } else {
+        crossBox.classList.add('hidden');
+      }
+
+      /* Commissions PDV sur portefeuille cumulé SIM */
+      let hasCommDiff = false;
+      const commSnapshot = {};
+      OPERATORS_3.forEach(op => {
+        const theoC = round3(commInfo.subs[op].total || 0);
+        const pInp = document.getElementById(`clCommPrev_${op}`);
+        const rInp = document.getElementById(`clCommReal_${op}`);
+        const wInp = document.getElementById(`clCommWithdrawn_${op}`);
+
+        const prevReal = pInp ? round3(Number(pInp.value) || 0) : 0;
+        const realC = rInp ? round3(Number(rInp.value) || 0) : prevReal;
+        const withC = wInp ? round3(Number(wInp.value) || 0) : 0;
+
+        const attenduSIM = round3(prevReal + theoC - withC);
+        const gainReel = round3((realC - prevReal) + withC);
+        const diffC = round3(gainReel - theoC);
+
+        commSnapshot[op] = {
+          prevReal,
+          real: realC,
+          withdrawn: withC,
+          gainReel,
+          theo: theoC,
+          diff: diffC
+        };
+
+        const expSimEl = document.getElementById(`clCommExpectedSim_${op}`);
+        if (expSimEl) expSimEl.textContent = `${fmtDec(attenduSIM, 3)} F`;
+        const gainEl = document.getElementById(`clCommGainReel_${op}`);
+        if (gainEl) gainEl.textContent = `${fmtDec(gainReel, 3)} F`;
+
+        const withinTol = Math.abs(diffC) <= tol;
+        if (!withinTol) hasCommDiff = true;
+
+        const cBadge = document.getElementById(`clCommDiff_${op}`);
+        if (cBadge) {
+          cBadge.textContent = `Écart : ${diffC > 0 ? '+' : ''}${fmtDec(diffC, 3)} F`;
+          cBadge.className = 'badge ' + (withinTol ? 'badge-cash' : 'badge-rel');
+        }
+      });
+
+      /* Diagnostic global couleur */
+      const diagEl = document.getElementById('closureDiagBanner');
+      let status = 'ok';
+      let label = '✅ Conforme';
+      if (hasBalanceDiff) {
+        status = 'err';
+        label = '🚨 Opération manquante ou erreur de saisie';
+        diagEl.className = 'closure-diag-banner err';
+        diagEl.textContent = `${label} — Écart détecté sur un ou plusieurs soldes UV/Pay/Espèces.`;
+      } else if (hasCommDiff) {
+        status = 'warn';
+        label = '⚠️ Écart de taux ou AIB';
+        diagEl.className = 'closure-diag-banner warn';
+        diagEl.textContent = `${label} — Soldes justes, mais écart de commissions supérieur à ±${fmtDec(tol, 2)} FCFA.`;
+      } else {
+        status = 'ok';
+        label = '✅ Conforme';
+        diagEl.className = 'closure-diag-banner ok';
+        diagEl.textContent = `${label} — Tous les soldes UV/Pay/Espèces et commissions sont conformes.`;
+      }
+
+      if (autoSetRealign) {
+        const realignChk = document.getElementById('clRealignCheck');
+        if (realignChk) realignChk.checked = hasBalanceDiff;
+      }
+
+      return { status, label, diffs, commSnapshot, hasBalanceDiff };
+    }
+
+    function confirmClosure() {
+      const evalRes = evaluateClosureDiagnostics(false);
+      const realign = Boolean(document.getElementById('clRealignCheck').checked);
+      const note = document.getElementById('clNoteInput').value.trim();
+
+      if (realign) {
+        ALL_ACCOUNTS.forEach(acc => {
+          const d = evalRes.diffs[acc].diff;
+          if (d !== 0) {
+            state.baseBalances[acc] = (Number(state.baseBalances[acc]) || 0) + d;
+          }
+        });
+      }
+
+      const iso = todayISO();
+      const record = {
+        id: 'cls_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        isoDate: iso,
+        dateStr: formatDateFR(iso),
+        timeStr: nowFullTimeStr(),
+        status: evalRes.status,
+        diagnosticLabel: evalRes.label,
+        balancesSnapshot: evalRes.diffs,
+        commissionsSnapshot: evalRes.commSnapshot,
+        realigned: realign,
+        note
+      };
+
+      if (!Array.isArray(state.closures)) state.closures = [];
+      state.closures.unshift(record);
+      saveState();
+
+      document.getElementById('closureModal').classList.add('hidden');
+      renderTopBanners();
+      if (currentTab === 'releve') renderReleve();
+      updateKioskLive(false);
+      updateExpLive(false);
+      showToast(`Clôture du soir enregistrée (${evalRes.label})${realign ? ' • Soldes réalignés' : ''} ✓`);
     }
 
     /* ============================================================
@@ -3140,17 +3891,17 @@
           warnMsg = `⚠️ Espèces Disponible insuffisante (${fmt(bals.cash)} F).`;
         }
       } else if (relPayMode === 'credit') {
-        const comm = calcFeeAndComm(relPayNet, 'credit', amt).comm;
+        const resolved = resolveAutoCommissionWithPriority(relPayNet, 'credit', amt);
         const rate = state.tariffs.rates[relPayNet].credit;
         sumEl.textContent = `Vente Crédit ${ACCOUNT_META[relPayNet].short} : -${fmt(amt)} FCFA déduits du solde ${ACCOUNT_META[relPayNet].short} (actuel : ${fmt(bals[relPayNet])} F).`;
-        commEl.textContent = `Commission PDV Crédit (${fmtDec(rate, 2)}%) : +${fmtDec(comm, 3)} FCFA ajoutés à COMMISSION ${ACCOUNT_META[relPayNet].short.toUpperCase()}.`;
+        commEl.textContent = `Commission PDV Crédit (${fmtDec(rate, 2)}%) : +${fmtDec(resolved.comm, 3)} FCFA ajoutés à COMMISSION ${ACCOUNT_META[relPayNet].short.toUpperCase()}.`;
         if (amt > 0 && bals[relPayNet] - amt < 0) {
           warnMsg = `⚠️ Solde ${ACCOUNT_META[relPayNet].short} insuffisant (${fmt(bals[relPayNet])} F).`;
         }
       } else {
-        const comm = calcFeeAndComm(relPayNet, 'depot', amt).comm;
+        const resolved = resolveAutoCommissionWithPriority(relPayNet, 'depot', amt);
         sumEl.textContent = `Dépôt Mobile Money ${ACCOUNT_META[relPayNet].short} : -${fmt(amt)} FCFA déduits du solde ${ACCOUNT_META[relPayNet].short} (actuel : ${fmt(bals[relPayNet])} F).`;
-        commEl.textContent = `Commission PDV Dépôt : +${fmtDec(comm, 3)} FCFA ajoutés à COMMISSION ${ACCOUNT_META[relPayNet].short.toUpperCase()}.`;
+        commEl.textContent = `Commission PDV Dépôt : +${fmtDec(resolved.comm, 3)} FCFA ajoutés à COMMISSION ${ACCOUNT_META[relPayNet].short.toUpperCase()}.`;
         if (amt > 0 && bals[relPayNet] - amt < 0) {
           warnMsg = `⚠️ Solde ${ACCOUNT_META[relPayNet].short} insuffisant (${fmt(bals[relPayNet])} F).`;
         }
@@ -3165,7 +3916,7 @@
     }
 
     /* ============================================================
-       ONGLET 2 : CAHIER (RECHERCHE, FILTRES, EXPORT CSV)
+       ONGLET 2 : CAHIER (RECHERCHE DEBOUNCE 150ms, PAGINATION 50, TRANSFERTS)
        ============================================================ */
     function matchPeriod(dateStr, period) {
       if (period === 'all') return true;
@@ -3202,6 +3953,23 @@
         });
     }
 
+    function getFilteredTransfers() {
+      const qRaw = document.getElementById('phoneSearchInput').value.trim().toLowerCase();
+      const period = document.getElementById('filterPeriod').value;
+      return [...(state.transfers || [])]
+        .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
+        .filter(tr => {
+          if (cahierAccountFilter !== 'all' && tr.src !== cahierAccountFilter && tr.dst !== cahierAccountFilter) return false;
+          if (!qRaw && !matchPeriod(tr.date, period)) return false;
+          if (qRaw) {
+            const srcLbl = (ACCOUNT_META[tr.src]?.short || '').toLowerCase();
+            const dstLbl = (ACCOUNT_META[tr.dst]?.short || '').toLowerCase();
+            return srcLbl.includes(qRaw) || dstLbl.includes(qRaw) || (tr.note || '').toLowerCase().includes(qRaw) || String(tr.amount).includes(qRaw);
+          }
+          return true;
+        });
+    }
+
     function renderCahierFilterChips() {
       const items = cahierView === 'ops'
         ? [
@@ -3213,7 +3981,7 @@
             { k: 'moov_pay', lbl: 'Moov Pay' }
           ]
         : [
-            { k: 'all', lbl: 'Toutes' },
+            { k: 'all', lbl: 'Tous' },
             { k: 'cash', lbl: 'Espèces' },
             { k: 'mtn', lbl: 'MTN' },
             { k: 'moov', lbl: 'Moov' },
@@ -3264,35 +4032,101 @@
         </div>`;
     }
 
+    function renderTransferCardHTML(tr) {
+      const mSrc = ACCOUNT_META[tr.src] || ACCOUNT_META.cash;
+      const mDst = ACCOUNT_META[tr.dst] || ACCOUNT_META.mtn;
+      return `
+        <div class="op-item" style="border-color:rgba(14, 165, 233, 0.35);">
+          <div class="op-item-top">
+            <div class="flex-wrap" style="gap:5px; align-items:center;">
+              <span class="badge ${mSrc.badge}">${mSrc.short}</span>
+              <span style="font-weight:900; color:#7dd3fc;">⇄</span>
+              <span class="badge ${mDst.badge}">${mDst.short}</span>
+              <span class="badge badge-mem">Transfert interne</span>
+            </div>
+            <div style="font-size:15px; font-weight:900;">${fmt(tr.amount)} F</div>
+          </div>
+          <div class="op-meta">
+            <span class="text-red">${mSrc.short}: <strong>-${fmt(tr.amount)} F</strong></span>
+            ${tr.fee > 0 ? `<span class="text-amber">Frais marchand: <strong>-${fmt(tr.fee)} F</strong></span>` : ''}
+            <span class="text-green">${mDst.short}: <strong>+${fmt(tr.netCredit)} F</strong></span>
+          </div>
+          ${tr.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(tr.note)}</div>` : ''}
+          <div class="op-actions">
+            <span class="text-muted" style="font-size:11.5px;">${formatDateFR(tr.date)} · ${tr.time || '—'}</span>
+            <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteTransfer('${tr.id}', this)">Supprimer</button>
+          </div>
+        </div>`;
+    }
+
     function renderCahier() {
       const qRaw = document.getElementById('phoneSearchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !qRaw);
       document.getElementById('cahierViewOpsBtn').className = 'mode-btn' + (cahierView === 'ops' ? ' active-kiosk' : '');
       document.getElementById('cahierViewExpBtn').className = 'mode-btn' + (cahierView === 'exp' ? ' active-exp' : '');
+      document.getElementById('cahierViewTrBtn').className = 'mode-btn' + (cahierView === 'transfers' ? ' active-tr' : '');
       renderCahierFilterChips();
 
       const container = document.getElementById('cahierListContainer');
+      let list = [];
+      let renderFn = renderOpCardHTML;
+      let emptyMsg = 'Aucune opération enregistrée pour ces critères.';
+
       if (cahierView === 'ops') {
-        const list = getFilteredOps();
+        list = getFilteredOps();
+        renderFn = renderOpCardHTML;
+        emptyMsg = 'Aucune opération enregistrée pour ces critères.';
         document.getElementById('searchStatusMsg').textContent = qRaw
           ? `${list.length} opération(s) trouvée(s) pour « ${qRaw} » (toutes dates).`
           : 'Tolère espaces, tirets et préfixes +229 / 01 (toutes dates).';
-        container.innerHTML = list.length
-          ? list.map(renderOpCardHTML).join('')
-          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune opération enregistrée pour ces critères.</div>';
-      } else {
+      } else if (cahierView === 'exp') {
         const period = document.getElementById('filterPeriod').value;
-        const list = [...state.expenses]
+        const qLower = qRaw.toLowerCase();
+        list = [...state.expenses]
           .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
-          .filter(e => matchPeriod(e.date, period) && (cahierAccountFilter === 'all' || e.source === cahierAccountFilter));
-        container.innerHTML = list.length
-          ? list.map(renderExpenseItemHTML).join('')
-          : '<div class="card text-muted" style="text-align:center; padding:24px;">Aucune dépense personnelle pour ces critères.</div>';
+          .filter(e => {
+            if (cahierAccountFilter !== 'all' && e.source !== cahierAccountFilter) return false;
+            if (!qRaw && !matchPeriod(e.date, period)) return false;
+            if (qRaw) {
+              return (e.nature || '').toLowerCase().includes(qLower) || (e.note || '').toLowerCase().includes(qLower);
+            }
+            return true;
+          });
+        renderFn = renderExpenseItemHTML;
+        emptyMsg = 'Aucune dépense personnelle pour ces critères.';
+        document.getElementById('searchStatusMsg').textContent = qRaw
+          ? `${list.length} dépense(s) trouvée(s) pour « ${qRaw} ».`
+          : 'Journal des dépenses personnelles.';
+      } else {
+        list = getFilteredTransfers();
+        renderFn = renderTransferCardHTML;
+        emptyMsg = 'Aucun transfert interne enregistré pour ces critères.';
+        document.getElementById('searchStatusMsg').textContent = qRaw
+          ? `${list.length} transfert(s) trouvé(s) pour « ${qRaw} ».`
+          : 'Transferts internes entre vos 6 comptes (isolés du volume client).';
       }
+
+      if (!list.length) {
+        container.innerHTML = `<div class="card text-muted" style="text-align:center; padding:24px;">${emptyMsg}</div>`;
+        return;
+      }
+
+      const visibleSlice = list.slice(0, cahierLimit);
+      const remaining = list.length - visibleSlice.length;
+      let html = visibleSlice.map(renderFn).join('');
+      if (remaining > 0) {
+        html += `
+          <div style="margin-top:8px; margin-bottom:12px;">
+            <button type="button" class="btn-sm btn-blue" style="width:100%;" onclick="window.CPApp && window.CPApp.loadMoreCahier()">
+              Afficher 50 de plus (${remaining} restante${remaining > 1 ? 's' : ''})
+            </button>
+          </div>`;
+      }
+      container.innerHTML = html;
     }
 
     /* ============================================================
-       ONGLET 3 : CALCULATRICE INTELLIGENTE TACTILE
+       ONGLET 3 : CALCULATRICE INTELLIGENTE CONNECTÉE À LA MÉMOIRE
        ============================================================ */
     function renderCalcTab() {
       document.querySelectorAll('#calcOpTypeGrid .net-pill').forEach(b => {
@@ -3323,22 +4157,25 @@
       }
 
       if (calcOpType === 'retrait_momo_pay') {
-        let netAmt = amt, fee = 0, comm = 0;
+        let netAmt = amt, fee = 0, comm = 0, sourceType = 'formula', sourceLabel = 'Auto';
         if (calcMode === 'std') {
-          const r = calcFeeAndComm('mtn', 'retrait', amt, { viaMomoPay: true });
-          fee = r.fee; comm = r.comm;
+          const r = resolveAutoCommissionWithPriority('mtn', 'retrait', amt, { viaMomoPay: true });
+          fee = r.fee; comm = r.comm; sourceType = r.sourceType; sourceLabel = r.sourceLabel;
         } else {
           const inc = calcMaxWithdrawable('mtn', amt, { viaMomoPay: true });
-          netAmt = inc.netAmt; fee = inc.fee; comm = inc.comm;
+          netAmt = inc.netAmt; fee = inc.fee; comm = inc.comm; sourceType = inc.sourceType; sourceLabel = inc.sourceLabel;
         }
         const totalClient = netAmt + fee;
         const levy = round3(totalClient * ((Number(state.commissionParams.mtn.momoPayFeePct) || 0) / 100));
+        const memBadge = sourceType !== 'formula' ? `<span class="badge badge-mem">${sourceLabel}</span>` : '';
+
         box.innerHTML = `
           <div class="calc-op-card mtn" style="border-color:var(--momo-pay);">
             <div class="flex-between" style="margin-bottom:8px;">
               <div class="flex-wrap" style="gap:6px; align-items:center;">
                 <strong style="font-size:14px; color:var(--momo-pay);">MTN — Retrait via SIM MoMo Pay</strong>
                 <span class="badge badge-momo_pay">Prélèvement ${fmtDec(state.commissionParams.mtn.momoPayFeePct, 2)}%</span>
+                ${memBadge}
               </div>
               ${netAmt > 0 ? `<button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11.5px;" onclick="window.CPApp && window.CPApp.sendCalcToSaisie('mtn', 'retrait', ${netAmt}, ${fee}, ${comm}, true)">Envoyer vers + Saisie →</button>` : ''}
             </div>
@@ -3374,17 +4211,29 @@
         const bounds = checkAmountBounds(x.net, calcOpType, amt);
         if (calcOpType === 'retrait') {
           if (calcMode === 'std') {
-            const r = calcFeeAndComm(x.net, 'retrait', amt);
-            const momoPayExtra = x.net === 'mtn' ? calcFeeAndComm('mtn', 'retrait', amt, { viaMomoPay: true }).comm : null;
-            return { ...x, netAmt: amt, fee: r.fee, totalClient: amt + r.fee, comm: r.comm, momoPayExtra, outOfBounds: bounds.outOfBounds, boundsMsg: bounds.message };
+            const r = resolveAutoCommissionWithPriority(x.net, 'retrait', amt);
+            const momoPayExtra = x.net === 'mtn' ? resolveAutoCommissionWithPriority('mtn', 'retrait', amt, { viaMomoPay: true }).comm : null;
+            return {
+              ...x, netAmt: amt, fee: r.fee, totalClient: amt + r.fee, comm: r.comm,
+              sourceType: r.sourceType, sourceLabel: r.sourceLabel,
+              momoPayExtra, outOfBounds: bounds.outOfBounds, boundsMsg: bounds.message
+            };
           } else {
             const inc = calcMaxWithdrawable(x.net, amt);
-            const momoPayExtra = (x.net === 'mtn' && inc.netAmt > 0) ? calcFeeAndComm('mtn', 'retrait', inc.netAmt, { viaMomoPay: true }).comm : null;
-            return { ...x, netAmt: inc.netAmt, fee: inc.fee, totalClient: inc.netAmt + inc.fee, comm: inc.comm, momoPayExtra, outOfBounds: false, boundsMsg: '' };
+            const momoPayExtra = (x.net === 'mtn' && inc.netAmt > 0) ? resolveAutoCommissionWithPriority('mtn', 'retrait', inc.netAmt, { viaMomoPay: true }).comm : null;
+            return {
+              ...x, netAmt: inc.netAmt, fee: inc.fee, totalClient: inc.netAmt + inc.fee, comm: inc.comm,
+              sourceType: inc.sourceType, sourceLabel: inc.sourceLabel,
+              momoPayExtra, outOfBounds: false, boundsMsg: ''
+            };
           }
         }
-        const r = calcFeeAndComm(x.net, calcOpType, amt);
-        return { ...x, netAmt: amt, fee: 0, totalClient: amt, comm: r.comm, momoPayExtra: null, outOfBounds: bounds.outOfBounds, boundsMsg: bounds.message };
+        const r = resolveAutoCommissionWithPriority(x.net, calcOpType, amt);
+        return {
+          ...x, netAmt: amt, fee: 0, totalClient: amt, comm: r.comm,
+          sourceType: r.sourceType, sourceLabel: r.sourceLabel,
+          momoPayExtra: null, outOfBounds: bounds.outOfBounds, boundsMsg: bounds.message
+        };
       });
 
       const minFee = Math.min(...ops.filter(o => o.netAmt > 0).map(o => o.fee));
@@ -3394,6 +4243,7 @@
         const badgeBest = calcOpType === 'retrait'
           ? (r.netAmt > 0 && r.fee === minFee && ops.some(o => o.fee > minFee) ? '<span class="best-price">Moins cher</span>' : '')
           : (r.comm === maxComm && ops.some(o => o.comm < maxComm) ? '<span class="best-price">Meilleure comm.</span>' : '');
+        const memBadge = r.sourceType !== 'formula' ? `<span class="badge badge-mem">${r.sourceLabel}</span>` : '';
 
         return `
           <div class="calc-op-card ${r.cls}">
@@ -3401,6 +4251,7 @@
               <div class="flex-wrap" style="gap:6px; align-items:center;">
                 <strong style="font-size:14px;">${r.label}</strong>
                 ${badgeBest}
+                ${memBadge}
               </div>
               ${r.netAmt > 0 ? `<button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11.5px;" onclick="window.CPApp && window.CPApp.sendCalcToSaisie('${r.net}', '${calcOpType}', ${r.netAmt}, ${r.fee}, ${r.comm}, false)">Envoyer vers + Saisie →</button>` : ''}
             </div>
@@ -3433,6 +4284,9 @@
       if (activeGridSubTab === 'params') {
         const tvaInp = document.getElementById('paramTvaPct');
         if (tvaInp) draftParams.tvaPct = Math.max(0, Number(tvaInp.value) || 0);
+
+        const tolInp = document.getElementById('paramClosureTolerance');
+        if (tolInp) draftParams.closureTolerance = Math.max(0, Number(tolInp.value) || 0);
 
         OPERATORS_3.forEach(op => {
           const aibSel = document.getElementById('paramAib_' + op);
@@ -3497,7 +4351,7 @@
       saveState();
       renderGrillesTab();
       updateKioskLive(true);
-      updateExpLive();
+      updateExpLive(true);
       showToast('Grilles & paramètres des commissions enregistrés ✓');
     }
 
@@ -3518,7 +4372,7 @@
       saveState();
       renderGrillesTab();
       updateKioskLive(true);
-      updateExpLive();
+      updateExpLive(true);
       showToast('Barèmes officiels et paramètres par défaut rétablis ✓');
     }
 
@@ -3597,7 +4451,7 @@
 
       if (!exactList.length && !tierList.length) {
         return `<div class="text-muted" style="font-size:12px; text-align:center; padding:12px 4px;">
-          Aucune commission mémorisée pour le moment. Modifiez manuellement une commission lors d'une saisie d'opération (ou cliquez sur « + Ajouter règle ») pour l'enregistrer automatiquement.
+          Aucune commission mémorisée pour le moment. Modifiez manuellement une commission lors d'une saisie d'opération ou d'une dépense réseau (ou cliquez sur « + Ajouter règle ») pour l'enregistrer automatiquement.
         </div>`;
       }
 
@@ -3608,7 +4462,7 @@
           ? `Montant exact : <strong>${fmt(rule.amount)} FCFA</strong>`
           : `Tranche retrait : <strong>${fmt(rule.min)} à ${fmt(rule.max)} FCFA</strong>`;
         return `
-          <div class="op-item" style="border-color:var(--moov-bd); margin-bottom:8px;">
+          <div class="op-item" style="border-color:rgba(59,130,246,0.45); margin-bottom:8px;">
             <div class="op-item-top">
               <div class="flex-wrap" style="gap:5px; align-items:center;">
                 <span class="badge ${m.badge}">${m.short}</span>
@@ -3630,7 +4484,7 @@
 
       let html = '';
       if (exactList.length) {
-        html += `<div class="label-xs" style="color:#7dd3fc; margin-bottom:6px;">Règles par Montant Exact (${exactList.length})</div>`;
+        html += `<div class="label-xs" style="color:#93c5fd; margin-bottom:6px;">Règles par Montant Exact (${exactList.length})</div>`;
         html += exactList.map(r => renderRow(r, 'exact')).join('');
       }
       if (tierList.length) {
@@ -3647,18 +4501,22 @@
       if (activeGridSubTab === 'params') {
         const aibOpts = (curVal) => [0, 1, 3, 5].map(v => `<option value="${v}" ${Number(curVal) === v ? 'selected' : ''}>${v} %</option>`).join('');
         container.innerHTML = `
-          <!-- 1. FISCALITÉ GLOBALE & AIB -->
+          <!-- 1. FISCALITÉ GLOBALE, AIB & TOLÉRANCE CLÔTURE -->
           <div class="official-grid-wrap">
             <div class="official-grid-head params-head">
               <div>
-                <div style="font-weight:900; color:#6ee7b7;">1. FISCALITÉ GLOBALE (TVA &amp; RETENUE AIB)</div>
-                <div style="font-size:11px; color:#cbd5e1;">Appliquée automatiquement aux formules HT et nettes</div>
+                <div style="font-weight:900; color:#6ee7b7;">1. FISCALITÉ GLOBALE, AIB &amp; CLÔTURE</div>
+                <div style="font-size:11px; color:#cbd5e1;">TVA, retenue AIB et tolérance d'arrondi de clôture du soir</div>
               </div>
             </div>
             <div class="rate-card-grid">
               <div class="rate-box">
-                <label class="label-xs" for="paramTvaPct" style="color:#7dd3fc;">TVA GLOBALE (%)</label>
+                <label class="label-xs" for="paramTvaPct" style="color:#93c5fd;">TVA GLOBALE (%)</label>
                 <input type="number" id="paramTvaPct" class="input-ctrl" step="0.1" min="0" max="100" value="${draftParams.tvaPct}" inputmode="decimal" style="text-align:right; color:#fde047; font-weight:900;" />
+              </div>
+              <div class="rate-box">
+                <label class="label-xs" for="paramClosureTolerance" style="color:#e9d5ff;">TOLÉRANCE CLÔTURE (FCFA)</label>
+                <input type="number" id="paramClosureTolerance" class="input-ctrl" step="0.5" min="0" value="${draftParams.closureTolerance}" inputmode="decimal" style="text-align:right; color:#e9d5ff; font-weight:900;" />
               </div>
               <div class="rate-box">
                 <label class="label-xs" for="paramAib_mtn" style="color:var(--mtn);">AIB MTN (%)</label>
@@ -3668,7 +4526,7 @@
                 <label class="label-xs" for="paramAib_moov" style="color:var(--moov);">AIB MOOV (%)</label>
                 <select id="paramAib_moov" class="select-ctrl">${aibOpts(draftParams.aib.moov)}</select>
               </div>
-              <div class="rate-box">
+              <div class="rate-box" style="grid-column: 1 / -1;">
                 <label class="label-xs" for="paramAib_celtiis" style="color:var(--celtiis);">AIB CELTIIS (%)</label>
                 <select id="paramAib_celtiis" class="select-ctrl">${aibOpts(draftParams.aib.celtiis)}</select>
               </div>
@@ -3717,7 +4575,7 @@
                 <input type="number" id="paramMtnDepRate" class="input-ctrl" step="0.0001" min="0" max="100" value="${draftParams.mtn.depotRatePct}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
               </div>
               <div class="rate-box" style="grid-column: 1 / -1;">
-                <label class="label-xs" for="paramMtnMomoPayFee" style="color:var(--momo-pay);">PRÉLÈVEMENT SIM MOMO PAY (% SUR M + F)</label>
+                <label class="label-xs" for="paramMtnMomoPayFee" style="color:var(--momo-pay);">PRÉLÈVEMENT SIM MOMO PAY / TRANSFERT MARCHAND (%)</label>
                 <input type="number" id="paramMtnMomoPayFee" class="input-ctrl" step="0.01" min="0" max="100" value="${draftParams.mtn.momoPayFeePct}" inputmode="decimal" style="text-align:right; color:#fde047; font-weight:900;" />
               </div>
             </div>
@@ -3747,7 +4605,7 @@
           <div class="official-grid-wrap">
             <div class="official-grid-head comp-head">
               <div>
-                <div style="font-weight:900; color:#ddd6fe;">5. VÉRIFICATION DES CAS DE TEST (AIB = 0 %)</div>
+                <div style="font-weight:900; color:#e9d5ff;">5. VÉRIFICATION DES CAS DE TEST (AIB = 0 %)</div>
                 <div style="font-size:11px; color:#cbd5e1;">Contrôle instantané des règles officielles</div>
               </div>
               <button type="button" class="btn-sm btn-purple" style="padding:6px 10px; min-height:38px; font-size:11px;" onclick="window.CPApp && window.CPApp.runVerificationTests()">▶ Vérifier les cas</button>
@@ -3758,10 +4616,10 @@
           </div>
 
           <!-- 6. COMMISSIONS MÉMORISÉES (APPRENTISSAGE AUTOMATIQUE) -->
-          <div class="official-grid-wrap" style="border-color:var(--moov-bd);">
+          <div class="official-grid-wrap" style="border-color:rgba(59,130,246,0.45);">
             <div class="official-grid-head moov-head">
               <div>
-                <div style="font-weight:900; color:#7dd3fc;">6. 🧠 COMMISSIONS MÉMORISÉES (${(state.learnedCommissions.exact.length + state.learnedCommissions.tiers.length)})</div>
+                <div style="font-weight:900; color:#93c5fd;">6. 🧠 COMMISSIONS MÉMORISÉES (${(state.learnedCommissions.exact.length + state.learnedCommissions.tiers.length)})</div>
                 <div style="font-size:11px; color:#cbd5e1;">Priorité : 1) Montant exact → 2) Tranche retrait → 3) Formule</div>
               </div>
               <button type="button" class="btn-sm btn-blue" style="padding:6px 10px; min-height:38px; font-size:11px;" onclick="window.CPApp && window.CPApp.addLearnedRulePrompt()">+ Ajouter règle</button>
@@ -3820,19 +4678,19 @@
           </div>
           <div class="rate-card-grid">
             <div class="rate-box">
-              <label class="label-xs" for="rateCreditInput" style="color:#7dd3fc;">CRÉDIT SIMPLE (%)</label>
+              <label class="label-xs" for="rateCreditInput" style="color:#93c5fd;">CRÉDIT SIMPLE (%)</label>
               <input type="number" id="rateCreditInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.credit}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitInput" style="color:#7dd3fc;">FORFAIT APPEL (%)</label>
+              <label class="label-xs" for="rateForfaitInput" style="color:#93c5fd;">FORFAIT APPEL (%)</label>
               <input type="number" id="rateForfaitInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitAppelInternetInput" style="color:#7dd3fc;">FORFAIT APPEL + INTERNET (%)</label>
+              <label class="label-xs" for="rateForfaitAppelInternetInput" style="color:#93c5fd;">FORFAIT APPEL + INTERNET (%)</label>
               <input type="number" id="rateForfaitAppelInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_appel_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
             <div class="rate-box">
-              <label class="label-xs" for="rateForfaitInternetInput" style="color:#7dd3fc;">FORFAIT INTERNET (%)</label>
+              <label class="label-xs" for="rateForfaitInternetInput" style="color:#93c5fd;">FORFAIT INTERNET (%)</label>
               <input type="number" id="rateForfaitInternetInput" class="input-ctrl" step="0.1" min="0" max="100" value="${rates.forfait_internet}" inputmode="decimal" style="text-align:right; color:#34d399; font-weight:900;" />
             </div>
           </div>
@@ -3840,7 +4698,7 @@
     }
 
     /* ============================================================
-       ONGLET 5 : RELEVÉ DE SITUATION & PDF 1.4 NATIF HORS-LIGNE
+       ONGLET 5 : RELEVÉ DE SITUATION, CLÔTURES & PDF 1.4 NATIF
        ============================================================ */
     function initReleveDefaults() {
       const now = new Date();
@@ -3898,12 +4756,17 @@
       const scope = document.getElementById('relScopeSelect').value || 'all';
       const includeDemo = document.getElementById('relIncludeDemo').checked;
 
+      /* Opérations clients uniquement (state.transfers est strictement isolé) */
       const ops = state.ops
         .filter(o => (includeDemo || !o.isExample) && o.date >= range.start && o.date <= range.end && (scope === 'all' || o.net === scope))
         .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
 
       const expenses = state.expenses
         .filter(e => (includeDemo || !e.isExample) && e.date >= range.start && e.date <= range.end && (scope === 'all' || e.source === scope || e.source === 'cash'))
+        .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
+
+      const transfers = (state.transfers || [])
+        .filter(tr => tr.date >= range.start && tr.date <= range.end && (scope === 'all' || tr.src === scope || tr.dst === scope))
         .sort((a, b) => `${a.date}T${a.time || '00:00'}`.localeCompare(`${b.date}T${b.time || '00:00'}`));
 
       const commData = computeCommissionBreakdown((dStr, isEx, acc) => {
@@ -3943,10 +4806,63 @@
 
       return {
         range, scope, editedAt: `${formatDateFR(todayISO())} à ${nowTimeStr()}`,
-        ops, expenses, commData, totalComm: commData.grandTotal, totalExp, totalVol,
+        ops, expenses, transfers, commData, totalComm: commData.grandTotal, totalExp, totalVol,
         pendingRelCount: pendingRel.length, pendingRelSum,
         byNet, byType, expBySource, bals, netsTotal, grandTotal
       };
+    }
+
+    function renderReleveClosures() {
+      const list = (state.closures || []).slice().sort((a, b) => `${b.isoDate}T${b.timeStr}`.localeCompare(`${a.isoDate}T${a.timeStr}`));
+      document.getElementById('relClosuresSectionTitle').textContent = `🌙 Historique des Clôtures du Soir (${list.length})`;
+      const container = document.getElementById('relClosuresList');
+      if (!list.length) {
+        container.innerHTML = '<div class="text-muted" style="font-size:12px; text-align:center; padding:10px 0;">Aucune clôture du soir enregistrée. Touchez « 🌙 Clôture du soir » en haut pour contrôler votre caisse.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(c => {
+        const badgeCls = c.status === 'ok' ? 'badge-cash' : (c.status === 'warn' ? 'badge-rel' : 'badge-red');
+        const diffLines = [];
+        if (c.balancesSnapshot) {
+          ALL_ACCOUNTS.forEach(acc => {
+            const item = c.balancesSnapshot[acc];
+            if (item && Number(item.diff) !== 0) {
+              diffLines.push(`${ACCOUNT_META[acc].short}: <strong>${item.diff > 0 ? '+' : ''}${fmt(item.diff)} F</strong> (Réel ${fmt(item.real)} / Théo ${fmt(item.theo)})`);
+            }
+          });
+        }
+        const commLines = [];
+        if (c.commissionsSnapshot) {
+          OPERATORS_3.forEach(op => {
+            const ci = c.commissionsSnapshot[op];
+            if (ci) {
+              const gainStr = ci.gainReel !== undefined ? `Gain réel ${fmtDec(ci.gainReel, 2)} F` : `Réel ${fmtDec(ci.real, 2)} F`;
+              commLines.push(`${ACCOUNT_META[op].short}: ${gainStr} | Théo ${fmtDec(ci.theo, 2)} F (Écart ${ci.diff > 0 ? '+' : ''}${fmtDec(ci.diff, 2)} F)`);
+            }
+          });
+        }
+
+        return `
+          <div class="op-item" style="border-color:var(--comm-bd);">
+            <div class="op-item-top">
+              <div class="flex-wrap" style="gap:5px; align-items:center;">
+                <span class="badge ${badgeCls}">${escapeHtml(c.diagnosticLabel)}</span>
+                ${c.realigned ? '<span class="badge badge-mem">Soldes réalignés</span>' : ''}
+              </div>
+              <span class="text-muted" style="font-size:11.5px; font-weight:700;">${escapeHtml(c.dateStr)} à ${escapeHtml(c.timeStr)}</span>
+            </div>
+            ${diffLines.length
+              ? `<div style="font-size:11.5px; color:#fecdd3; margin-top:4px;">Écarts soldes : ${diffLines.join(' · ')}</div>`
+              : `<div style="font-size:11.5px; color:#6ee7b7; margin-top:4px;">Tous les 6 soldes UV/Pay/Espèces exacts (écart 0 F).</div>`}
+            ${commLines.length ? `<div style="font-size:11px; color:var(--text-muted); margin-top:3px;">${commLines.join(' · ')}</div>` : ''}
+            ${c.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(c.note)}</div>` : ''}
+            <div class="op-actions no-print" style="margin-top:6px; padding-top:6px;">
+              <span class="text-muted" style="font-size:10.5px;">ID: ${escapeHtml(c.id.slice(-6))}</span>
+              <button type="button" class="btn-sm" style="padding:4px 9px; min-height:32px; font-size:11px; color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.deleteClosure('${c.id}', this)">Supprimer</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function renderReleve() {
@@ -4009,6 +4925,21 @@
         : d.expenses.map(e => `<tr><td style="white-space:nowrap;">${formatDateFR(e.date).slice(0, 5)} ${e.time || ''}</td><td><span class="badge ${ACCOUNT_META[e.source].badge}">${ACCOUNT_META[e.source].short}</span></td><td>${escapeHtml(e.nature)}${e.depositComm > 0 ? ` <span class="text-green">(+${fmtDec(e.depositComm, 3)} F comm)</span>` : ''}</td><td class="num text-red" style="font-weight:800;">-${fmt(e.amount)} F</td></tr>`).join('')
           + `<tr class="total-row"><td colspan="3">TOTAL DÉPENSES (${d.expenses.length})</td><td class="num text-red">-${fmt(d.totalExp)} F</td></tr>`;
 
+      /* Rubrique dédiée aux mouvements internes (transferts entre comptes) */
+      document.getElementById('relTransfersSectionTitle').textContent = `⇄ Mouvements Internes / Transferts de la Période (${d.transfers.length})`;
+      const trBody = document.getElementById('relTransfersTableBody');
+      trBody.innerHTML = !d.transfers.length
+        ? '<tr><td colspan="5" class="text-muted" style="text-align:center; padding:10px;">Aucun transfert interne sur cette période.</td></tr>'
+        : d.transfers.map(tr => `<tr>
+            <td style="white-space:nowrap;">${formatDateFR(tr.date).slice(0, 5)} ${tr.time || ''}</td>
+            <td><strong>${ACCOUNT_META[tr.src].short}</strong> → <strong>${ACCOUNT_META[tr.dst].short}</strong></td>
+            <td class="num text-red">-${fmt(tr.amount)} F</td>
+            <td class="num text-amber">${tr.fee > 0 ? `-${fmt(tr.fee)} F` : '0 F'}</td>
+            <td class="num text-green" style="font-weight:800;">+${fmt(tr.netCredit)} F</td>
+          </tr>`).join('');
+
+      renderReleveClosures();
+
       document.getElementById('relOpsSectionTitle').textContent = `Journal des Opérations (${d.ops.length})`;
       document.getElementById('relToggleOpsBtn').textContent = relOpsOpen ? 'Replier ▴' : 'Déplier ▾';
       document.getElementById('relOpsListWrap').classList.toggle('hidden', !relOpsOpen);
@@ -4066,8 +4997,8 @@
       };
 
       rect(ML, y, UW, 64, '0.06 0.10 0.19');
-      text('CAHIER DE POINT — BÉNIN (v14)', ML + 12, y - 20, { bold: true, size: 12.5, color: '1 1 1' });
-      text('RELEVÉ DE SITUATION FINANCIÈRE', ML + 12, y - 35, { bold: true, size: 9.8, color: '0.22 0.74 0.97' });
+      text('CAHIER DE POINT — BÉNIN (v15)', ML + 12, y - 20, { bold: true, size: 12.5, color: '1 1 1' });
+      text('RELEVÉ DE SITUATION FINANCIÈRE', ML + 12, y - 35, { bold: true, size: 9.8, color: '0.23 0.51 0.96' });
       text(`Période : Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)} (${d.range.label})`, ML + 12, y - 50, { size: 8.6, color: '0.88 0.92 0.98' });
       text(`Édité le ${d.editedAt}`, ML + UW - 12, y - 50, { size: 8.2, color: '0.78 0.84 0.92', align: 'right' });
       y -= 76;
@@ -4125,15 +5056,29 @@
           if (idx % 2 === 1) rect(ML, y, UW, 15, '0.99 0.96 0.97');
           text(`${formatDateFR(e.date)} ${e.time || ''}`, ML + 6, y - 10.5, { size: 8 });
           text(ACCOUNT_META[e.source].short, ML + 115, y - 10.5, { bold: true, size: 8 });
-          text(e.nature, ML + 205, y - 10.5, { size: 8, maxW: 220 });
+          const natLabel = e.depositComm > 0 ? `${e.nature} (+${fmtDec(e.depositComm, 2)} F comm)` : e.nature;
+          text(natLabel, ML + 205, y - 10.5, { size: 8, maxW: 220 });
           text(`-${fmt(e.amount)} F`, ML + UW - 6, y - 10.5, { bold: true, size: 8, color: '0.75 0.07 0.24', align: 'right' });
           line(ML, y - 15, ML + UW, y - 15); y -= 15;
         });
       }
 
-      heading(`4. JOURNAL DES OPÉRATIONS (${d.ops.length})`);
+      if (d.transfers && d.transfers.length > 0) {
+        heading(`4. MOUVEMENTS INTERNES / TRANSFERTS (${d.transfers.length})`);
+        d.transfers.forEach((tr, idx) => {
+          ensure(16);
+          if (idx % 2 === 1) rect(ML, y, UW, 15, '0.96 0.98 1');
+          text(`${formatDateFR(tr.date)} ${tr.time || ''}`, ML + 6, y - 10.5, { size: 8 });
+          text(`${ACCOUNT_META[tr.src].short} -> ${ACCOUNT_META[tr.dst].short}`, ML + 115, y - 10.5, { bold: true, size: 8 });
+          text(`Brut: -${fmt(tr.amount)} F | Frais: -${fmt(tr.fee)} F`, ML + 245, y - 10.5, { size: 8 });
+          text(`Net: +${fmt(tr.netCredit)} F`, ML + UW - 6, y - 10.5, { bold: true, size: 8, color: '0.02 0.47 0.34', align: 'right' });
+          line(ML, y - 15, ML + UW, y - 15); y -= 15;
+        });
+      }
+
+      heading(`${d.transfers && d.transfers.length > 0 ? '5' : '4'}. JOURNAL DES OPÉRATIONS CLIENTS (${d.ops.length} — VOLUME ${fmt(d.totalVol)} F)`);
       if (!d.ops.length) {
-        text('Aucune opération sur la période.', ML + 6, y - 8, { size: 8.4, color: '0.40 0.45 0.55' });
+        text('Aucune opération client sur la période.', ML + 6, y - 8, { size: 8.4, color: '0.40 0.45 0.55' });
       } else {
         d.ops.forEach((o, idx) => {
           ensure(15);
@@ -4152,7 +5097,7 @@
       const totalPages = pages.length;
       pages.forEach((pCmds, idx) => {
         pCmds.push(`0.80 0.84 0.90 RG 0.5 w ${ML} 34 m ${ML + UW} 34 l S`);
-        pCmds.push(`BT /F1 7.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${ML} 22 Tm (${pdfEscapeWinAnsi('Cahier de Point Bénin (v14) — Relevé généré 100% hors-ligne')}) Tj ET`);
+        pCmds.push(`BT /F1 7.5 Tf 0.45 0.50 0.60 rg 1 0 0 1 ${ML} 22 Tm (${pdfEscapeWinAnsi('Cahier de Point Bénin (v15) — Relevé généré 100% hors-ligne')}) Tj ET`);
         const pgTxt = `Page ${idx + 1} / ${totalPages}`;
         pCmds.push(`BT /F2 7.5 Tf 0.20 0.25 0.35 rg 1 0 0 1 ${(ML + UW - approxW(pgTxt, 7.5, false)).toFixed(1)} 22 Tm (${pdfEscapeWinAnsi(pgTxt)}) Tj ET`);
       });
@@ -4193,11 +5138,11 @@
     async function shareRelevePDF() {
       const d = computeReleveData();
       const bytes = buildRelevePDFBytes(d);
-      const filename = `Releve_Cahier_Point_${d.range.fileTag}.pdf`;
+      const filename = `Releve_Cahier_Point_v15_${d.range.fileTag}.pdf`;
       try {
         const file = new File([bytes], filename, { type: 'application/pdf' });
         if (navigator.share && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Relevé (${d.range.label})`, text: `Relevé du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)}` });
+          await navigator.share({ files: [file], title: `Relevé v15 (${d.range.label})`, text: `Relevé du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)}` });
           showToast('PDF prêt pour partage WhatsApp !');
           return;
         }
@@ -4209,9 +5154,9 @@
     function shareReleveWhatsAppText() {
       const d = computeReleveData();
       const text = [
-        `📊 *RELEVÉ DE SITUATION — CAHIER DE POINT BÉNIN (v14)*`,
+        `📊 *RELEVÉ DE SITUATION — CAHIER DE POINT BÉNIN (v15)*`,
         `📅 Du ${formatDateFR(d.range.start)} au ${formatDateFR(d.range.end)}`,
-        `• Opérations : ${d.ops.length} | Volume : ${fmt(d.totalVol)} F`,
+        `• Opérations clients : ${d.ops.length} | Volume : ${fmt(d.totalVol)} F`,
         `• 🏆 Commissions PDV : +${fmtDec(d.totalComm, 2)} F (COMMISSION MTN: +${fmtDec(d.commData.subs.mtn.total, 2)} | COMMISSION MOOV: +${fmtDec(d.commData.subs.moov.total, 2)} | COMMISSION CELTIIS: +${fmtDec(d.commData.subs.celtiis.total, 2)})`,
         `• ⏳ Reliquats en attente : ${fmt(d.pendingRelSum)} F (${d.pendingRelCount})`,
         `• 💸 Dépenses perso. : -${fmt(d.totalExp)} F (${d.expenses.length})`,
@@ -4226,24 +5171,24 @@
     }
 
     /* ============================================================
-       SAUVEGARDE & RESTAURATION COMPLÈTE (.JSON)
+       SAUVEGARDE & RESTAURATION COMPLÈTE (.JSON v15)
        ============================================================ */
     async function exportFullBackupJSON() {
       const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
-      const filename = `cahier-point-backup-${stamp}.json`;
+      const filename = `cahier-point-v15-${todayISO()}.json`;
 
       const payload = {
         app: 'Cahier de Point — Bénin',
-        version: 'v14',
+        version: 'v15',
         exportedAt: now.toISOString(),
         exportedDisplay: `${formatDateFR(todayISO())} à ${nowFullTimeStr()}`,
         summary: {
           balances: computeBalances(),
           opsCount: state.ops.length,
+          transfersCount: (state.transfers || []).length,
           expensesCount: state.expenses.length,
           reliquatsCount: state.reliquats.length,
+          closuresCount: (state.closures || []).length,
           learnedRulesCount: ((state.learnedCommissions && state.learnedCommissions.exact ? state.learnedCommissions.exact.length : 0) + (state.learnedCommissions && state.learnedCommissions.tiers ? state.learnedCommissions.tiers.length : 0))
         },
         data: state
@@ -4257,7 +5202,7 @@
         if (navigator.share && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: 'Sauvegarde Cahier de Point (v14)',
+            title: 'Sauvegarde Cahier de Point (v15)',
             text: `Sauvegarde complète du ${payload.exportedDisplay}`
           });
           showToast('Fichier de sauvegarde partagé ✓');
@@ -4282,12 +5227,12 @@
       const html = !pendingBackupRestore ? '' : `
         <div class="backup-preview-box">
           <div class="flex-between" style="margin-bottom:6px;">
-            <strong style="color:#7dd3fc; font-size:12.5px;">📄 Aperçu du fichier sélectionné</strong>
+            <strong style="color:#93c5fd; font-size:12.5px;">📄 Aperçu du fichier sélectionné</strong>
             <span class="badge badge-comm">${escapeHtml(pendingBackupRestore.version)}</span>
           </div>
           <div style="font-size:11.5px; color:#cbd5e1; line-height:1.5;">
             <div>Exporté le : <strong>${escapeHtml(pendingBackupRestore.exportedDisplay)}</strong></div>
-            <div>Contenu : <strong>${pendingBackupRestore.opsCount}</strong> op(s), <strong>${pendingBackupRestore.reliquatsCount}</strong> reliquat(s), <strong>${pendingBackupRestore.expensesCount}</strong> dépense(s), <strong>${pendingBackupRestore.learnedCount}</strong> règle(s) mémorisée(s)</div>
+            <div>Contenu : <strong>${pendingBackupRestore.opsCount}</strong> op(s), <strong>${pendingBackupRestore.transfersCount}</strong> transfert(s), <strong>${pendingBackupRestore.reliquatsCount}</strong> reliquat(s), <strong>${pendingBackupRestore.expensesCount}</strong> dépense(s), <strong>${pendingBackupRestore.closuresCount}</strong> clôture(s), <strong>${pendingBackupRestore.learnedCount}</strong> règle(s)</div>
             <div>Total Général : <strong class="text-green">${fmt(pendingBackupRestore.grandTotal)} FCFA</strong> (Espèces : ${fmt(pendingBackupRestore.balances.cash)} F)</div>
           </div>
           <div class="flex-wrap" style="gap:7px; margin-top:9px;">
@@ -4309,33 +5254,12 @@
         try {
           const parsed = JSON.parse(String(evt.target.result || ''));
           const rawState = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
-          if (!rawState || (!rawState.baseBalances && !rawState.balances && !Array.isArray(rawState.ops))) {
+          if (!rawState || (!rawState.baseBalances && !rawState.balances && !Array.isArray(rawState.ops) && !Array.isArray(rawState.operations))) {
             showToast('Fichier JSON non reconnu comme sauvegarde Cahier de Point.');
             return;
           }
           const normalized = normalizeState(rawState);
-          const tempBals = {
-            cash: Number(normalized.baseBalances.cash) || 0,
-            mtn: Number(normalized.baseBalances.mtn) || 0,
-            moov: Number(normalized.baseBalances.moov) || 0,
-            celtiis: Number(normalized.baseBalances.celtiis) || 0,
-            momo_pay: Number(normalized.baseBalances.momo_pay) || 0,
-            moov_pay: Number(normalized.baseBalances.moov_pay) || 0
-          };
-          normalized.ops.forEach(o => {
-            if (tempBals[o.net] !== undefined) tempBals[o.net] += Number(o.netDelta) || 0;
-            if (o.momoPayDelta) tempBals.momo_pay += Number(o.momoPayDelta) || 0;
-            tempBals.cash += Number(o.cashDelta) || 0;
-          });
-          normalized.expenses.forEach(e => {
-            if (tempBals[e.source] !== undefined) tempBals[e.source] -= Number(e.amount) || 0;
-          });
-          normalized.reliquats.forEach(r => {
-            if (r.status === 'paid') {
-              if (r.paidMode === 'cash') tempBals.cash -= Number(r.amount) || 0;
-              else if (r.paidNetwork && tempBals[r.paidNetwork] !== undefined) tempBals[r.paidNetwork] -= Number(r.amount) || 0;
-            }
-          });
+          const tempBals = computeBalancesForState(normalized);
           const gTotal = ALL_ACCOUNTS.reduce((s, a) => s + (tempBals[a] || 0), 0);
           const learnedCnt = (normalized.learnedCommissions.exact.length || 0) + (normalized.learnedCommissions.tiers.length || 0);
 
@@ -4343,8 +5267,10 @@
             version: parsed.version || 'Sauvegarde',
             exportedDisplay: parsed.exportedDisplay || formatDateFR(todayISO()),
             opsCount: normalized.ops.length,
+            transfersCount: (normalized.transfers || []).length,
             expensesCount: normalized.expenses.length,
             reliquatsCount: normalized.reliquats.length,
+            closuresCount: (normalized.closures || []).length,
             learnedCount: learnedCnt,
             balances: tempBals,
             grandTotal: gTotal,
@@ -4360,7 +5286,7 @@
     }
 
     /* ============================================================
-       MODE EXEMPLE / DÉMO (100 % MANUEL) & EXPORT CSV
+       MODE EXEMPLE / DÉMO (100 % MANUEL & STRICTEMENT ISOLÉ)
        ============================================================ */
     function addDemoData() {
       const today = todayISO();
@@ -4391,7 +5317,7 @@
         { id: 'ex_dep_' + Date.now() + '_2', date: today, time: '15:00', source: 'momo_pay', nature: 'Carburant', note: '', amount: 2000, depositComm: 0, isExample: true }
       );
       saveState(); renderTopBanners(); renderCahier();
-      showToast('Exemples ajoutés (sans toucher aux vrais soldes) ✓');
+      showToast('Exemples ajoutés (soldes & commissions réels intacts) ✓');
     }
 
     function clearDemoData() {
@@ -4414,9 +5340,14 @@
         'DEPENSE', e.date, e.time, ACCOUNT_META[e.source].short, e.nature.replace(/;/g, ','),
         'NON', '', -e.amount, 0, -e.amount, 0, 0, 0, round3(e.depositComm || 0)
       ]));
+      (state.transfers || []).forEach(tr => rows.push([
+        'TRANSFERT_INTERNE', tr.date, tr.time, `${ACCOUNT_META[tr.src].short} -> ${ACCOUNT_META[tr.dst].short}`,
+        (tr.note || 'Transfert interne').replace(/;/g, ','), 'NON', '', tr.amount, 0,
+        -tr.amount, 0, tr.netCredit, tr.fee || 0, 0
+      ]));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.join(';')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `cahier_point_v14_${todayISO()}.csv`;
+      const a = document.createElement('a'); a.href = url; a.download = `cahier_point_v15_${todayISO()}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       showToast('Export CSV téléchargé !');
@@ -4430,6 +5361,10 @@
       setSaisieMode,
       selectNet,
       selectOpType,
+      setCommBannerPeriod: p => {
+        commBannerPeriod = p;
+        renderTopBanners();
+      },
       toggleMomoPayOption: () => {
         viaMomoPay = Boolean(document.getElementById('opViaMomoPayCheck').checked);
         manualFeeOverride = false;
@@ -4488,9 +5423,8 @@
         const feeVal = Math.max(0, Number(document.getElementById('opFeeInput').value) || 0);
         const commVal = round3(Number(document.getElementById('opCommInput').value) || 0);
         const applyTierChk = document.getElementById('opTierApplyCheck');
-        const applyToTier = Boolean(applyTierChk && applyTierChk.checked && selectedType === 'retrait');
+        const applyToTier = Boolean(manualCommOverride && applyTierChk && applyTierChk.checked && selectedType === 'retrait');
 
-        /* Mémorisation automatique si commission modifiée manuellement ou tranche cochée */
         const wasManuallyEdited = manualCommOverride && Math.abs(commVal - lastAutoCommValue) >= 0.0005;
         let learnedSavedMsg = '';
         if (wasManuallyEdited || applyToTier) {
@@ -4586,13 +5520,40 @@
 
       selectExpSource: src => {
         expSource = src;
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
         document.querySelectorAll('#expSourceTop .net-pill, #expSourceBot .net-pill').forEach(x => {
           x.classList.toggle('active', x.dataset.esrc === src);
         });
-        updateExpLive();
+        updateExpLive(true);
       },
       setExpNature: nat => { document.getElementById('expNature').value = nat; },
-      setQuickExpAmt: amt => { document.getElementById('expAmount').value = amt; updateExpLive(); },
+      setQuickExpAmt: amt => {
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
+        document.getElementById('expAmount').value = amt;
+        updateExpLive(true);
+      },
+      onExpAmountChange: () => {
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
+        updateExpLive(true);
+      },
+      onExpGenCommToggle: () => {
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
+        updateExpLive(true);
+      },
+      onExpManualCommEdit: () => {
+        expManualCommOverride = true;
+        updateExpLive(false);
+      },
+      recalcExpComm: () => {
+        expManualCommOverride = false;
+        expForceFormulaMode = true;
+        updateExpLive(true);
+        showToast('Commission dépôt recalculée selon la formule par défaut ✓');
+      },
       updateExpLive,
       submitExpForm: e => {
         if (e && e.preventDefault) e.preventDefault();
@@ -4600,7 +5561,29 @@
         const amount = Number(document.getElementById('expAmount').value) || 0;
         if (!nature || amount <= 0) { showToast('Saisissez la nature et le montant.'); return false; }
 
-        const depositComm = expSource !== 'cash' ? calcFeeAndComm(expSource, 'depot', amount).comm : 0;
+        const genChk = document.getElementById('expGenCommCheck');
+        const commInp = document.getElementById('expCommInput');
+        const isCommApplied = (expSource !== 'cash' && Boolean(genChk && genChk.checked));
+        const depositComm = isCommApplied
+          ? round3(Math.max(0, Number(commInp && commInp.value) || 0))
+          : 0;
+
+        let learnedSavedMsg = '';
+        if (isCommApplied) {
+          const baseOp = getBaseOperator(expSource);
+          const defaultFormulaComm = calcFeeAndComm(baseOp, 'depot', amount).comm;
+          const isDifferentFromFormula = Math.abs(depositComm - defaultFormulaComm) >= 0.0005;
+          if (expManualCommOverride || (depositComm > 0 && isDifferentFromFormula)) {
+            upsertLearnedCommission({
+              operator: baseOp,
+              opKey: 'depot',
+              amount: Math.round(amount),
+              comm: depositComm,
+              applyToTier: false
+            });
+            learnedSavedMsg = ` · 🧠 Mémorisée (${ACCOUNT_META[baseOp].short} · ${fmt(amount)} F)`;
+          }
+        }
 
         state.expenses.push({
           id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
@@ -4618,12 +5601,73 @@
         document.getElementById('expNature').value = '';
         document.getElementById('expAmount').value = '';
         document.getElementById('expNote').value = '';
+        if (genChk) genChk.checked = false;
+        if (commInp) commInp.value = '0';
+        expManualCommOverride = false;
+        expForceFormulaMode = false;
         document.getElementById('expTime').value = nowTimeStr();
-        updateExpLive();
+        updateExpLive(false);
         showToast(depositComm > 0
-          ? `Dépense (-${fmt(amount)} F) + Comm. Dépôt (+${fmtDec(depositComm, 3)} F) ✓`
-          : `Dépense enregistrée (-${fmt(amount)} F sur Espèces) ✓`);
+          ? `Dépense (-${fmt(amount)} F) + Comm. Dépôt (+${fmtDec(depositComm, 3)} F)${learnedSavedMsg} ✓`
+          : `Dépense enregistrée (-${fmt(amount)} F sur ${ACCOUNT_META[expSource].short}) ✓`);
         return false;
+      },
+
+      /* Clôture & Rapprochement du soir */
+      openClosureModal,
+      closeClosureModal: () => document.getElementById('closureModal').classList.add('hidden'),
+      setClosureEqual: acc => {
+        if (!closureTheoSnapshot) closureTheoSnapshot = computeBalances();
+        const inp = document.getElementById(`clReal_${acc}`);
+        if (inp) inp.value = closureTheoSnapshot[acc] || 0;
+        evaluateClosureDiagnostics(false);
+      },
+      fillAllClosureEqual: () => {
+        if (!closureTheoSnapshot) closureTheoSnapshot = computeBalances();
+        ALL_ACCOUNTS.forEach(acc => {
+          const inp = document.getElementById(`clReal_${acc}`);
+          if (inp) inp.value = closureTheoSnapshot[acc] || 0;
+        });
+        evaluateClosureDiagnostics(false);
+        showToast('Tous les soldes réels alignés sur le théorique (=)');
+      },
+      setClosureCommScope: scope => {
+        closureCommScope = scope;
+        renderClosureCommRows(true);
+        evaluateClosureDiagnostics(false);
+      },
+      setClosureCommEqual: op => {
+        const commInfo = getTodayClosureCommissions();
+        const theoC = round3(commInfo.subs[op].total || 0);
+        const pInp = document.getElementById(`clCommPrev_${op}`);
+        const wInp = document.getElementById(`clCommWithdrawn_${op}`);
+        const prevReal = pInp ? round3(Number(pInp.value) || 0) : 0;
+        const withC = wInp ? round3(Number(wInp.value) || 0) : 0;
+        const attenduSIM = round3(prevReal + theoC - withC);
+        const inp = document.getElementById(`clCommReal_${op}`);
+        if (inp) inp.value = attenduSIM;
+        evaluateClosureDiagnostics(false);
+      },
+      onClosureInputChange: () => evaluateClosureDiagnostics(false),
+      confirmClosure,
+      deleteClosure: (id, btn) => {
+        if (btn.dataset.confirm === '1') {
+          state.closures = (state.closures || []).filter(c => c.id !== id);
+          saveState();
+          renderReleveClosures();
+          showToast('Clôture supprimée ✓');
+        } else {
+          btn.dataset.confirm = '1';
+          btn.textContent = 'Confirmer ?';
+          btn.classList.add('btn-danger');
+          setTimeout(() => {
+            if (btn && btn.parentNode) {
+              btn.dataset.confirm = '0';
+              btn.textContent = 'Supprimer';
+              btn.classList.remove('btn-danger');
+            }
+          }, 3000);
+        }
       },
 
       /* Reliquats */
@@ -4642,9 +5686,9 @@
         const paidTime = nowFullTimeStr();
         const paidNet = relPayMode === 'cash' ? '' : relPayNet;
         const paidComm = relPayMode === 'credit'
-          ? calcFeeAndComm(relPayNet, 'credit', amt).comm
+          ? resolveAutoCommissionWithPriority(relPayNet, 'credit', amt).comm
           : relPayMode === 'depot'
-            ? calcFeeAndComm(relPayNet, 'depot', amt).comm
+            ? resolveAutoCommissionWithPriority(relPayNet, 'depot', amt).comm
             : 0;
 
         if (activeRelPayId) {
@@ -4689,7 +5733,7 @@
         renderTopBanners();
         if (currentTab === 'cahier') renderCahier();
         updateKioskLive(false);
-        updateExpLive();
+        updateExpLive(false);
         showToast(`Reliquat payé (${fmt(amt)} F)${paidComm > 0 ? ` • +${fmtDec(paidComm, 3)} F comm.` : ''} ✓`);
       },
       cancelPendingRel: (relId, btn) => {
@@ -4721,7 +5765,7 @@
           saveState();
           renderTopBanners();
           if (currentTab === 'cahier') renderCahier();
-          if (currentTab === 'saisie') updateExpLive();
+          if (currentTab === 'saisie') updateExpLive(false);
           showToast('Dépense supprimée — source recréditée ✓');
         } else {
           btn.dataset.confirm = '1';
@@ -4731,12 +5775,17 @@
         }
       },
 
-      /* Modale Ajuster / Approv. */
+      /* Modale Ajuster / Approv. / Transfert */
       openBalanceModal: () => {
         const bals = computeBalances();
         ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = bals[a]; });
         document.getElementById('approvAmountInput').value = '';
         document.getElementById('transferAmountInput').value = '';
+        const trNoteInp = document.getElementById('transferNoteInput');
+        if (trNoteInp) trNoteInp.value = '';
+        const chk = document.getElementById('transferDeductMerchantFeeCheck');
+        if (chk) chk.checked = true;
+        updateTransferModalLive();
         window.CPApp.setBalModalTab('approv');
         document.getElementById('balanceModal').classList.remove('hidden');
       },
@@ -4748,7 +5797,9 @@
         document.getElementById('balModalApprovWrap').classList.toggle('hidden', m !== 'approv');
         document.getElementById('balModalExactWrap').classList.toggle('hidden', m !== 'exact');
         document.getElementById('balModalTransferWrap').classList.toggle('hidden', m !== 'transfer');
+        if (m === 'transfer') updateTransferModalLive();
       },
+      updateTransferModalLive,
       addApprovQuick: amt => {
         const cur = Number(document.getElementById('approvAmountInput').value) || 0;
         document.getElementById('approvAmountInput').value = cur + amt;
@@ -4761,7 +5812,7 @@
         saveState();
         renderTopBanners();
         updateKioskLive(false);
-        updateExpLive();
+        updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
         showToast(`+${fmt(amt)} F ajoutés sur ${ACCOUNT_META[acc].short} ✓`);
       },
@@ -4776,7 +5827,7 @@
         saveState();
         renderTopBanners();
         updateKioskLive(false);
-        updateExpLive();
+        updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
         showToast('Les 6 soldes exacts sont enregistrés ✓');
       },
@@ -4786,22 +5837,83 @@
         const amt = Number(document.getElementById('transferAmountInput').value) || 0;
         if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
         if (src === dst) { showToast('Choisissez deux comptes différents.'); return; }
-        state.baseBalances[src] = (Number(state.baseBalances[src]) || 0) - amt;
-        state.baseBalances[dst] = (Number(state.baseBalances[dst]) || 0) + amt;
+
+        const isMerchantSrc = (src === 'momo_pay' || src === 'moov_pay');
+        const feeChk = document.getElementById('transferDeductMerchantFeeCheck');
+        const deductFee = isMerchantSrc && Boolean(feeChk && feeChk.checked);
+        const ratePct = Number(state.commissionParams.mtn.momoPayFeePct) || 0.5;
+        const feeAmt = deductFee ? Math.round(amt * (ratePct / 100)) : 0;
+        const netCredit = Math.max(0, amt - feeAmt);
+        const noteInp = document.getElementById('transferNoteInput');
+        const note = noteInp ? noteInp.value.trim() : '';
+
+        if (!Array.isArray(state.transfers)) state.transfers = [];
+        state.transfers.push({
+          id: 'tr_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          date: todayISO(),
+          time: nowTimeStr(),
+          src,
+          dst,
+          amount: amt,
+          fee: feeAmt,
+          netCredit,
+          note
+        });
+
         saveState();
         renderTopBanners();
+        if (currentTab === 'cahier') renderCahier();
+        if (currentTab === 'releve') renderReleve();
         updateKioskLive(false);
-        updateExpLive();
+        updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
-        showToast(`Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
+        showToast(feeAmt > 0
+          ? `Transfert ${ACCOUNT_META[src].short} (-${fmt(amt)} F) → ${ACCOUNT_META[dst].short} (+${fmt(netCredit)} F net, frais ${fmt(feeAmt)} F) ✓`
+          : `Transfert ${ACCOUNT_META[src].short} → ${ACCOUNT_META[dst].short} (${fmt(amt)} F) ✓`);
       },
 
-      /* Cahier */
+      /* Cahier (avec Debounce 150ms, Pagination 50 et suppression de transferts) */
       renderCahier,
-      clearSearch: () => { document.getElementById('phoneSearchInput').value = ''; renderCahier(); },
-      setCahierView: v => { cahierView = v; renderCahier(); },
-      setCahierFilter: f => { cahierAccountFilter = f; renderCahier(); },
-      searchByPhone: p => { document.getElementById('phoneSearchInput').value = p; renderCahier(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      onCahierSearchInput: () => {
+        const qRaw = document.getElementById('phoneSearchInput').value.trim();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !qRaw);
+        clearTimeout(cahierSearchTimer);
+        cahierSearchTimer = setTimeout(() => {
+          cahierLimit = 50;
+          renderCahier();
+        }, 150);
+      },
+      clearSearch: () => {
+        clearTimeout(cahierSearchTimer);
+        document.getElementById('phoneSearchInput').value = '';
+        cahierLimit = 50;
+        renderCahier();
+      },
+      onCahierFilterChange: () => {
+        cahierLimit = 50;
+        renderCahier();
+      },
+      setCahierView: v => {
+        cahierView = v;
+        cahierLimit = 50;
+        renderCahier();
+      },
+      setCahierFilter: f => {
+        cahierAccountFilter = f;
+        cahierLimit = 50;
+        renderCahier();
+      },
+      loadMoreCahier: () => {
+        cahierLimit += 50;
+        renderCahier();
+      },
+      searchByPhone: p => {
+        clearTimeout(cahierSearchTimer);
+        document.getElementById('phoneSearchInput').value = p;
+        cahierLimit = 50;
+        renderCahier();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
       deleteOperation: (opId, btn) => {
         if (btn.dataset.confirm === '1') {
           state.ops = state.ops.filter(o => o.id !== opId);
@@ -4810,6 +5922,23 @@
           renderTopBanners();
           renderCahier();
           showToast('Opération supprimée — soldes recalculés ✓');
+        } else {
+          btn.dataset.confirm = '1';
+          btn.textContent = 'Confirmer ?';
+          btn.classList.add('btn-danger');
+          setTimeout(() => { if (btn && btn.parentNode) { btn.dataset.confirm = '0'; btn.textContent = 'Supprimer'; btn.classList.remove('btn-danger'); } }, 3000);
+        }
+      },
+      deleteTransfer: (trId, btn) => {
+        if (btn.dataset.confirm === '1') {
+          state.transfers = (state.transfers || []).filter(t => t.id !== trId);
+          saveState();
+          renderTopBanners();
+          renderCahier();
+          if (currentTab === 'releve') renderReleve();
+          updateKioskLive(false);
+          updateExpLive(false);
+          showToast('Transfert supprimé — soldes source et destination réajustés ✓');
         } else {
           btn.dataset.confirm = '1';
           btn.textContent = 'Confirmer ?';
@@ -4880,6 +6009,7 @@
         saveState();
         renderGrillesTab();
         updateKioskLive(true);
+        updateExpLive(true);
         showToast(`Commission mémorisée mise à jour (${fmtDec(newComm, 3)} F) — historique intact ✓`);
       },
       deleteLearnedRule: (kind, id, btn) => {
@@ -4889,6 +6019,7 @@
             saveState();
             renderGrillesTab();
             updateKioskLive(true);
+            updateExpLive(true);
             showToast('Règle de commission mémorisée supprimée ✓');
           }
         } else {
@@ -4926,6 +6057,8 @@
                   <option value="depot">Dépôt</option>
                   <option value="retrait">Retrait classique</option>
                   <option value="retrait_momo_pay">Retrait (SIM MoMo Pay)</option>
+                  <option value="encaissement_pay">Encaissement Pay</option>
+                  <option value="decaissement_pay">Décaissement Pay</option>
                   <option value="credit">Crédit Simple</option>
                   <option value="forfait">Forfait Appel</option>
                   <option value="forfait_appel_internet">Forfait Appel + Internet</option>
@@ -4960,6 +6093,7 @@
         saveState();
         renderGrillesTab();
         updateKioskLive(true);
+        updateExpLive(true);
         showToast(`Règle mémorisée (${ACCOUNT_META[operator].short} · ${fmt(amount)} F → ${fmtDec(comm, 3)} F) ✓`);
       },
 
@@ -5004,7 +6138,7 @@
       downloadRelevePDF: () => {
         const d = computeReleveData();
         const bytes = buildRelevePDFBytes(d);
-        downloadPdfBlob(bytes, `Releve_Cahier_Point_${d.range.fileTag}.pdf`);
+        downloadPdfBlob(bytes, `Releve_Cahier_Point_v15_${d.range.fileTag}.pdf`);
         showToast('Relevé PDF téléchargé !');
       },
       shareReleveWhatsAppText,
@@ -5029,7 +6163,7 @@
         if (currentTab === 'releve') renderReleve();
         if (currentTab === 'grilles') renderGrillesTab();
         updateKioskLive(false);
-        updateExpLive();
+        updateExpLive(false);
         document.getElementById('balanceModal').classList.add('hidden');
         showToast('Toutes vos données ont été restaurées avec succès ✓');
       },
@@ -5059,7 +6193,7 @@
       syncOpTypePillsForNetwork();
       renderTopBanners();
       updateKioskLive(false);
-      updateExpLive();
+      updateExpLive(false);
     }
 
     if (document.readyState === 'loading') {
