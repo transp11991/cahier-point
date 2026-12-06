@@ -826,6 +826,139 @@
       .text-muted, .label-xs, .synth-tile-lbl { color: #475569 !important; }
       #relOpsListWrap { display: block !important; }
     }
+  
+
+    /* CP_UNPAID_LOANS_V2 */
+    .unpaid-banner-card {
+      background: linear-gradient(160deg, rgba(185, 28, 28, 0.22), var(--bg-card, #111827) 70%);
+      border: 1px solid rgba(248, 113, 113, 0.48);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .loans-banner-card {
+      background: linear-gradient(160deg, rgba(67, 56, 202, 0.24), var(--bg-card, #111827) 70%);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .unpaid-card-strip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px dashed rgba(248, 113, 113, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .badge-unpaid {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+    }
+    .badge-paid-late {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .badge-loan-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+    }
+    .badge-loan-repaid {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .btn-settle-unpaid {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-repay-loan {
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .loan-card {
+      border-color: rgba(129, 140, 248, 0.48) !important;
+      background: linear-gradient(165deg, rgba(49, 46, 129, 0.22), var(--bg-card, #111827) 75%);
+    }
+    .loan-source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .loan-source-btn {
+      background: var(--bg-input, #0b1120);
+      border: 1px solid var(--border-strong, #334155);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .loan-source-btn.active {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: #818cf8;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45);
+    }
+    .unpaid-check-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+  
   </style>
 </head>
 <body>
@@ -1033,10 +1166,13 @@
     </div>
 
     <!-- ==================== ONGLET 1 : + SAISIE ==================== -->
-    <section id="tab-saisie" class="tab-panel">
+    <div id="unpaidAndLoansBanners" style="margin:0 auto;max-width:680px;padding:0 12px;"></div>
+
+  <section id="tab-saisie" class="tab-panel">
       <div class="mode-switch">
         <button type="button" id="modeKioskBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setSaisieMode('kiosk')">📱 Opération Client</button>
         <button type="button" id="modeExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setSaisieMode('exp')">💸 Dépense Personnelle</button>
+        <button type="button" id="modeLoanBtn" class="mode-btn" onclick="CPApp.setSaisieMode('loan')">🤝 Prêt</button>
       </div>
 
       <!-- MODE OPÉRATION CLIENT -->
@@ -1114,6 +1250,18 @@
             <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
               Si &gt; 0 : ajouté en caisse (<strong>Espèces Disponible</strong>) et enregistré dans <strong>Reliquats à Payer</strong>.
             </div>
+
+        <div id="opUnpaidWrap" class="unpaid-check-box">
+          <label class="check-row" style="margin:0;background:transparent;border:none;padding:0;align-items:flex-start;">
+            <input type="checkbox" id="opIsUnpaidCheck" onchange="CPApp.onUnpaidToggle()">
+            <span style="font-size:12px;line-height:1.35;"><strong>⏳ Opération non payée par le client</strong> (créance à encaisser — n'ajoute pas d'espèces en caisse)</span>
+          </label>
+          <div id="opUnpaidClientNameWrap" class="hidden" style="margin-top:8px;">
+            <input type="text" id="opUnpaidClientName" class="input-ctrl" placeholder="Nom du client (optionnel, ex: Koffi)">
+          </div>
+        </div>
+  
+
           </div>
 
           <div class="form-group">
@@ -1280,6 +1428,64 @@
           <button type="submit" class="btn-primary exp-submit">Enregistrer la dépense personnelle</button>
         </form>
       </div>
+    
+
+      <div id="saisieLoanWrap" class="hidden">
+        <div class="card">
+          <form id="loanForm" onsubmit="return CPApp.submitLoanForm(event)">
+            <div style="font-size:14.5px;font-weight:800;color:#c7d2fe;margin-bottom:10px;">🤝 Enregistrer un prêt accordé</div>
+
+            <div class="form-group">
+              <label class="label-xs">Compte débité</label>
+              <div id="loanSourceSelector" class="loan-source-grid">
+                <button type="button" class="loan-source-btn active" data-src="cash" onclick="CPApp.selectLoanSource('cash')">💵 Espèces</button>
+                <button type="button" class="loan-source-btn" data-src="mtn" onclick="CPApp.selectLoanSource('mtn')">MTN</button>
+                <button type="button" class="loan-source-btn" data-src="moov" onclick="CPApp.selectLoanSource('moov')">Moov</button>
+                <button type="button" class="loan-source-btn" data-src="celtiis" onclick="CPApp.selectLoanSource('celtiis')">Celtiis</button>
+                <button type="button" class="loan-source-btn" data-src="momo_pay" onclick="CPApp.selectLoanSource('momo_pay')">MoMo Pay</button>
+                <button type="button" class="loan-source-btn" data-src="moov_pay" onclick="CPApp.selectLoanSource('moov_pay')">Moov Pay</button>
+              </div>
+            </div>
+
+            <div class="grid-2 form-group">
+              <div>
+                <label class="label-xs" for="loanBorrower">Nom de l'emprunteur *</label>
+                <input type="text" id="loanBorrower" class="input-ctrl" placeholder="Ex: Koffi Mensah" required="">
+              </div>
+              <div>
+                <label class="label-xs" for="loanPhone">Numéro de téléphone</label>
+                <input type="tel" id="loanPhone" class="input-ctrl" placeholder="01 97 00 00 00">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="label-xs" for="loanAmount">Montant prêté (FCFA) *</label>
+              <input type="number" id="loanAmount" class="input-ctrl" placeholder="Ex: 15000" min="1" inputmode="numeric" required="" oninput="CPApp.updateLoanLive()">
+            </div>
+
+            <div class="grid-2 form-group">
+              <div>
+                <label class="label-xs" for="loanDate">Date du prêt</label>
+                <input type="date" id="loanDate" class="input-ctrl" required="">
+              </div>
+              <div>
+                <label class="label-xs" for="loanTime">Heure du prêt</label>
+                <input type="time" id="loanTime" class="input-ctrl" required="">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="label-xs" for="loanNote">Note / Échéance (optionnelle)</label>
+              <input type="text" id="loanNote" class="input-ctrl" placeholder="Ex: Remboursement vendredi...">
+            </div>
+
+            <div id="loanLiveBox" class="live-box" style="margin-bottom:12px;">Saisissez un montant pour voir le solde avant / après.</div>
+
+            <button type="submit" class="btn-primary" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);">🤝 Enregistrer le prêt</button>
+          </form>
+        </div>
+      </div>
+  
     </section>
 
     <!-- ==================== ONGLET 2 : CAHIER ==================== -->
@@ -2149,6 +2355,127 @@
       </div>
     </div>
   </div>
+
+  
+
+  <!-- MODALE ENCAISSER OPÉRATION NON PAYÉE -->
+  <div id="settleUnpaidModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:rgba(16,185,129,0.55);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div style="font-size:16px;font-weight:800;color:#6ee7b7;">💵 Encaisser une créance client</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="CPApp.closeSettleUnpaidModal()">×</button>
+      </div>
+      <div id="settleUnpaidSummary" class="live-box" style="text-align:left;margin-bottom:12px;"></div>
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="settleUnpaidAmount">Montant encaissé (FCFA)</label>
+          <input type="number" id="settleUnpaidAmount" class="input-ctrl" min="1" inputmode="numeric" required="">
+        </div>
+        <div>
+          <label class="label-xs" for="settleUnpaidAccount">Compte crédité</label>
+          <select id="settleUnpaidAccount" class="input-ctrl">
+            <option value="cash">💵 Espèces Disponible</option>
+            <option value="mtn">MTN (UV)</option>
+            <option value="moov">Moov (UV)</option>
+            <option value="celtiis">Celtiis (UV)</option>
+            <option value="momo_pay">MoMo Pay</option>
+            <option value="moov_pay">Moov Pay</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="settleUnpaidDate">Date</label>
+          <input type="date" id="settleUnpaidDate" class="input-ctrl" required="">
+        </div>
+        <div>
+          <label class="label-xs" for="settleUnpaidTime">Heure</label>
+          <input type="time" id="settleUnpaidTime" class="input-ctrl" required="">
+        </div>
+      </div>
+      <div class="flex-wrap" style="gap:8px;">
+        <button type="button" class="btn-primary" style="flex:1;background:linear-gradient(135deg,#059669,#10b981);" onclick="CPApp.confirmSettleUnpaid()">💵 Confirmer l'encaissement</button>
+        <button type="button" class="btn-sm" onclick="CPApp.closeSettleUnpaidModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE REMBOURSER UN PRÊT -->
+  <div id="repayLoanModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:rgba(129,140,248,0.55);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div style="font-size:16px;font-weight:800;color:#c7d2fe;">🤝 Rembourser un prêt</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="CPApp.closeRepayLoanModal()">×</button>
+      </div>
+      <div id="repayLoanSummary" class="live-box" style="text-align:left;margin-bottom:10px;"></div>
+      <div class="flex-wrap" style="gap:6px;margin-bottom:10px;">
+        <button type="button" class="btn-sm btn-green" onclick="CPApp.setRepayLoanQuick(1)">Tout solder (100 %)</button>
+        <button type="button" class="btn-sm btn-blue" onclick="CPApp.setRepayLoanQuick(0.5)">50 %</button>
+      </div>
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="repayLoanAmount">Montant remboursé (FCFA)</label>
+          <input type="number" id="repayLoanAmount" class="input-ctrl" min="1" inputmode="numeric" required="">
+        </div>
+        <div>
+          <label class="label-xs" for="repayLoanDest">Compte crédité</label>
+          <select id="repayLoanDest" class="input-ctrl">
+            <option value="cash">💵 Espèces Disponible</option>
+            <option value="mtn">MTN (UV)</option>
+            <option value="moov">Moov (UV)</option>
+            <option value="celtiis">Celtiis (UV)</option>
+            <option value="momo_pay">MoMo Pay</option>
+            <option value="moov_pay">Moov Pay</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="repayLoanDate">Date</label>
+          <input type="date" id="repayLoanDate" class="input-ctrl" required="">
+        </div>
+        <div>
+          <label class="label-xs" for="repayLoanTime">Heure</label>
+          <input type="time" id="repayLoanTime" class="input-ctrl" required="">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label-xs" for="repayLoanNote">Note (optionnelle)</label>
+        <input type="text" id="repayLoanNote" class="input-ctrl" placeholder="Ex: Remboursement partiel...">
+      </div>
+      <div class="flex-wrap" style="gap:8px;">
+        <button type="button" class="btn-primary" style="flex:1;background:linear-gradient(135deg,#4f46e5,#0ea5e9);" onclick="CPApp.confirmRepayLoan()">✅ Enregistrer</button>
+        <button type="button" class="btn-sm" onclick="CPApp.closeRepayLoanModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE AJUSTER DATE / HEURE D'UN PRÊT -->
+  <div id="editLoanDtModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:rgba(129,140,248,0.55);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div style="font-size:16px;font-weight:800;color:#c7d2fe;">🕒 Date &amp; Heure du prêt</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="CPApp.closeEditLoanDtModal()">×</button>
+      </div>
+      <div id="editLoanDtSummary" class="live-box" style="text-align:left;margin-bottom:10px;"></div>
+      <div id="editLoanDtOrigin" class="hidden" style="background:rgba(14,22,40,0.85);border:1px dashed #334155;border-radius:10px;padding:8px 10px;margin-bottom:12px;font-size:11.5px;color:#94a3b8;"></div>
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="editLoanDtDate">Date</label>
+          <input type="date" id="editLoanDtDate" class="input-ctrl" required="">
+        </div>
+        <div>
+          <label class="label-xs" for="editLoanDtTime">Heure</label>
+          <input type="time" id="editLoanDtTime" class="input-ctrl" required="">
+        </div>
+      </div>
+      <div class="flex-wrap" style="gap:8px;">
+        <button type="button" class="btn-primary" style="flex:1;" onclick="CPApp.saveEditedLoanDt()">Enregistrer</button>
+        <button type="button" class="btn-sm" onclick="CPApp.closeEditLoanDtModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+  
 
   <div id="editDateTimeModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card" style="border-color:var(--accent-blue);">
@@ -4764,6 +5091,7 @@
           if (item._kind === 'exp') return renderExpenseItemHTML(item.data);
           if (item._kind === 'tr') return renderTransferCardHTML(item.data);
           if (item._kind === 'rel_paid') return renderPaidReliquatCardHTML(item.data);
+          if (item._kind === 'loan') return renderLoanCardHTML(item.data);
           return '';
         };
         emptyMsg = 'Aucun mouvement (opération, dépense, transfert ou reliquat payé) pour ces critères.';
@@ -7603,6 +7931,807 @@
       updateKioskLive(false);
       updateExpLive(false);
     }
+
+    
+    /* ============================================================
+       CP_UNPAID_LOANS_V2 — MOTEUR WRAPPER (NON PAYÉ & PRÊTS)
+       Zéro modification interne destructive • Compatible CahierPointDB v1
+    ============================================================ */
+    let __cpLoanSource = 'cash';
+    let __cpUnpaidBannerOpen = false;
+    let __cpLoansBannerOpen = false;
+    let __cpSettlingOpId = null;
+    let __cpRepayingLoanId = null;
+    let __cpEditingLoanDtId = null;
+
+    function __cpNormalizeLoans(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.filter(l => l && typeof l === 'object').map(l => {
+        const amount = Math.max(0, Number(l.amount) || 0);
+        const repayments = Array.isArray(l.repayments) ? l.repayments.map(rp => ({
+          id: rp.id || ('lrp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          amount: Math.max(0, Number(rp.amount) || 0),
+          dest: mapAccountKey(rp.dest || rp.account || 'cash'),
+          date: rp.date || todayISO(),
+          time: rp.time || '00:00',
+          note: String(rp.note || ''),
+          createdAt: rp.createdAt || new Date().toISOString()
+        })) : [];
+        const repaidSum = repayments.reduce((s, r) => s + r.amount, 0);
+        const remaining = Math.max(0, amount - repaidSum);
+        return {
+          id: l.id || ('loan_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          borrower: String(l.borrower || 'Emprunteur'),
+          phone: String(l.phone || ''),
+          amount,
+          source: mapAccountKey(l.source || 'cash'),
+          date: l.date || todayISO(),
+          time: l.time || '00:00',
+          createdAt: l.createdAt || new Date().toISOString(),
+          note: String(l.note || ''),
+          repayments,
+          status: remaining <= 0 ? 'repaid' : 'active'
+        };
+      });
+    }
+
+    function __cpGetLoanRemaining(loan) {
+      if (!loan) return 0;
+      const amt = Math.max(0, Number(loan.amount) || 0);
+      const rep = (Array.isArray(loan.repayments) ? loan.repayments : []).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      return Math.max(0, amt - rep);
+    }
+
+    async function __cpSaveLoansMeta() {
+      if (!ensureDBReady()) return false;
+      try {
+        await dbPutMeta('loans_v15', state.loans || []);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /* Wrapper 1 : createEmptyDefaultState */
+    if (typeof createEmptyDefaultState === 'function') {
+      const __origCreateEmpty = createEmptyDefaultState;
+      createEmptyDefaultState = function () {
+        const s = __origCreateEmpty.apply(this, arguments);
+        if (s && !Array.isArray(s.loans)) s.loans = [];
+        return s;
+      };
+    }
+
+    /* Wrapper 2 : normalizeState */
+    if (typeof normalizeState === 'function') {
+      const __origNormalizeState = normalizeState;
+      normalizeState = function (raw) {
+        const s = __origNormalizeState.apply(this, arguments);
+        const rawOpsMap = new Map();
+        if (raw && Array.isArray(raw.ops)) {
+          raw.ops.forEach(ro => { if (ro && ro.id) rawOpsMap.set(ro.id, ro); });
+        }
+        if (s && Array.isArray(s.ops)) {
+          s.ops.forEach(o => {
+            const ro = rawOpsMap.get(o.id) || o;
+            o.isUnpaid = Boolean(ro.isUnpaid);
+            o.unpaidClientName = String(ro.unpaidClientName || '');
+            o.unpaidSettled = Boolean(ro.unpaidSettled);
+            o.unpaidSettleAccount = ro.unpaidSettleAccount ? mapAccountKey(ro.unpaidSettleAccount) : '';
+            o.unpaidSettleAmount = Math.max(0, Number(ro.unpaidSettleAmount) || 0);
+            o.unpaidSettleDate = String(ro.unpaidSettleDate || '');
+            o.unpaidSettleTime = String(ro.unpaidSettleTime || '');
+            o.unpaidSettleCreatedAt = String(ro.unpaidSettleCreatedAt || '');
+            if (o.isUnpaid && !o.unpaidSettled && Number(o.cashDelta) > 0) {
+              o.cashDelta = 0;
+            }
+          });
+        }
+        s.loans = __cpNormalizeLoans((raw && raw.loans) || (s && s.loans) || []);
+        return s;
+      };
+    }
+
+    /* Wrapper 3 : loadStateFromIndexedDB */
+    if (typeof loadStateFromIndexedDB === 'function') {
+      const __origLoadIDB = loadStateFromIndexedDB;
+      loadStateFromIndexedDB = async function () {
+        const res = await __origLoadIDB.apply(this, arguments);
+        try {
+          const savedLoans = await dbGetMeta('loans_v15');
+          if (Array.isArray(savedLoans)) {
+            state.loans = __cpNormalizeLoans(savedLoans);
+          } else if (!Array.isArray(state.loans)) {
+            state.loans = [];
+          }
+        } catch (_) {
+          if (!Array.isArray(state.loans)) state.loans = [];
+        }
+        return res;
+      };
+    }
+
+    /* Wrapper 4 : dbReplaceAllState */
+    if (typeof dbReplaceAllState === 'function') {
+      const __origReplaceAll = dbReplaceAllState;
+      dbReplaceAllState = async function (st) {
+        const res = await __origReplaceAll.apply(this, arguments);
+        try {
+          const loansToSave = (st && Array.isArray(st.loans)) ? st.loans : (state.loans || []);
+          await dbPutMeta('loans_v15', __cpNormalizeLoans(loansToSave));
+        } catch (_) {}
+        return res;
+      };
+    }
+
+    /* Wrapper 5 : computeOperationDeltas */
+    if (typeof computeOperationDeltas === 'function') {
+      const __origCompDeltas = computeOperationDeltas;
+      computeOperationDeltas = function () {
+        const d = __origCompDeltas.apply(this, arguments);
+        if (window.__cpForceUnpaidDelta && d && Number(d.cashDelta) > 0) {
+          d.cashDelta = 0;
+        }
+        return d;
+      };
+    }
+
+    /* Wrapper 6 : computeBalancesForState */
+    if (typeof computeBalancesForState === 'function') {
+      const __origCompBals = computeBalancesForState;
+      computeBalancesForState = function (st) {
+        const b = __origCompBals.apply(this, arguments);
+        if (!b || !st) return b;
+
+        const uvKeys = ['mtn', 'moov', 'celtiis', 'momo_pay', 'moov_pay'];
+        const applyDelta = (acc, delta) => {
+          if (!delta || b[acc] === undefined) return;
+          b[acc] += delta;
+          if (typeof b.total === 'number') b.total += delta;
+          if (typeof b.totalGeneral === 'number') b.totalGeneral += delta;
+          if (typeof b.grandTotal === 'number') b.grandTotal += delta;
+          if (uvKeys.includes(acc)) {
+            if (typeof b.totalUV === 'number') b.totalUV += delta;
+            if (typeof b.totalUv === 'number') b.totalUv += delta;
+            if (typeof b.uvTotal === 'number') b.uvTotal += delta;
+          }
+        };
+
+        (st.loans || []).forEach(l => {
+          applyDelta(l.source, -(Number(l.amount) || 0));
+          (l.repayments || []).forEach(rp => {
+            applyDelta(rp.dest || rp.account || 'cash', Number(rp.amount) || 0);
+          });
+        });
+
+        (st.ops || []).forEach(o => {
+          if (o && o.isUnpaid && o.unpaidSettled && o.unpaidSettleAccount) {
+            const settledAmt = Number(o.unpaidSettleAmount) || Number(o.amount) || 0;
+            applyDelta(o.unpaidSettleAccount, settledAmt);
+          }
+        });
+
+        return b;
+      };
+    }
+
+    /* Wrapper 7 : setSaisieMode */
+    if (typeof setSaisieMode === 'function') {
+      const __origSetSaisieMode = setSaisieMode;
+      setSaisieMode = function (mode) {
+        const loanWrap = document.getElementById('saisieLoanWrap');
+        const loanBtn = document.getElementById('modeLoanBtn');
+        const kioskBtn = document.getElementById('modeKioskBtn');
+        const expBtn = document.getElementById('modeExpBtn');
+        const kioskWrap = document.getElementById('saisieKioskWrap');
+        const expWrap = document.getElementById('saisieExpWrap');
+
+        if (kioskBtn && kioskBtn.parentElement) {
+          kioskBtn.parentElement.style.display = 'grid';
+          kioskBtn.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        }
+
+        if (mode === 'loan') {
+          if (kioskWrap) kioskWrap.classList.add('hidden');
+          if (expWrap) expWrap.classList.add('hidden');
+          if (loanWrap) loanWrap.classList.remove('hidden');
+          if (kioskBtn) kioskBtn.className = 'mode-btn';
+          if (expBtn) expBtn.className = 'mode-btn';
+          if (loanBtn) loanBtn.className = 'mode-btn active-tr';
+
+          const ld = document.getElementById('loanDate');
+          const lt = document.getElementById('loanTime');
+          if (ld && !ld.value) ld.value = todayISO();
+          if (lt && !lt.value) lt.value = nowTimeStr();
+          if (window.CPApp && window.CPApp.updateLoanLive) window.CPApp.updateLoanLive();
+          return;
+        }
+
+        if (loanWrap) loanWrap.classList.add('hidden');
+        if (loanBtn) loanBtn.className = 'mode-btn';
+        return __origSetSaisieMode.apply(this, arguments);
+      };
+      if (window.CPApp) window.CPApp.setSaisieMode = setSaisieMode;
+    }
+
+    /* Wrapper 8 : updateKioskLive */
+    if (typeof updateKioskLive === 'function') {
+      const __origUpdateKioskLive = updateKioskLive;
+      updateKioskLive = function () {
+        const chk = document.getElementById('opIsUnpaidCheck');
+        const isUnpaid = Boolean(chk && chk.checked);
+        window.__cpForceUnpaidDelta = isUnpaid;
+        let res;
+        try {
+          res = __origUpdateKioskLive.apply(this, arguments);
+        } finally {
+          window.__cpForceUnpaidDelta = false;
+        }
+        if (isUnpaid) {
+          const el = document.getElementById('liveCashImpact');
+          if (el) el.textContent = '0 F (⏳ Non payé)';
+        }
+        return res;
+      };
+      if (window.CPApp) window.CPApp.updateKioskLive = updateKioskLive;
+    }
+
+    /* Wrapper 9 : window.CPApp.submitOpForm */
+    if (window.CPApp && typeof window.CPApp.submitOpForm === 'function') {
+      const __origSubmitOp = window.CPApp.submitOpForm;
+      window.CPApp.submitOpForm = async function (e) {
+        const chk = document.getElementById('opIsUnpaidCheck');
+        const nameInp = document.getElementById('opUnpaidClientName');
+        const isUnpaid = Boolean(chk && chk.checked);
+        const clientName = nameInp ? nameInp.value.trim() : '';
+        const prevIds = new Set((state.ops || []).map(o => o.id));
+
+        window.__cpForceUnpaidDelta = isUnpaid;
+        let res;
+        try {
+          res = await __origSubmitOp.apply(this, arguments);
+        } finally {
+          window.__cpForceUnpaidDelta = false;
+        }
+
+        if (isUnpaid) {
+          const newOp = (state.ops || []).find(o => !prevIds.has(o.id));
+          if (newOp) {
+            newOp.isUnpaid = true;
+            newOp.unpaidSettled = false;
+            newOp.unpaidClientName = clientName;
+            if (Number(newOp.cashDelta) > 0) newOp.cashDelta = 0;
+            invalidateBalanceCache();
+            try { await dbPut('ops', newOp); } catch (_) {}
+            if (chk) chk.checked = false;
+            if (nameInp) nameInp.value = '';
+            const nWrap = document.getElementById('opUnpaidClientNameWrap');
+            if (nWrap) nWrap.classList.add('hidden');
+            renderTopBanners();
+            if (typeof renderCahier === 'function') renderCahier();
+          }
+        }
+        return res;
+      };
+    }
+
+    /* Rendu des 2 bandeaux d'accueil (#unpaidAndLoansBanners) */
+    function __cpRenderUnpaidAndLoansBanners() {
+      const box = document.getElementById('unpaidAndLoansBanners');
+      if (!box) return;
+
+      const unpaidOps = (state.ops || []).filter(o => !o.isExample && o.isUnpaid && !o.unpaidSettled);
+      const unpaidTotal = unpaidOps.reduce((s, o) => s + (Number(o.amount) || 0), 0);
+
+      const activeLoans = (state.loans || []).filter(l => __cpGetLoanRemaining(l) > 0);
+      const loansTotal = activeLoans.reduce((s, l) => s + __cpGetLoanRemaining(l), 0);
+
+      if (!unpaidOps.length && !activeLoans.length) {
+        box.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+
+      if (unpaidOps.length > 0) {
+        html += `
+          <div class="unpaid-banner-card">
+            <div class="flex-between">
+              <div>
+                <div class="mini-label text-red">💸 Créances clients (Non payés)</div>
+                <div style="font-size:16px;font-weight:900;color:#fca5a5;">${fmt(unpaidTotal)} FCFA <span style="font-size:11.5px;font-weight:600;color:var(--text-muted);">(${unpaidOps.length})</span></div>
+              </div>
+              <button type="button" class="btn-sm btn-red" onclick="CPApp.toggleUnpaidBanner()">${__cpUnpaidBannerOpen ? 'Masquer ▴' : 'Voir / Encaisser ▾'}</button>
+            </div>
+            ${__cpUnpaidBannerOpen ? `
+              <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(248,113,113,0.35);">
+                ${unpaidOps.map(op => {
+                  const m = ACCOUNT_META[op.net] || ACCOUNT_META.mtn;
+                  const who = op.unpaidClientName || (op.phone ? formatPhoneDisplay(op.phone) : 'Client');
+                  return `
+                    <div class="op-item" style="border-color:rgba(248,113,113,0.4);">
+                      <div class="op-item-top">
+                        <div><span class="badge ${m.badge}">${m.short}</span> <strong>${escapeHtml(OP_TYPES[op.type] || op.type)}</strong></div>
+                        <strong class="text-red">${fmt(op.amount)} F</strong>
+                      </div>
+                      <div class="flex-between" style="font-size:11.5px;">
+                        <span class="text-muted">${escapeHtml(who)} · ${formatDateFR(op.date)} ${op.time || ''}</span>
+                        <button type="button" class="btn-settle-unpaid" onclick="CPApp.openSettleUnpaidModal('${op.id}')">💵 Encaisser</button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>` : ''}
+          </div>`;
+      }
+
+      if (activeLoans.length > 0) {
+        html += `
+          <div class="loans-banner-card">
+            <div class="flex-between">
+              <div>
+                <div class="mini-label" style="color:#c7d2fe;">🤝 Prêts accordés en cours</div>
+                <div style="font-size:16px;font-weight:900;color:#e0e7ff;">${fmt(loansTotal)} FCFA <span style="font-size:11.5px;font-weight:600;color:var(--text-muted);">(${activeLoans.length})</span></div>
+              </div>
+              <button type="button" class="btn-sm btn-blue" onclick="CPApp.toggleLoansBanner()">${__cpLoansBannerOpen ? 'Masquer ▴' : 'Gérer ▾'}</button>
+            </div>
+            ${__cpLoansBannerOpen ? `
+              <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(129,140,248,0.35);">
+                ${activeLoans.map(l => {
+                  const rem = __cpGetLoanRemaining(l);
+                  const mSrc = ACCOUNT_META[l.source] || ACCOUNT_META.cash;
+                  const pDisp = l.phone ? formatPhoneDisplay(l.phone) : '';
+                  return `
+                    <div class="op-item loan-card">
+                      <div class="op-item-top">
+                        <div><span class="badge-loan-active">🤝 Prêt</span> <strong>${escapeHtml(l.borrower)}</strong></div>
+                        <strong style="color:#c7d2fe;">Reste : ${fmt(rem)} F</strong>
+                      </div>
+                      <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">
+                        ${pDisp ? `📞 ${escapeHtml(pDisp)} · ` : ''}${mSrc.short} (${fmt(l.amount)} F) · ${formatDateFR(l.date)} ${l.time || ''}
+                      </div>
+                      <div class="flex-between">
+                        <button type="button" class="btn-repay-loan" onclick="CPApp.openRepayLoanModal('${l.id}')">✅ Rembourser</button>
+                        <button type="button" class="btn-sm" style="padding:4px 8px;min-height:32px;font-size:11px;" onclick="CPApp.openEditLoanDtModal('${l.id}')">🕒 Date/H</button>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>` : ''}
+          </div>`;
+      }
+
+      box.innerHTML = html;
+    }
+
+    /* Wrapper 10 : renderTopBanners */
+    if (typeof renderTopBanners === 'function') {
+      const __origRenderTopBanners = renderTopBanners;
+      renderTopBanners = function () {
+        const res = __origRenderTopBanners.apply(this, arguments);
+        __cpRenderUnpaidAndLoansBanners();
+        return res;
+      };
+    }
+
+    /* Wrapper 11 : renderOpCardHTML */
+    if (typeof renderOpCardHTML === 'function') {
+      const __origRenderOpCard = renderOpCardHTML;
+      renderOpCardHTML = function (o) {
+        let html = __origRenderOpCard.apply(this, arguments);
+        if (!o || !o.isUnpaid || typeof html !== 'string') return html;
+
+        let strip = '';
+        if (!o.unpaidSettled) {
+          const clientTag = o.unpaidClientName ? `<span style="color:#fde68a;font-weight:700;">👤 ${escapeHtml(o.unpaidClientName)}</span>` : '';
+          strip = `
+            <div class="unpaid-card-strip">
+              <div class="flex-wrap" style="gap:6px;align-items:center;">
+                <span class="badge-unpaid">💸 NON PAYÉ</span>
+                ${clientTag}
+              </div>
+              <button type="button" class="btn-settle-unpaid" onclick="CPApp.openSettleUnpaidModal('${o.id}')">💵 Encaisser</button>
+            </div>`;
+        } else {
+          const accLbl = (ACCOUNT_META[o.unpaidSettleAccount] && ACCOUNT_META[o.unpaidSettleAccount].short) || 'Espèces';
+          strip = `
+            <div class="unpaid-card-strip" style="border-color:rgba(52,211,153,0.45);">
+              <span class="badge-paid-late">✅ ENCAISSÉ (${escapeHtml(accLbl)} • ${formatDateFR(o.unpaidSettleDate)} ${o.unpaidSettleTime || ''})</span>
+            </div>`;
+        }
+
+        const lastDiv = html.lastIndexOf('</div>');
+        if (lastDiv !== -1) {
+          html = html.slice(0, lastDiv) + strip + html.slice(lastDiv);
+        }
+        return html;
+      };
+    }
+
+    /* Carte d'un prêt dans la vue chronologique "Tout" */
+    function renderLoanCardHTML(l) {
+      const rem = __cpGetLoanRemaining(l);
+      const mSrc = ACCOUNT_META[l.source] || ACCOUNT_META.cash;
+      const pDisp = l.phone ? formatPhoneDisplay(l.phone) : '';
+      const reps = Array.isArray(l.repayments) ? l.repayments : [];
+      const repHtml = reps.length
+        ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(129,140,248,0.3);font-size:11px;color:#a5b4fc;">
+            ${reps.map(rp => {
+              const mD = ACCOUNT_META[rp.dest] || ACCOUNT_META.cash;
+              return `<div>↳ Remboursé <strong>+${fmt(rp.amount)} F</strong> (${mD.short}) le ${formatDateFR(rp.date)} ${rp.time || ''}${rp.note ? ' · ' + escapeHtml(rp.note) : ''}</div>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      return `
+        <div class="op-item loan-card">
+          <div class="op-item-top">
+            <div class="flex-wrap" style="gap:5px;align-items:center;">
+              <span class="${rem > 0 ? 'badge-loan-active' : 'badge-loan-repaid'}">${rem > 0 ? '🤝 PRÊT EN COURS' : '✅ PRÊT REMBOURSÉ'}</span>
+              <span class="badge ${mSrc.badge}">${l.source === 'cash' ? '💵 Espèces' : mSrc.short}</span>
+              <strong style="font-size:13.5px;">${escapeHtml(l.borrower)}</strong>
+            </div>
+            <div style="font-size:15px;font-weight:900;color:#c7d2fe;">-${fmt(l.amount)} F</div>
+          </div>
+          <div class="flex-between" style="font-size:12px;">
+            ${pDisp ? `<button type="button" class="op-phone-link" onclick="window.CPApp && window.CPApp.searchByPhone('${escapeHtml(pDisp)}')">${escapeHtml(pDisp)}</button>` : '<span class="text-muted">Sans numéro</span>'}
+            <span class="text-muted" style="font-weight:600;">${formatDateFR(l.date)} · ${l.time || '—'}</span>
+          </div>
+          <div class="op-meta">
+            <span class="text-red">${mSrc.short}: <strong>-${fmt(l.amount)} F</strong></span>
+            <span>Reste dû : <strong class="${rem > 0 ? 'text-amber' : 'text-green'}">${fmt(rem)} F</strong></span>
+          </div>
+          ${l.note ? `<div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">📝 ${escapeHtml(l.note)}</div>` : ''}
+          ${repHtml}
+          ${typeof formatCreatedTrace === 'function' ? formatCreatedTrace(l.date, l.time, l.createdAt) : ''}
+          <div class="op-actions">
+            <span class="text-muted" style="font-size:11px;">Prêt accordé</span>
+            <div class="flex-wrap" style="gap:6px;">
+              ${rem > 0 ? `<button type="button" class="btn-repay-loan" style="min-height:36px;" onclick="CPApp.openRepayLoanModal('${l.id}')">✅ Rembourser</button>` : ''}
+              <button type="button" class="btn-sm" style="padding:5px 8px;min-height:36px;font-size:11px;" onclick="CPApp.openEditLoanDtModal('${l.id}')">🕒 Date/H</button>
+              <button type="button" class="btn-sm" style="color:#fda4af;border-color:var(--exp-bd);padding:5px 10px;min-height:36px;" onclick="CPApp.deleteLoan('${l.id}')">Supprimer</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    /* Wrapper 12 : getFilteredUnifiedFeed */
+    if (typeof getFilteredUnifiedFeed === 'function') {
+      const __origUnifiedFeed = getFilteredUnifiedFeed;
+      getFilteredUnifiedFeed = function () {
+        const base = __origUnifiedFeed.apply(this, arguments) || [];
+        const qRaw = (document.getElementById('phoneSearchInput')?.value || '').trim();
+        const qNorm = normalizePhoneSearch(qRaw);
+        const qLower = qRaw.toLowerCase();
+        const period = document.getElementById('filterPeriod')?.value || 'all';
+
+        const loanItems = (state.loans || []).filter(l => {
+          if (typeof cahierAccountFilter !== 'undefined' && cahierAccountFilter !== 'all') {
+            const hitSrc = l.source === cahierAccountFilter;
+            const hitRep = (l.repayments || []).some(rp => rp.dest === cahierAccountFilter);
+            if (!hitSrc && !hitRep) return false;
+          }
+          if (!qRaw && typeof matchPeriod === 'function' && !matchPeriod(l.date, period)) return false;
+          if (qRaw) {
+            const pNorm = normalizePhoneSearch(l.phone);
+            const phoneHit = qNorm.short8.length >= 2 && (pNorm.full.includes(qNorm.short8) || pNorm.short8.includes(qNorm.short8));
+            const txtHit = (l.borrower || '').toLowerCase().includes(qLower)
+              || (l.phone || '').toLowerCase().includes(qLower)
+              || (l.note || '').toLowerCase().includes(qLower)
+              || 'pret'.includes(qLower)
+              || 'prêt'.includes(qLower)
+              || String(l.amount || '').includes(qRaw);
+            return phoneHit || txtHit;
+          }
+          return true;
+        }).map(l => ({
+          _kind: 'loan',
+          _sortDate: l.date || todayISO(),
+          _sortTime: normalizeSortTime(l.time),
+          _createdMs: getRecordCreatedMillis(l),
+          data: l
+        }));
+
+        return [...base, ...loanItems].sort((a, b) => {
+          const cmp = `${b._sortDate}T${b._sortTime}`.localeCompare(`${a._sortDate}T${a._sortTime}`);
+          return cmp !== 0 ? cmp : ((b._createdMs || 0) - (a._createdMs || 0));
+        });
+      };
+    }
+
+    /* Méthodes publiques ajoutées sur window.CPApp */
+    Object.assign(window.CPApp, {
+      onUnpaidToggle: () => {
+        const chk = document.getElementById('opIsUnpaidCheck');
+        const wrap = document.getElementById('opUnpaidClientNameWrap');
+        if (wrap) wrap.classList.toggle('hidden', !(chk && chk.checked));
+        if (typeof updateKioskLive === 'function') updateKioskLive();
+      },
+      toggleUnpaidBanner: () => {
+        __cpUnpaidBannerOpen = !__cpUnpaidBannerOpen;
+        __cpRenderUnpaidAndLoansBanners();
+      },
+      toggleLoansBanner: () => {
+        __cpLoansBannerOpen = !__cpLoansBannerOpen;
+        __cpRenderUnpaidAndLoansBanners();
+      },
+      openSettleUnpaidModal: (opId) => {
+        const op = (state.ops || []).find(o => o.id === opId);
+        if (!op) return;
+        __cpSettlingOpId = opId;
+        const m = ACCOUNT_META[op.net] || ACCOUNT_META.mtn;
+        const who = op.unpaidClientName || (op.phone ? formatPhoneDisplay(op.phone) : 'Client');
+        document.getElementById('settleUnpaidSummary').innerHTML = `
+          <div class="flex-between" style="margin-bottom:4px;">
+            <span class="badge ${m.badge}">${m.short} · ${escapeHtml(OP_TYPES[op.type] || op.type)}</span>
+            <strong class="text-amber" style="font-size:15px;">${fmt(op.amount)} FCFA</strong>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(who)} · du ${formatDateFR(op.date)} ${op.time || ''}</div>`;
+        document.getElementById('settleUnpaidAmount').value = Number(op.amount) || 0;
+        document.getElementById('settleUnpaidAccount').value = 'cash';
+        document.getElementById('settleUnpaidDate').value = todayISO();
+        document.getElementById('settleUnpaidTime').value = nowTimeStr();
+        document.getElementById('settleUnpaidModal').classList.remove('hidden');
+      },
+      closeSettleUnpaidModal: () => {
+        __cpSettlingOpId = null;
+        document.getElementById('settleUnpaidModal').classList.add('hidden');
+      },
+      confirmSettleUnpaid: async () => {
+        if (!__cpSettlingOpId || !ensureDBReady()) return;
+        const op = (state.ops || []).find(o => o.id === __cpSettlingOpId);
+        if (!op) return;
+
+        const amt = Math.max(0, Number(document.getElementById('settleUnpaidAmount').value) || 0);
+        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
+
+        op.unpaidSettled = true;
+        op.unpaidSettleAmount = amt;
+        op.unpaidSettleAccount = document.getElementById('settleUnpaidAccount').value || 'cash';
+        op.unpaidSettleDate = document.getElementById('settleUnpaidDate').value || todayISO();
+        op.unpaidSettleTime = document.getElementById('settleUnpaidTime').value || nowTimeStr();
+        op.unpaidSettleCreatedAt = new Date().toISOString();
+
+        invalidateBalanceCache();
+        let ok = true;
+        try { await dbPut('ops', op); } catch (_) { ok = false; }
+
+        window.CPApp.closeSettleUnpaidModal();
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        if (typeof currentTab !== 'undefined' && currentTab === 'releve' && typeof renderReleve === 'function') renderReleve();
+        if (ok) showToast('Créance client encaissée ✓');
+      },
+      selectLoanSource: (src) => {
+        __cpLoanSource = src || 'cash';
+        document.querySelectorAll('#loanSourceSelector .loan-source-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-src') === __cpLoanSource);
+        });
+        window.CPApp.updateLoanLive();
+      },
+      updateLoanLive: () => {
+        const box = document.getElementById('loanLiveBox');
+        if (!box) return;
+        const amt = Math.max(0, Number(document.getElementById('loanAmount')?.value) || 0);
+        const bals = computeBalances();
+        const curr = Number(bals[__cpLoanSource]) || 0;
+        const m = ACCOUNT_META[__cpLoanSource] || ACCOUNT_META.cash;
+        if (amt <= 0) {
+          box.innerHTML = `Solde actuel <strong>${m.short}</strong> : <strong>${fmt(curr)} FCFA</strong>`;
+          return;
+        }
+        const after = curr - amt;
+        const warn = after < 0 ? `<div style="color:#fca5a5;font-size:11px;margin-top:4px;">⚠️ Attention : solde ${m.short} insuffisant (${fmt(after)} F)</div>` : '';
+        box.innerHTML = `
+          <div class="flex-between" style="font-size:12px;">
+            <span><strong>${m.short}</strong> : ${fmt(curr)} F → <strong class="${after < 0 ? 'text-red' : 'text-amber'}">${fmt(after)} F</strong></span>
+            <span class="text-red">-${fmt(amt)} F</span>
+          </div>${warn}`;
+      },
+      submitLoanForm: async (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (!ensureDBReady()) return false;
+
+        const borrower = document.getElementById('loanBorrower').value.trim();
+        const phone = document.getElementById('loanPhone').value.trim();
+        const amount = Math.max(0, Number(document.getElementById('loanAmount').value) || 0);
+        const date = document.getElementById('loanDate').value || todayISO();
+        const time = document.getElementById('loanTime').value || nowTimeStr();
+        const note = document.getElementById('loanNote').value.trim();
+
+        if (!borrower || amount <= 0) {
+          showToast("Nom de l'emprunteur et montant requis.");
+          return false;
+        }
+
+        if (!Array.isArray(state.loans)) state.loans = [];
+        state.loans.push({
+          id: 'loan_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          borrower,
+          phone,
+          amount,
+          source: __cpLoanSource,
+          date,
+          time,
+          createdAt: new Date().toISOString(),
+          note,
+          repayments: [],
+          status: 'active'
+        });
+
+        invalidateBalanceCache();
+        const ok = await __cpSaveLoansMeta();
+
+        document.getElementById('loanBorrower').value = '';
+        document.getElementById('loanPhone').value = '';
+        document.getElementById('loanAmount').value = '';
+        document.getElementById('loanNote').value = '';
+        document.getElementById('loanDate').value = todayISO();
+        document.getElementById('loanTime').value = nowTimeStr();
+        window.CPApp.updateLoanLive();
+
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        if (ok) showToast('Prêt enregistré 🤝 ✓');
+        return false;
+      },
+      openRepayLoanModal: (loanId) => {
+        const loan = (state.loans || []).find(l => l.id === loanId);
+        if (!loan) return;
+        const rem = __cpGetLoanRemaining(loan);
+        __cpRepayingLoanId = loanId;
+        document.getElementById('repayLoanSummary').innerHTML = `
+          <div class="flex-between" style="margin-bottom:4px;">
+            <strong>🤝 ${escapeHtml(loan.borrower)}</strong>
+            <strong style="color:#c7d2fe;">Reste dû : ${fmt(rem)} FCFA</strong>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-muted);">Prêt initial : ${fmt(loan.amount)} F du ${formatDateFR(loan.date)}</div>`;
+        document.getElementById('repayLoanAmount').value = rem;
+        document.getElementById('repayLoanDest').value = 'cash';
+        document.getElementById('repayLoanDate').value = todayISO();
+        document.getElementById('repayLoanTime').value = nowTimeStr();
+        document.getElementById('repayLoanNote').value = '';
+        document.getElementById('repayLoanModal').classList.remove('hidden');
+      },
+      closeRepayLoanModal: () => {
+        __cpRepayingLoanId = null;
+        document.getElementById('repayLoanModal').classList.add('hidden');
+      },
+      setRepayLoanQuick: (ratio) => {
+        const loan = (state.loans || []).find(l => l.id === __cpRepayingLoanId);
+        if (!loan) return;
+        const rem = __cpGetLoanRemaining(loan);
+        const val = ratio >= 1 ? rem : Math.max(1, Math.round(rem * ratio));
+        document.getElementById('repayLoanAmount').value = val;
+      },
+      confirmRepayLoan: async () => {
+        if (!__cpRepayingLoanId || !ensureDBReady()) return;
+        const loan = (state.loans || []).find(l => l.id === __cpRepayingLoanId);
+        if (!loan) return;
+
+        const rem = __cpGetLoanRemaining(loan);
+        const amt = Math.max(0, Number(document.getElementById('repayLoanAmount').value) || 0);
+        if (amt <= 0) { showToast('Saisissez un montant valide.'); return; }
+        if (amt > rem) { showToast(`Le montant dépasse le reste dû (${fmt(rem)} F).`); return; }
+
+        if (!Array.isArray(loan.repayments)) loan.repayments = [];
+        loan.repayments.push({
+          id: 'lrp_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          amount: amt,
+          dest: document.getElementById('repayLoanDest').value || 'cash',
+          date: document.getElementById('repayLoanDate').value || todayISO(),
+          time: document.getElementById('repayLoanTime').value || nowTimeStr(),
+          note: document.getElementById('repayLoanNote').value.trim(),
+          createdAt: new Date().toISOString()
+        });
+        loan.status = __cpGetLoanRemaining(loan) <= 0 ? 'repaid' : 'active';
+
+        invalidateBalanceCache();
+        const ok = await __cpSaveLoansMeta();
+
+        window.CPApp.closeRepayLoanModal();
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        if (ok) showToast('Remboursement enregistré ✓');
+      },
+      deleteLoan: async (loanId) => {
+        if (!ensureDBReady()) return;
+        state.loans = (state.loans || []).filter(l => l.id !== loanId);
+        invalidateBalanceCache();
+        const ok = await __cpSaveLoansMeta();
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        if (ok) showToast('Prêt supprimé ✓');
+      },
+      openEditLoanDtModal: (loanId) => {
+        const loan = (state.loans || []).find(l => l.id === loanId);
+        if (!loan) return;
+        __cpEditingLoanDtId = loanId;
+        const mSrc = ACCOUNT_META[loan.source] || ACCOUNT_META.cash;
+        document.getElementById('editLoanDtSummary').innerHTML = `
+          <div class="flex-between">
+            <span class="badge-loan-active">🤝 ${escapeHtml(loan.borrower)} (${mSrc.short})</span>
+            <strong>${fmt(loan.amount)} FCFA</strong>
+          </div>`;
+        const origEl = document.getElementById('editLoanDtOrigin');
+        if (loan.createdAt) {
+          const d = new Date(loan.createdAt);
+          if (!isNaN(d.getTime())) {
+            const ds = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+            const ts = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+            origEl.textContent = `Créé automatiquement le ${ds} à ${ts} — non modifiable`;
+            origEl.classList.remove('hidden');
+          } else {
+            origEl.classList.add('hidden');
+          }
+        } else {
+          origEl.classList.add('hidden');
+        }
+        document.getElementById('editLoanDtDate').value = loan.date || todayISO();
+        document.getElementById('editLoanDtTime').value = normalizeSortTime(loan.time).slice(0, 5);
+        document.getElementById('editLoanDtModal').classList.remove('hidden');
+      },
+      closeEditLoanDtModal: () => {
+        __cpEditingLoanDtId = null;
+        document.getElementById('editLoanDtModal').classList.add('hidden');
+      },
+      saveEditedLoanDt: async () => {
+        if (!__cpEditingLoanDtId || !ensureDBReady()) return;
+        const loan = (state.loans || []).find(l => l.id === __cpEditingLoanDtId);
+        if (!loan) return;
+        const dVal = document.getElementById('editLoanDtDate').value;
+        const tVal = document.getElementById('editLoanDtTime').value;
+        if (!dVal || !tVal) { showToast('Date et heure requises.'); return; }
+        loan.date = dVal;
+        loan.time = tVal;
+        const ok = await __cpSaveLoansMeta();
+        window.CPApp.closeEditLoanDtModal();
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        if (ok) showToast('Date et heure du prêt mises à jour ✓');
+      }
+    });
+
+    /* Wrapper 13 : initApp */
+    if (typeof initApp === 'function') {
+      const __origInitApp = initApp;
+      initApp = async function () {
+        const res = await __origInitApp.apply(this, arguments);
+        const kioskBtn = document.getElementById('modeKioskBtn');
+        const expBtn = document.getElementById('modeExpBtn');
+        const loanWrap = document.getElementById('saisieLoanWrap');
+        const loanBtn = document.getElementById('modeLoanBtn');
+
+        if (kioskBtn && kioskBtn.parentElement) {
+          kioskBtn.parentElement.style.display = 'grid';
+          kioskBtn.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        }
+        if (kioskBtn) kioskBtn.addEventListener('click', () => {
+          if (loanWrap) loanWrap.classList.add('hidden');
+          if (loanBtn) loanBtn.className = 'mode-btn';
+        });
+        if (expBtn) expBtn.addEventListener('click', () => {
+          if (loanWrap) loanWrap.classList.add('hidden');
+          if (loanBtn) loanBtn.className = 'mode-btn';
+        });
+
+        const ld = document.getElementById('loanDate');
+        const lt = document.getElementById('loanTime');
+        if (ld) ld.value = todayISO();
+        if (lt) lt.value = nowTimeStr();
+
+        try {
+          if (!Array.isArray(state.loans) || !state.loans.length) {
+            const saved = await dbGetMeta('loans_v15');
+            if (Array.isArray(saved)) state.loans = __cpNormalizeLoans(saved);
+          }
+        } catch (_) {}
+
+        invalidateBalanceCache();
+        renderTopBanners();
+        if (typeof renderCahier === 'function') renderCahier();
+        return res;
+      };
+    }
+  
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initApp);
