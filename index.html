@@ -367,6 +367,14 @@
       background: var(--bg-input); border: 1px solid var(--border-strong);
       border-radius: 14px; padding: 4px; margin-bottom: 12px;
     }
+    .mode-switch-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: var(--bg-input); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 4px; margin-bottom: 12px;
+    }
+    .mode-switch-4 .mode-btn {
+      font-size: 11px; padding: 10px 3px; white-space: nowrap;
+    }
     .mode-btn {
       border: none; background: transparent; color: var(--text-muted);
       border-radius: 10px; padding: 11px 6px; min-height: 44px; font-size: 12px; font-weight: 800;
@@ -1288,10 +1296,11 @@
         </div>
       </div>
 
-      <div class="mode-switch-3">
-        <button type="button" id="cahierViewOpsBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setCahierView('ops')">Opérations</button>
+      <div class="mode-switch-4">
+        <button type="button" id="cahierViewAllBtn" class="mode-btn active-kiosk" onclick="window.CPApp && window.CPApp.setCahierView('all')">Tout</button>
+        <button type="button" id="cahierViewOpsBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('ops')">Opérations</button>
         <button type="button" id="cahierViewExpBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('exp')">Dépenses</button>
-        <button type="button" id="cahierViewTrBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('transfers')">Transferts (⇄)</button>
+        <button type="button" id="cahierViewTrBtn" class="mode-btn" onclick="window.CPApp && window.CPApp.setCahierView('transfers')">Transferts</button>
       </div>
 
       <div class="card">
@@ -1768,6 +1777,16 @@
 
       <!-- MODE 3 : TRANSFERT ENTRE COMPTES (ISOLÉ DANS state.transfers) -->
       <div id="balModalTransferWrap" class="hidden">
+        <div class="grid-2 form-group">
+          <div>
+            <label class="label-xs" for="transferDate">Date</label>
+            <input type="date" id="transferDate" class="input-ctrl" />
+          </div>
+          <div>
+            <label class="label-xs" for="transferTime">Heure</label>
+            <input type="time" id="transferTime" class="input-ctrl" />
+          </div>
+        </div>
         <div class="form-group">
           <label class="label-xs" for="transferSourceAccount">Compte source (débité)</label>
           <select id="transferSourceAccount" class="select-ctrl" onchange="window.CPApp && window.CPApp.updateTransferModalLive()">
@@ -1868,6 +1887,17 @@
       <div class="form-group">
         <label class="label-xs" for="relPayAmountInput">Montant du reliquat à régler (FCFA)</label>
         <input type="number" id="relPayAmountInput" class="input-ctrl" placeholder="Ex: 1500" min="1" inputmode="numeric" required oninput="window.CPApp && window.CPApp.updateRelPayModalLive()" />
+      </div>
+
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="relPayDate">Date du règlement</label>
+          <input type="date" id="relPayDate" class="input-ctrl" />
+        </div>
+        <div>
+          <label class="label-xs" for="relPayTime">Heure du règlement</label>
+          <input type="time" id="relPayTime" class="input-ctrl" />
+        </div>
       </div>
 
       <div id="relManualFieldsWrap" class="grid-2 form-group">
@@ -1982,6 +2012,36 @@
     </div>
   </div>
 
+  <!-- MODALE 4 : AJUSTER LA DATE ET L'HEURE APRÈS COUP -->
+  <div id="editDateTimeModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="border-color:var(--accent-blue);">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <div style="font-size:16px; font-weight:800; color:#93c5fd;">🕒 Ajuster la date et l'heure</div>
+        <button type="button" class="btn-sm" style="padding:5px 11px;" onclick="window.CPApp && window.CPApp.closeEditDateTimeModal()">&times;</button>
+      </div>
+
+      <div id="editDtSummaryBox" class="live-box" style="text-align:left; margin-bottom:10px; border-color:var(--border-strong);"></div>
+
+      <div id="editDtOriginBox" class="hidden" style="background:rgba(14,22,40,0.85); border:1px dashed var(--border-strong); border-radius:10px; padding:9px 11px; margin-bottom:12px; font-size:11.5px; color:var(--text-muted);"></div>
+
+      <div class="grid-2 form-group">
+        <div>
+          <label class="label-xs" for="editDtDate">Nouvelle Date</label>
+          <input type="date" id="editDtDate" class="input-ctrl" required />
+        </div>
+        <div>
+          <label class="label-xs" for="editDtTime">Nouvelle Heure</label>
+          <input type="time" id="editDtTime" class="input-ctrl" required />
+        </div>
+      </div>
+
+      <div class="flex-wrap" style="gap:8px;">
+        <button type="button" class="btn-primary" style="flex:1;" onclick="window.CPApp && window.CPApp.saveEditedDateTime()">Enregistrer la nouvelle date/heure</button>
+        <button type="button" class="btn-sm" onclick="window.CPApp && window.CPApp.closeEditDateTimeModal()">Annuler</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -2071,6 +2131,47 @@
       if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '—';
       const [y, m, d] = iso.split('-');
       return `${d}/${m}/${y}`;
+    }
+
+    function normalizeSortTime(t) {
+      const raw = String(t || '').trim();
+      if (!raw) return '00:00:00';
+      const parts = raw.split(':');
+      const hh = String(parseInt(parts[0], 10) || 0).padStart(2, '0');
+      const mm = String(parseInt(parts[1], 10) || 0).padStart(2, '0');
+      const ss = parts[2] !== undefined ? String(parseInt(parts[2], 10) || 0).padStart(2, '0') : '00';
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function getRecordCreatedMillis(item) {
+      const iso = item && (item.paidCreatedAt || item.createdAt);
+      if (iso) {
+        const ms = Date.parse(iso);
+        if (!isNaN(ms)) return ms;
+      }
+      const idStr = String((item && item.id) || '');
+      const m = idStr.match(/(\d{13})/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function formatCreatedTrace(itemDate, itemTime, createdIso) {
+      if (!createdIso) return '';
+      const d = new Date(createdIso);
+      if (isNaN(d.getTime())) return '';
+      const cIsoDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const cHH = String(d.getHours()).padStart(2, '0');
+      const cMM = String(d.getMinutes()).padStart(2, '0');
+      const cTimeHM = `${cHH}:${cMM}`;
+
+      const normItemT = normalizeSortTime(itemTime).slice(0, 5);
+      const itemMs = Date.parse(`${itemDate}T${normItemT}:00`);
+      const createdMinMs = Date.parse(`${cIsoDate}T${cTimeHM}:00`);
+      const diffMins = (!isNaN(itemMs) && !isNaN(createdMinMs)) ? Math.abs(itemMs - createdMinMs) / 60000 : 999;
+
+      if (cIsoDate !== itemDate || diffMins > 2) {
+        return `<div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">Saisi le ${formatDateFR(cIsoDate)} à ${cTimeHM}</div>`;
+      }
+      return '';
     }
 
     function escapeHtml(s) {
@@ -2589,7 +2690,8 @@
           amount: amt,
           fee,
           netCredit,
-          note: t.note || ''
+          note: t.note || '',
+          ...(t.createdAt ? { createdAt: t.createdAt } : {})
         };
       });
     }
@@ -2647,7 +2749,8 @@
           momoPayDelta: deltas.momoPayDelta,
           cashDelta: deltas.cashDelta,
           note: o.note || '',
-          isExample: Boolean(o.isExample || o.isDemo)
+          isExample: Boolean(o.isExample || o.isDemo),
+          ...(o.createdAt ? { createdAt: o.createdAt } : {})
         };
       });
 
@@ -2663,7 +2766,8 @@
         note: e.note || '',
         amount: Number(e.amount) || 0,
         depositComm: round3(Math.max(0, Number(e.depositComm) || 0)),
-        isExample: Boolean(e.isExample || e.isDemo)
+        isExample: Boolean(e.isExample || e.isDemo),
+        ...(e.createdAt ? { createdAt: e.createdAt } : {})
       })) : [];
 
       const reliquats = Array.isArray(s.reliquats) ? s.reliquats.map(r => {
@@ -2686,7 +2790,9 @@
           paidTime: r.paidTime || '',
           paidMode: r.paidMode || '',
           paidNetwork: r.paidNetwork ? mapAccountKey(r.paidNetwork) : '',
-          paidComm: round3(Math.max(0, Number(r.paidComm) || 0))
+          paidComm: round3(Math.max(0, Number(r.paidComm) || 0)),
+          ...(r.createdAt ? { createdAt: r.createdAt } : {}),
+          ...(r.paidCreatedAt ? { paidCreatedAt: r.paidCreatedAt } : {})
         };
       }) : [];
 
@@ -2831,10 +2937,11 @@
     let activeRelPayId = null;
     let relPayMode = 'cash';
     let relPayNet = 'mtn';
-    let cahierView = 'ops';
+    let cahierView = 'all';
     let cahierAccountFilter = 'all';
     let cahierLimit = 50;
     let cahierSearchTimer = null;
+    let editingDateTimeTarget = null;
     let calcOpType = 'retrait';
     let calcMode = 'std';
     let activeGridSubTab = 'params';
@@ -3432,9 +3539,13 @@
           </div>
           ${ex.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-bottom:4px;">📝 ${escapeHtml(ex.note)}</div>` : ''}
           ${ex.depositComm > 0 ? `<div style="font-size:11.5px; margin-bottom:4px;"><span class="badge badge-comm">Commission Dépôt PDV générée : +${fmtDec(ex.depositComm, 3)} F (${ACCOUNT_META[getBaseOperator(ex.source)].short})</span></div>` : ''}
-          <div class="flex-between" style="font-size:12px; color:var(--text-muted);">
+          ${formatCreatedTrace(ex.date, ex.time, ex.createdAt)}
+          <div class="flex-between" style="font-size:12px; color:var(--text-muted); margin-top:4px;">
             <span>${formatDateFR(ex.date)} · ${ex.time || '—'}</span>
-            <button type="button" class="btn-sm" style="padding:5px 10px; min-height:36px; color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.deleteExpense('${ex.id}', this)">Supprimer</button>
+            <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('expenses', '${ex.id}')">🕒 Date/H</button>
+              <button type="button" class="btn-sm" style="padding:5px 10px; min-height:36px; color:#fda4af; border-color:var(--exp-bd);" onclick="window.CPApp && window.CPApp.deleteExpense('${ex.id}', this)">Supprimer</button>
+            </div>
           </div>
         </div>`;
     }
@@ -4113,6 +4224,10 @@
       const existingBox = document.getElementById('relExistingInfoBox');
       const manualFields = document.getElementById('relManualFieldsWrap');
       const amtInp = document.getElementById('relPayAmountInput');
+      const relDateInp = document.getElementById('relPayDate');
+      const relTimeInp = document.getElementById('relPayTime');
+      if (relDateInp) relDateInp.value = todayISO();
+      if (relTimeInp) relTimeInp.value = nowTimeStr();
 
       if (activeRelPayId) {
         const item = state.reliquats.find(r => r.id === activeRelPayId);
@@ -4211,15 +4326,46 @@
       const period = document.getElementById('filterPeriod').value;
 
       return [...state.ops]
-        .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
+        .sort((a, b) => {
+          const cmp = `${b.date}T${normalizeSortTime(b.time)}`.localeCompare(`${a.date}T${normalizeSortTime(a.time)}`);
+          return cmp !== 0 ? cmp : (getRecordCreatedMillis(b) - getRecordCreatedMillis(a));
+        })
         .filter(op => {
-          if (cahierAccountFilter !== 'all' && op.net !== cahierAccountFilter) return false;
+          if (cahierAccountFilter !== 'all') {
+            if (cahierAccountFilter === 'cash') {
+              if ((Number(op.cashDelta) || 0) === 0) return false;
+            } else if (op.net !== cahierAccountFilter) {
+              return false;
+            }
+          }
           if (!qRaw && !matchPeriod(op.date, period)) return false;
           if (qRaw) {
             const pNorm = normalizePhoneSearch(op.phone);
             const phoneHit = qNorm.short8.length >= 2 && (pNorm.full.includes(qNorm.short8) || pNorm.short8.includes(qNorm.short8));
-            const noteHit = (op.note || '').toLowerCase().includes(qLower) || (op.phone || '').toLowerCase().includes(qLower);
+            const noteHit = (op.note || '').toLowerCase().includes(qLower) || (op.phone || '').toLowerCase().includes(qLower) || String(op.amount || '').includes(qRaw);
             return phoneHit || noteHit;
+          }
+          return true;
+        });
+    }
+
+    function getFilteredExpenses() {
+      const qRaw = document.getElementById('phoneSearchInput').value.trim();
+      const qLower = qRaw.toLowerCase();
+      const period = document.getElementById('filterPeriod').value;
+
+      return [...state.expenses]
+        .sort((a, b) => {
+          const cmp = `${b.date}T${normalizeSortTime(b.time)}`.localeCompare(`${a.date}T${normalizeSortTime(a.time)}`);
+          return cmp !== 0 ? cmp : (getRecordCreatedMillis(b) - getRecordCreatedMillis(a));
+        })
+        .filter(e => {
+          if (cahierAccountFilter !== 'all' && e.source !== cahierAccountFilter) return false;
+          if (!qRaw && !matchPeriod(e.date, period)) return false;
+          if (qRaw) {
+            return (e.nature || '').toLowerCase().includes(qLower)
+              || (e.note || '').toLowerCase().includes(qLower)
+              || String(e.amount || '').includes(qRaw);
           }
           return true;
         });
@@ -4229,7 +4375,10 @@
       const qRaw = document.getElementById('phoneSearchInput').value.trim().toLowerCase();
       const period = document.getElementById('filterPeriod').value;
       return [...(state.transfers || [])]
-        .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
+        .sort((a, b) => {
+          const cmp = `${b.date}T${normalizeSortTime(b.time)}`.localeCompare(`${a.date}T${normalizeSortTime(a.time)}`);
+          return cmp !== 0 ? cmp : (getRecordCreatedMillis(b) - getRecordCreatedMillis(a));
+        })
         .filter(tr => {
           if (cahierAccountFilter !== 'all' && tr.src !== cahierAccountFilter && tr.dst !== cahierAccountFilter) return false;
           if (!qRaw && !matchPeriod(tr.date, period)) return false;
@@ -4240,6 +4389,79 @@
           }
           return true;
         });
+    }
+
+    function getFilteredPaidReliquats() {
+      const qRaw = document.getElementById('phoneSearchInput').value.trim();
+      const qNorm = normalizePhoneSearch(qRaw);
+      const qLower = qRaw.toLowerCase();
+      const period = document.getElementById('filterPeriod').value;
+
+      return (state.reliquats || [])
+        .filter(r => r.status === 'paid')
+        .filter(r => {
+          if (cahierAccountFilter !== 'all') {
+            if (cahierAccountFilter === 'cash') {
+              if (r.paidMode !== 'cash') return false;
+            } else {
+              if (!((r.paidMode === 'credit' || r.paidMode === 'depot') && r.paidNetwork === cahierAccountFilter)) return false;
+            }
+          }
+          if (!qRaw && !matchPeriod(r.paidDate, period)) return false;
+          if (qRaw) {
+            const pNorm = normalizePhoneSearch(r.client);
+            const phoneHit = qNorm.short8.length >= 2 && (pNorm.full.includes(qNorm.short8) || pNorm.short8.includes(qNorm.short8));
+            const modeText = r.paidMode === 'cash'
+              ? 'especes cash'
+              : r.paidMode === 'credit'
+                ? `vente credit ${(ACCOUNT_META[r.paidNetwork]?.short || '').toLowerCase()}`
+                : `depot momo ${(ACCOUNT_META[r.paidNetwork]?.short || '').toLowerCase()}`;
+            const textHit = (r.client || '').toLowerCase().includes(qLower)
+              || (r.note || '').toLowerCase().includes(qLower)
+              || modeText.includes(qLower)
+              || String(r.amount || '').includes(qRaw);
+            return phoneHit || textHit;
+          }
+          return true;
+        });
+    }
+
+    function getFilteredUnifiedFeed() {
+      const opsItems = getFilteredOps().map(o => ({
+        _kind: 'op',
+        _sortDate: o.date || todayISO(),
+        _sortTime: normalizeSortTime(o.time),
+        _createdMs: getRecordCreatedMillis(o),
+        data: o
+      }));
+      const expItems = getFilteredExpenses().map(e => ({
+        _kind: 'exp',
+        _sortDate: e.date || todayISO(),
+        _sortTime: normalizeSortTime(e.time),
+        _createdMs: getRecordCreatedMillis(e),
+        data: e
+      }));
+      const trItems = getFilteredTransfers().map(t => ({
+        _kind: 'tr',
+        _sortDate: t.date || todayISO(),
+        _sortTime: normalizeSortTime(t.time),
+        _createdMs: getRecordCreatedMillis(t),
+        data: t
+      }));
+      const relItems = getFilteredPaidReliquats().map(r => ({
+        _kind: 'rel_paid',
+        _sortDate: r.paidDate || todayISO(),
+        _sortTime: normalizeSortTime(r.paidTime),
+        _createdMs: getRecordCreatedMillis(r),
+        data: r
+      }));
+
+      return [...opsItems, ...expItems, ...trItems, ...relItems].sort((a, b) => {
+        const keyA = `${a._sortDate}T${a._sortTime}`;
+        const keyB = `${b._sortDate}T${b._sortTime}`;
+        const cmp = keyB.localeCompare(keyA);
+        return cmp !== 0 ? cmp : (b._createdMs - a._createdMs);
+      });
     }
 
     function renderCahierFilterChips() {
@@ -4297,9 +4519,13 @@
             ${op.comm > 0 ? `<span class="text-green">Comm PDV: <strong>+${fmtDec(op.comm, 3)} F</strong></span>` : ''}
           </div>
           ${op.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(op.note)}</div>` : ''}
+          ${formatCreatedTrace(op.date, op.time, op.createdAt)}
           <div class="op-actions">
             <span class="text-muted" style="font-size:11px;">Frais client: ${fmt(op.fee)} F</span>
-            <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteOperation('${op.id}', this)">Supprimer</button>
+            <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('ops', '${op.id}')">🕒 Date/H</button>
+              <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteOperation('${op.id}', this)">Supprimer</button>
+            </div>
           </div>
         </div>`;
     }
@@ -4324,9 +4550,53 @@
             <span class="text-green">${mDst.short}: <strong>+${fmt(tr.netCredit)} F</strong></span>
           </div>
           ${tr.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(tr.note)}</div>` : ''}
+          ${formatCreatedTrace(tr.date, tr.time, tr.createdAt)}
           <div class="op-actions">
             <span class="text-muted" style="font-size:11.5px;">${formatDateFR(tr.date)} · ${tr.time || '—'}</span>
-            <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteTransfer('${tr.id}', this)">Supprimer</button>
+            <div class="flex-wrap" style="gap:6px;">
+              <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('transfers', '${tr.id}')">🕒 Date/H</button>
+              <button type="button" class="btn-sm" style="color:#fda4af; border-color:var(--exp-bd); padding:5px 10px; min-height:36px;" onclick="window.CPApp && window.CPApp.deleteTransfer('${tr.id}', this)">Supprimer</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderPaidReliquatCardHTML(r) {
+      const debitedAcc = r.paidMode === 'cash' ? 'cash' : (r.paidNetwork || 'mtn');
+      const mDeb = ACCOUNT_META[debitedAcc] || ACCOUNT_META.cash;
+      const modeLabel = r.paidMode === 'cash'
+        ? '💵 En Espèces'
+        : r.paidMode === 'credit'
+          ? `📱 Vente Crédit (${ACCOUNT_META[r.paidNetwork]?.short || 'Réseau'})`
+          : `📲 Dépôt MoMo (${ACCOUNT_META[r.paidNetwork]?.short || 'Réseau'})`;
+      const clientDisp = r.client ? formatPhoneDisplay(r.client) : '';
+      const hasLinkedOrigin = Boolean(r.opId || r.originType || r.originAmount > 0);
+      const mOrig = ACCOUNT_META[r.originNet] || ACCOUNT_META.cash;
+      const originTypeLabel = r.originType ? (OP_TYPES[r.originType] || r.originType) : 'Opération réseau';
+
+      return `
+        <div class="op-item" style="border-color:var(--rel-bd);">
+          <div class="op-item-top">
+            <div class="flex-wrap" style="gap:5px; align-items:center;">
+              <span class="badge badge-rel">⏳ Reliquat payé</span>
+              <span class="badge ${mDeb.badge}">${debitedAcc === 'cash' ? '💵 Espèces' : mDeb.short}</span>
+            </div>
+            <div class="text-orange" style="font-size:15px; font-weight:900;">-${fmt(r.amount)} F</div>
+          </div>
+          <div class="flex-between" style="font-size:12px;">
+            ${clientDisp ? `<button type="button" class="op-phone-link" onclick="window.CPApp && window.CPApp.searchByPhone('${escapeHtml(clientDisp)}')">${escapeHtml(clientDisp)}</button>` : '<span class="text-muted">Reliquat client</span>'}
+            <span class="text-muted" style="font-weight:600;">${formatDateFR(r.paidDate)} · ${r.paidTime || '—'}</span>
+          </div>
+          <div class="op-meta">
+            <span>Mode : <strong>${modeLabel}</strong></span>
+            ${r.paidComm > 0 ? `<span class="text-green">Comm PDV: <strong>+${fmtDec(r.paidComm, 3)} F</strong></span>` : ''}
+          </div>
+          ${hasLinkedOrigin ? `<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Origine : ${mOrig.short} · ${escapeHtml(originTypeLabel)}${r.originAmount > 0 ? ` (${fmt(r.originAmount)} F)` : ''} du ${formatDateFR(r.createdDate)}</div>` : ''}
+          ${r.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">📝 ${escapeHtml(r.note)}</div>` : ''}
+          ${formatCreatedTrace(r.paidDate, r.paidTime, r.paidCreatedAt)}
+          <div class="op-actions">
+            <span class="text-muted" style="font-size:11px;">Règlement enregistré</span>
+            <button type="button" class="btn-sm" style="padding:5px 9px; min-height:36px; font-size:11px;" onclick="window.CPApp && window.CPApp.openEditDateTimeModal('reliquats', '${r.id}')">🕒 Date/H</button>
           </div>
         </div>`;
     }
@@ -4334,6 +4604,8 @@
     function renderCahier() {
       const qRaw = document.getElementById('phoneSearchInput').value.trim();
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !qRaw);
+      const allBtn = document.getElementById('cahierViewAllBtn');
+      if (allBtn) allBtn.className = 'mode-btn' + (cahierView === 'all' ? ' active-kiosk' : '');
       document.getElementById('cahierViewOpsBtn').className = 'mode-btn' + (cahierView === 'ops' ? ' active-kiosk' : '');
       document.getElementById('cahierViewExpBtn').className = 'mode-btn' + (cahierView === 'exp' ? ' active-exp' : '');
       document.getElementById('cahierViewTrBtn').className = 'mode-btn' + (cahierView === 'transfers' ? ' active-tr' : '');
@@ -4344,7 +4616,20 @@
       let renderFn = renderOpCardHTML;
       let emptyMsg = 'Aucune opération enregistrée pour ces critères.';
 
-      if (cahierView === 'ops') {
+      if (cahierView === 'all') {
+        list = getFilteredUnifiedFeed();
+        renderFn = item => {
+          if (item._kind === 'op') return renderOpCardHTML(item.data);
+          if (item._kind === 'exp') return renderExpenseItemHTML(item.data);
+          if (item._kind === 'tr') return renderTransferCardHTML(item.data);
+          if (item._kind === 'rel_paid') return renderPaidReliquatCardHTML(item.data);
+          return '';
+        };
+        emptyMsg = 'Aucun mouvement (opération, dépense, transfert ou reliquat payé) pour ces critères.';
+        document.getElementById('searchStatusMsg').textContent = qRaw
+          ? `${list.length} élément(s) trouvé(s) (opérations, dépenses, transferts, reliquats payés) pour « ${qRaw} ».`
+          : `Vue chronologique unifiée : ${list.length} mouvement(s) affiché(s) (opérations, dépenses, transferts, reliquats payés).`;
+      } else if (cahierView === 'ops') {
         list = getFilteredOps();
         renderFn = renderOpCardHTML;
         emptyMsg = 'Aucune opération enregistrée pour ces critères.';
@@ -4352,18 +4637,7 @@
           ? `${list.length} opération(s) trouvée(s) pour « ${qRaw} » (toutes dates).`
           : 'Tolère espaces, tirets et préfixes +229 / 01 (toutes dates).';
       } else if (cahierView === 'exp') {
-        const period = document.getElementById('filterPeriod').value;
-        const qLower = qRaw.toLowerCase();
-        list = [...state.expenses]
-          .sort((a, b) => `${b.date}T${b.time || '00:00'}`.localeCompare(`${a.date}T${a.time || '00:00'}`))
-          .filter(e => {
-            if (cahierAccountFilter !== 'all' && e.source !== cahierAccountFilter) return false;
-            if (!qRaw && !matchPeriod(e.date, period)) return false;
-            if (qRaw) {
-              return (e.nature || '').toLowerCase().includes(qLower) || (e.note || '').toLowerCase().includes(qLower);
-            }
-            return true;
-          });
+        list = getFilteredExpenses();
         renderFn = renderExpenseItemHTML;
         emptyMsg = 'Aucune dépense personnelle pour ces critères.';
         document.getElementById('searchStatusMsg').textContent = qRaw
@@ -5776,6 +6050,7 @@
           id: opId,
           date: opDate,
           time: opTime,
+          createdAt: new Date().toISOString(),
           net: selectedNet,
           type: selectedType,
           viaMomoPay: isMomoRetrait,
@@ -5805,6 +6080,7 @@
             amount: reliquatAmount,
             createdDate: opDate,
             createdTime: opTime,
+            createdAt: new Date().toISOString(),
             note,
             status: 'pending',
             paidDate: '',
@@ -5925,6 +6201,7 @@
           id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           date: document.getElementById('expDate').value || todayISO(),
           time: document.getElementById('expTime').value || nowTimeStr(),
+          createdAt: new Date().toISOString(),
           source: expSource,
           nature,
           note: document.getElementById('expNote').value.trim(),
@@ -6040,8 +6317,11 @@
         const amt = Math.max(0, Number(document.getElementById('relPayAmountInput').value) || 0);
         if (amt <= 0) { showToast('Saisissez un montant de reliquat valide.'); return; }
 
-        const paidDate = todayISO();
-        const paidTime = nowFullTimeStr();
+        const relDateInp = document.getElementById('relPayDate');
+        const relTimeInp = document.getElementById('relPayTime');
+        const paidDate = (relDateInp && relDateInp.value) ? relDateInp.value : todayISO();
+        const paidTime = (relTimeInp && relTimeInp.value) ? relTimeInp.value : nowFullTimeStr();
+        const paidCreatedIso = new Date().toISOString();
         const paidNet = relPayMode === 'cash' ? '' : relPayNet;
         const paidComm = relPayMode === 'credit'
           ? resolveAutoCommissionWithPriority(relPayNet, 'credit', amt).comm
@@ -6056,6 +6336,7 @@
             item.status = 'paid';
             item.paidDate = paidDate;
             item.paidTime = paidTime;
+            item.paidCreatedAt = paidCreatedIso;
             item.paidMode = relPayMode;
             item.paidNetwork = paidNet;
             item.paidComm = paidComm;
@@ -6079,10 +6360,12 @@
             amount: amt,
             createdDate: paidDate,
             createdTime: paidTime,
+            createdAt: paidCreatedIso,
             note: document.getElementById('relManualNoteInput').value.trim() || 'Règlement manuel',
             status: 'paid',
             paidDate,
             paidTime,
+            paidCreatedAt: paidCreatedIso,
             paidMode: relPayMode,
             paidNetwork: paidNet,
             paidComm
@@ -6167,6 +6450,10 @@
         ALL_ACCOUNTS.forEach(a => { document.getElementById('exact_' + a).value = bals[a]; });
         document.getElementById('approvAmountInput').value = '';
         document.getElementById('transferAmountInput').value = '';
+        const trDateInp = document.getElementById('transferDate');
+        const trTimeInp = document.getElementById('transferTime');
+        if (trDateInp) trDateInp.value = todayISO();
+        if (trTimeInp) trTimeInp.value = nowTimeStr();
         const trNoteInp = document.getElementById('transferNoteInput');
         if (trNoteInp) trNoteInp.value = '';
         const chk = document.getElementById('transferDeductMerchantFeeCheck');
@@ -6249,10 +6536,13 @@
         const note = noteInp ? noteInp.value.trim() : '';
 
         if (!Array.isArray(state.transfers)) state.transfers = [];
+        const trDateInp = document.getElementById('transferDate');
+        const trTimeInp = document.getElementById('transferTime');
         const newTr = {
           id: 'tr_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-          date: todayISO(),
-          time: nowTimeStr(),
+          date: (trDateInp && trDateInp.value) ? trDateInp.value : todayISO(),
+          time: (trTimeInp && trTimeInp.value) ? trTimeInp.value : nowTimeStr(),
+          createdAt: new Date().toISOString(),
           src,
           dst,
           amount: amt,
@@ -6633,6 +6923,124 @@
         pendingBackupRestore = null;
         renderBackupPreviewBoxes();
         showToast('Restauration annulée.');
+      },
+
+      /* Ajustement manuel Date / Heure après coup */
+      openEditDateTimeModal: (storeName, id) => {
+        let item = null;
+        let summaryHtml = '';
+        let currentDate = todayISO();
+        let currentTime = '00:00';
+        let createdIso = '';
+
+        if (storeName === 'ops') {
+          item = state.ops.find(o => o.id === id);
+          if (!item) return;
+          const m = ACCOUNT_META[item.net] || ACCOUNT_META.mtn;
+          summaryHtml = `<div class="flex-between"><span class="badge ${m.badge}">${m.short} · ${escapeHtml(OP_TYPES[item.type] || item.type)}</span><strong>${fmt(item.amount)} FCFA</strong></div>`;
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          createdIso = item.createdAt || '';
+        } else if (storeName === 'expenses') {
+          item = state.expenses.find(e => e.id === id);
+          if (!item) return;
+          const m = ACCOUNT_META[item.source] || ACCOUNT_META.cash;
+          summaryHtml = `<div class="flex-between"><span class="badge ${m.badge}">Dépense · ${m.short}</span><strong class="text-red">-${fmt(item.amount)} FCFA</strong></div><div style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">${escapeHtml(item.nature)}</div>`;
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          createdIso = item.createdAt || '';
+        } else if (storeName === 'transfers') {
+          item = (state.transfers || []).find(t => t.id === id);
+          if (!item) return;
+          const mS = ACCOUNT_META[item.src] || ACCOUNT_META.cash;
+          const mD = ACCOUNT_META[item.dst] || ACCOUNT_META.mtn;
+          summaryHtml = `<div class="flex-between"><span><strong>${mS.short}</strong> → <strong>${mD.short}</strong> (Transfert)</span><strong>${fmt(item.amount)} FCFA</strong></div>`;
+          currentDate = item.date || todayISO();
+          currentTime = normalizeSortTime(item.time).slice(0, 5);
+          createdIso = item.createdAt || '';
+        } else if (storeName === 'reliquats') {
+          item = state.reliquats.find(r => r.id === id);
+          if (!item) return;
+          const debAcc = item.paidMode === 'cash' ? 'cash' : (item.paidNetwork || 'mtn');
+          const mDeb = ACCOUNT_META[debAcc] || ACCOUNT_META.cash;
+          summaryHtml = `<div class="flex-between"><span class="badge badge-rel">Reliquat payé (${mDeb.short})</span><strong class="text-orange">-${fmt(item.amount)} FCFA</strong></div>`;
+          currentDate = item.paidDate || todayISO();
+          currentTime = normalizeSortTime(item.paidTime).slice(0, 5);
+          createdIso = item.paidCreatedAt || item.createdAt || '';
+        } else {
+          return;
+        }
+
+        editingDateTimeTarget = { storeName, id };
+        document.getElementById('editDtSummaryBox').innerHTML = summaryHtml;
+
+        const originBox = document.getElementById('editDtOriginBox');
+        if (createdIso) {
+          const d = new Date(createdIso);
+          if (!isNaN(d.getTime())) {
+            const cDateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+            const cTimeStr = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+            originBox.textContent = `Créé automatiquement le ${cDateStr} à ${cTimeStr} — non modifiable`;
+            originBox.classList.remove('hidden');
+          } else {
+            originBox.classList.add('hidden');
+          }
+        } else {
+          originBox.classList.add('hidden');
+        }
+
+        document.getElementById('editDtDate').value = currentDate;
+        document.getElementById('editDtTime').value = currentTime;
+        document.getElementById('editDateTimeModal').classList.remove('hidden');
+      },
+      closeEditDateTimeModal: () => {
+        editingDateTimeTarget = null;
+        document.getElementById('editDateTimeModal').classList.add('hidden');
+      },
+      saveEditedDateTime: async () => {
+        if (!editingDateTimeTarget || !ensureDBReady()) return;
+        const newDate = document.getElementById('editDtDate').value;
+        const newTime = document.getElementById('editDtTime').value;
+        if (!newDate || !newTime) {
+          showToast('Veuillez renseigner une date et une heure valides.');
+          return;
+        }
+
+        const { storeName, id } = editingDateTimeTarget;
+        let item = null;
+        if (storeName === 'ops') {
+          item = state.ops.find(o => o.id === id);
+          if (item) { item.date = newDate; item.time = newTime; }
+        } else if (storeName === 'expenses') {
+          item = state.expenses.find(e => e.id === id);
+          if (item) { item.date = newDate; item.time = newTime; }
+        } else if (storeName === 'transfers') {
+          item = (state.transfers || []).find(t => t.id === id);
+          if (item) { item.date = newDate; item.time = newTime; }
+        } else if (storeName === 'reliquats') {
+          item = state.reliquats.find(r => r.id === id);
+          if (item) { item.paidDate = newDate; item.paidTime = newTime; }
+        }
+
+        if (!item) {
+          editingDateTimeTarget = null;
+          document.getElementById('editDateTimeModal').classList.add('hidden');
+          return;
+        }
+
+        let ok = true;
+        try {
+          await dbPut(storeName, item);
+        } catch (err) {
+          ok = false;
+        }
+
+        editingDateTimeTarget = null;
+        document.getElementById('editDateTimeModal').classList.add('hidden');
+        renderTopBanners();
+        renderCahier();
+        if (currentTab === 'releve') renderReleve();
+        if (ok) showToast('Date et heure mises à jour ✓');
       }
     };
 
